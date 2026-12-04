@@ -3,31 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Text Chunking | Generative AI Notes</title>
-<meta name="description" content="What chunking is and why, chunk_size and chunk_overlap, the four kinds of text splitters, the recursive splitter, split_text and split_documents">
+<title>Text Chunking – RAG Tutorial | Generative AI Notes</title>
+<meta name="description" content="What chunking is and why, chunk_size and chunk_overlap, the four kinds of text splitters, the recursive splitter, split_text and split_documents.">
 <link rel="canonical" href="https://genai-notes.vercel.app/text-chunking/">
 <meta name="theme-color" content="#0e3b3a">
+<meta name="author" content="Dhruv Narang">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:site_name" content="Generative AI Notes">
-<meta property="og:title" content="Text Chunking | Generative AI Notes">
-<meta property="og:description" content="What chunking is and why, chunk_size and chunk_overlap, the four kinds of text splitters, the recursive splitter, split_text and split_documents">
-<meta property="og:type" content="website">
+<meta property="og:title" content="Text Chunking – RAG Tutorial | Generative AI Notes">
+<meta property="og:description" content="What chunking is and why, chunk_size and chunk_overlap, the four kinds of text splitters, the recursive splitter, split_text and split_documents.">
+<meta property="og:type" content="article">
 <meta property="og:url" content="https://genai-notes.vercel.app/text-chunking/">
 <meta property="og:image" content="https://genai-notes.vercel.app/og/text-chunking.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Text Chunking | Generative AI Notes">
-<meta name="twitter:description" content="What chunking is and why, chunk_size and chunk_overlap, the four kinds of text splitters, the recursive splitter, split_text and split_documents">
+<meta name="twitter:title" content="Text Chunking – RAG Tutorial | Generative AI Notes">
+<meta name="twitter:description" content="What chunking is and why, chunk_size and chunk_overlap, the four kinds of text splitters, the recursive splitter, split_text and split_documents.">
 <meta name="twitter:image" content="https://genai-notes.vercel.app/og/text-chunking.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://genai-notes.vercel.app/text-chunking/#article", "headline": "Text Chunking", "description": "What chunking is and why, chunk_size and chunk_overlap, the four kinds of text splitters, the recursive splitter, split_text and split_documents.", "url": "https://genai-notes.vercel.app/text-chunking/", "mainEntityOfPage": "https://genai-notes.vercel.app/text-chunking/", "image": "https://genai-notes.vercel.app/og/text-chunking.jpg", "inLanguage": "en", "author": {"@type": "Person", "name": "Dhruv Narang"}, "publisher": {"@type": "Person", "name": "Dhruv Narang"}, "isPartOf": {"@id": "https://genai-notes.vercel.app/#site"}, "articleSection": "Chat with Your Data (RAG)", "dateModified": "2026-12-04"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://genai-notes.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Syllabus", "item": "https://genai-notes.vercel.app/syllabus/"}, {"@type": "ListItem", "position": 3, "name": "Text Chunking", "item": "https://genai-notes.vercel.app/text-chunking/"}]}, {"@type": "WebSite", "@id": "https://genai-notes.vercel.app/#site", "name": "Generative AI Notes", "url": "https://genai-notes.vercel.app/", "inLanguage": "en", "author": {"@type": "Person", "name": "Dhruv Narang"}}]}</script>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
-<link rel="stylesheet" href="../assets/app.css?v=fb6c1197">
+<link rel="stylesheet" href="../assets/app.css?v=7ee62bb5">
 </head>
 <body>
 
 <aside>
   <div class="brand">
-    <svg class="blogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="bt"><h1>Generative AI</h1><p>by Dhruv Narang</p></div>
+    <svg class="blogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="bt"><div class="bn">Generative AI</div><p>by Dhruv Narang</p></div>
     <button class="rb" data-side title="Collapse sidebar (S)">«</button>
   </div>
   <div class="rail">
@@ -36,19 +39,142 @@
   </div>
   <div class="search"><input id="q" placeholder="Search all notes…" autocomplete="off"></div>
   <div class="hits" id="hits" hidden></div>
-  <nav id="nav"></nav>
+  <nav id="nav"><a class="item" href="../" data-go="home"><span class="ic">⌂</span>Home</a><a class="item" href="../syllabus/" data-go="syllabus"><span class="ic">≡</span>Syllabus</a><div class="unit"><button class="uhead" data-unit="Unit 1"><span class="chev">▼</span><span><span class="ul">Unit 1</span><span class="un">Start Here: GenAI Basics</span></span></button><div class="ulist"><a class="item" href="../what-is-genai/" data-go="n02_1"><span>What is GenAI?</span></a><a class="item" href="../genai-in-action/" data-go="n02_2"><span>GenAI in Action</span></a><a class="item" href="../what-is-an-llm/" data-go="n03_1"><span>What is an LLM?</span></a><a class="item" href="../prompt-to-response/" data-go="n03_2"><span>Prompt to Response</span></a><a class="item" href="../virtual-environment-uv/" data-go="n05"><span>Virtual Environment &amp; uv</span></a><a class="item" href="../api-keys-and-limits/" data-go="n35"><span>API Keys and Limits</span></a><a class="item" href="../calling-your-first-llm/" data-go="n04_1"><span>Calling Your First LLM</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 2"><span class="chev">▼</span><span><span class="ul">Unit 2</span><span class="un">Build with LangChain</span></span></button><div class="ulist"><a class="item" href="../whats-the-issue/" data-go="n04_2"><span>What&#x27;s the Issue?</span></a><a class="item" href="../what-is-langchain/" data-go="n06_1"><span>What is LangChain?</span></a><a class="item" href="../your-first-langchain-call/" data-go="n06_2"><span>Your First LangChain Call</span></a><a class="item" href="../temperature-max-tokens/" data-go="n04_3"><span>Temperature &amp; Max Tokens</span></a><a class="item" href="../what-is-a-prompt/" data-go="n07_1"><span>What is a Prompt?</span></a><a class="item" href="../writing-messages/" data-go="n07_2"><span>Writing Messages</span></a><a class="item" href="../prompt-templates/" data-go="n07_3"><span>Prompt Templates</span></a><a class="item" href="../your-first-chatbot/" data-go="n36"><span>Your First Chatbot</span></a><a class="item" href="../chat-history/" data-go="n10"><span>Chat History</span></a><a class="item" href="../output-parsers/" data-go="n11_1"><span>Output Parsers</span></a><a class="item" href="../structured-output/" data-go="n11_2"><span>Structured Output</span></a><a class="item" href="../the-story-of-chains/" data-go="n12_1"><span>The Story of Chains</span></a><a class="item" href="../pipe-runnables/" data-go="n12_2"><span>Pipe &amp; Runnables</span></a><a class="item" href="../common-runnables/" data-go="n13"><span>Common Runnables</span></a><a class="item" href="../why-tools/" data-go="n15_1"><span>Why Tools?</span></a><a class="item" href="../tool-calling-in-code/" data-go="n15_2"><span>Tool Calling in Code</span></a><a class="item" href="../crypto-price-project/" data-go="n37"><span>Crypto Price Project</span></a><a class="item" href="../web-search-with-tavily/" data-go="n15_3"><span>Web Search with Tavily</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 3"><span class="chev">▼</span><span><span class="ul">Unit 3</span><span class="un">Chat with Your Data (RAG)</span></span></button><div class="ulist"><a class="item" href="../what-is-rag/" data-go="n34"><span>What is RAG?</span></a><a class="item" href="../what-is-an-embedding-vector/" data-go="n19_1"><span>What Is an Embedding Vector?</span></a><a class="item" href="../from-chunk-to-vector/" data-go="n19_2"><span>From Chunk to Vector</span></a><a class="item" href="../store-and-search/" data-go="n20_1"><span>Store and Search</span></a><a class="item" href="../measuring-similarity/" data-go="n20_2"><span>Measuring Similarity</span></a><a class="item" href="../fast-search-ann/" data-go="n20_3"><span>Fast Search (ANN)</span></a><a class="item" href="../document-loaders/" data-go="n16"><span>Document Loaders</span></a><a class="item" href="../web-loaders/" data-go="n17"><span>Web Loaders</span></a><a class="item on" href="../text-chunking/" data-go="n18"><span>Text Chunking</span></a><a class="item" href="../build-a-rag-app/" data-go="n21"><span>Build a RAG App</span></a><a class="item" href="../chat-with-history-rag/" data-go="n22"><span>Chat with History (RAG)</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 4"><span class="chev">▼</span><span><span class="ul">Unit 4</span><span class="un">Agents with LangGraph</span></span></button><div class="ulist"><a class="item" href="../why-langgraph/" data-go="n23_1"><span>Why LangGraph?</span></a><a class="item" href="../six-workflows/" data-go="n23_2"><span>Six Workflows</span></a><a class="item" href="../chains-vs-graphs/" data-go="n24"><span>Chains vs Graphs</span></a><a class="item" href="../what-is-state/" data-go="n25_1"><span>What Is State?</span></a><a class="item" href="../state-types-reducers/" data-go="n25_2"><span>State Types &amp; Reducers</span></a><a class="item" href="../building-a-graph/" data-go="n26_1"><span>Building a Graph</span></a><a class="item" href="../conditional-edges/" data-go="n26_2"><span>Conditional Edges</span></a><a class="item" href="../the-pipeline-idea/" data-go="n27_1"><span>The Pipeline Idea</span></a><a class="item" href="../build-and-run/" data-go="n27_2"><span>Build and Run</span></a><a class="item" href="../fan-out-and-fan-in/" data-go="n28_1"><span>Fan-Out and Fan-In</span></a><a class="item" href="../merging-with-reducers/" data-go="n28_2"><span>Merging with Reducers</span></a><a class="item" href="../write-review-rewrite/" data-go="n29_1"><span>Write, Review, Rewrite</span></a><a class="item" href="../run-it-then-add-tools/" data-go="n29_2"><span>Run It, Then Add Tools</span></a><a class="item" href="../memory/" data-go="n30"><span>Memory</span></a><a class="item" href="../human-in-the-loop/" data-go="n31"><span>Human-in-the-Loop</span></a><a class="item" href="../conditional-rag/" data-go="n32"><span>Conditional RAG</span></a></div></div></nav>
 </aside>
 
 <main>
   <div id="mhead"><button id="mbtn2" aria-label="Open menu">☰</button><svg class="mlogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="mbt"><b>Generative AI</b><small>by Dhruv Narang</small></div></div>
   <header class="top" id="head">
-    <div class="hmid"><div class="crumb" id="crumb"></div><h2 class="htitle" id="title"></h2></div>
+    <div class="hmid"><div class="crumb" id="crumb">Unit 3 · 9 of 11</div><h1 class="htitle" id="title">Text Chunking</h1></div>
     <div class="seg" id="tabs"></div>
     <button class="sq" id="share" title="Share this lesson" aria-label="Share this lesson"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>
     <button class="sq" id="big" title="Bigger text (A)">Aa</button>
     <button class="sq" id="focus" title="Full screen reading (F) · Esc to exit">⛶</button>
   </header>
-  <div class="view" id="view"></div>
+  <div class="view" id="view"><div class="read solo"><article class="art" id="art"><h2 class="c1" id="what-is-chunking">What Is Chunking?</h2>
+<blockquote class="def"><span class="deflab">Definition</span>
+<p><strong>Chunking</strong> means cutting a long text into small pieces called <strong>chunks</strong>. Each chunk is embedded and stored on its own.</p>
+</blockquote>
+<figure class="visual"><div class="ck-text"><span class="ck c1">Abstract Large pre-trained language models have been shown to store factual knowledge in their parameters, and achieve state-of-the-art results when ﬁne-tuned on down- stream NLP tasks. However, their ability to access and precisely manipulate knowl-</span> <span class="ck c2">edge is still limited, and hence on knowledge-intensive tasks, their performance lags behind task-speciﬁc architectures. Additionally, providing provenance for their decisions and updating their world knowledge remain open research problems. Pre-</span> <span class="ck c3">trained models with a differentiable access mechanism to explicit non-parametric memory have so far been only investigated for extractive downstream tasks. We explore a general-purpose ﬁne-tuning</span></div><div class="ck-leg"><span><i class="sw c1"></i>chunk 1</span><span><i class="sw c2"></i>chunk 2</span><span><i class="sw c3"></i>chunk 3</span></div><div class="em-cap">The text of a real page of a PDF, cut into 3 chunks. Each colour is one chunk.</div><div class="em-point"><b>Input:</b> a long text, such as a PDF, a web page or a file. <b>Output:</b> many short chunks. Each one is a Document, with the metadata of its source.</div></figure>
+<hr />
+<h2 class="c2" id="text-splitters-four-kinds">Text Splitters: Four Kinds</h2>
+<blockquote class="def"><span class="deflab">Definition</span>
+<p>A <strong>text splitter</strong> is the LangChain object that does the cutting. You create it, and then call a method on it. LangChain has several, in four kinds.</p>
+</blockquote>
+<figure class="visual"><div class="em-tbl ck-tbl"><table>
+<tr><th>Strategy</th><th>How it decides where to cut</th><th>LangChain splitters</th><th>Good for</th></tr>
+<tr><td>Length-based</td><td>every N characters, or every N tokens</td><td><code>CharacterTextSplitter</code><br><code>TokenTextSplitter</code></td><td>simple text, or a strict token limit</td></tr>
+<tr class="hi"><td>Text-structure-based<br>(recursive)</td><td>paragraph breaks first, then lines, then words, then characters</td><td style="white-space: nowrap"><code>RecursiveCharacterTextSplitter</code></td><td><b>the best general choice</b></td></tr>
+<tr><td>Document-structure-based</td><td>follows the structure of the document: headers, tags, objects, functions</td><td><code>MarkdownHeaderTextSplitter</code><br><code>HTMLHeaderTextSplitter</code><br><code>RecursiveJsonSplitter</code><br>code splitters (<code>Language</code>)</td><td>Markdown, HTML, JSON and source code</td></tr>
+<tr><td>Semantic</td><td>where the meaning changes, using embeddings</td><td><code>SemanticChunker</code><br>(the <code>langchain-experimental</code> package)</td><td>long texts that jump between topics</td></tr>
+</table></div>
+</figure>
+<hr />
+<h2 class="c3" id="recursivecharactertextsplitter-the-best-choice">RecursiveCharacterTextSplitter: The Best Choice</h2>
+<p>The LangChain docs call it the recommended splitter for generic text. It cuts at natural places, always in the same order.</p>
+<figure class="visual"><div class="hl" data-x="1"><pre><span class="n">splitter</span> <span class="o">=</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">(</span>
+    <span class="n">chunk_size</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span>
+    <span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span>
+    <span class="n">separators</span><span class="o">=</span><span class="p">[</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="s2">""</span><span class="p">],</span>
+<span class="p">)</span></pre></div>
+<div class="bnt rt4 three" style="grid-template-columns: repeat(4, 1fr)"><div class="bnt-t c3"><div class="bnt-h">Try first</div><div class="bnt-b">A paragraph break</div><div class="bnt-p"><code>\n\n</code></div></div><div class="bnt-t c1"><div class="bnt-h">If a piece is still too big</div><div class="bnt-b">A new line</div><div class="bnt-p"><code>\n</code></div></div><div class="bnt-t c4"><div class="bnt-h">Still too big</div><div class="bnt-b">A space between words</div><div class="bnt-p"><code>&quot; &quot;</code></div></div><div class="bnt-t c3"><div class="bnt-h">Last resort</div><div class="bnt-b">Any single character</div><div class="bnt-p"><code>&quot;&quot;</code></div></div></div><div class="em-point"><b>Recursive</b> means: try the best separator first. Only if a piece is still bigger than the chunk size, try the next one. So paragraphs and sentences stay whole wherever they can.</div>
+<div class="em-point"><b>Chunk size</b> and <b>chunk overlap</b> are the other two settings. The next section shows them.</div>
+</figure>
+<hr />
+<h2 class="c4" id="chunk-size-and-chunk-overlap">Chunk Size and Chunk Overlap</h2>
+<blockquote class="def"><span class="deflab">Definition</span>
+<p>Two settings control the chunks. <strong>Chunk size</strong> is how big each chunk is. <strong>Chunk overlap</strong> is how much of the end of a chunk is repeated at the start of the next one.</p>
+</blockquote>
+<figure class="visual"><div class="em-fig"><svg class="em-svg" viewBox="0 0 1026 270" xmlns="http://www.w3.org/2000/svg" role="img"><text x="10" y="53" font-size="14" font-weight="800" fill="#0e3b3a">the page text</text><rect x="118.0" y="30" width="880.8" height="40" rx="9" fill="#fff" stroke="#c9c3b6" stroke-width="1.6"/><rect x="405.2" y="38" width="323.2" height="24" rx="4" fill="#f3c9bb"/><text x="130.0" y="55" font-size="14" fill="#1f2a2a" font-family="Consolas, monospace" textLength="856.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">approach, RAG-Token, can predict each target token based on a different document. In the following, we</text><text x="10" y="123" font-size="14" font-weight="800" fill="#0e3b3a">one chunk</text><rect x="118.0" y="100" width="620.4" height="40" rx="9" fill="#eef7f7" stroke="#1a5c5b" stroke-width="1.6"/><rect x="405.2" y="108" width="323.2" height="24" rx="4" fill="#c9583a"/><text x="130.0" y="125" font-size="14" fill="#1f2a2a" font-family="Consolas, monospace" textLength="277.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">approach, RAG-Token, can predict </text><text x="407.2" y="125" font-size="14" fill="#fff" font-family="Consolas, monospace" textLength="319.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">each target token based on a different</text><text x="10" y="193" font-size="14" font-weight="800" fill="#0e3b3a">the next chunk</text><rect x="395.2" y="170" width="603.6" height="40" rx="9" fill="#fbf1d3" stroke="#c9b25f" stroke-width="1.6"/><rect x="405.2" y="178" width="323.2" height="24" rx="4" fill="#c9583a"/><text x="407.2" y="195" font-size="14" fill="#fff" font-family="Consolas, monospace" textLength="319.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">each target token based on a different</text><text x="726.4" y="195" font-size="14" fill="#1f2a2a" font-family="Consolas, monospace" textLength="260.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> document. In the following, we</text><path d="M 407.2 220 L 407.2 230 L 726.4 230 L 726.4 220" fill="none" stroke="#c9583a" stroke-width="2"/><text x="566.8" y="252" font-size="14" font-weight="800" text-anchor="middle" fill="#c9583a">the same 38 characters</text></svg></div><div class="em-cap">Two neighbouring chunks of a paragraph. Here the chunk size is 300 and the chunk overlap is 40.</div><div class="em-point"><b>Chunk size</b> is how big each chunk is, counted in characters.</div><div class="em-point"><b>Chunk overlap</b> is how many characters are repeated. The end of one chunk appears again at the start of the next, so a sentence cut in between is not lost.</div></figure>
+<hr />
+<h2 class="c5" id="two-ways-to-split">Two Ways to Split</h2>
+<p>A text splitter has two methods. They differ in what you give it, and in what you get back.</p>
+<figure class="visual"><div class="bnt rt4 three" style="grid-template-columns: repeat(2, 1fr)">
+  <div class="bnt-t c3"><div class="bnt-h">Method 1</div><div class="bnt-b">split_text</div><div class="bnt-p"><b>You give:</b> a plain string<br><b>You get:</b> a list of strings<br><br><code>[&quot;chunk 1 text&quot;,</code><br><code>&nbsp;&quot;chunk 2 text&quot;, ...]</code></div></div>
+  <div class="bnt-t c4"><div class="bnt-h">Method 2</div><div class="bnt-b">split_documents</div><div class="bnt-p"><b>You give:</b> a list of Documents, from a loader<br><b>You get:</b> a list of Documents, one for each chunk<br><br><code>[Document(</code><br><code>&nbsp;&nbsp;metadata={'source': ..., 'page': 0},</code><br><code>&nbsp;&nbsp;page_content='chunk 1 text'), ...]</code></div></div>
+</div>
+<div class="hl" data-x="1"><pre><span class="n">string_chunks</span> <span class="o">=</span> <span class="n">splitter</span><span class="o">.</span><span class="n">split_text</span><span class="p">(</span><span class="n">raw_string</span><span class="p">)</span>
+<span class="n">docs_chunks</span> <span class="o">=</span> <span class="n">splitter</span><span class="o">.</span><span class="n">split_documents</span><span class="p">(</span><span class="n">docs</span><span class="p">)</span></pre></div>
+<div class="em-point"><b>Use split_documents for files from a loader.</b> Every chunk keeps the metadata of its Document, so later we know the source and the page. <code>split_text</code> gives only the text, so that information is lost.</div>
+</figure>
+<div class="docs"><span class="docs-l">Docs</span><a href="https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter" target="_blank" rel="noopener">LangChain: recursive text splitter</a><a href="https://docs.langchain.com/oss/python/integrations/splitters" target="_blank" rel="noopener">LangChain: all text splitters</a></div>
+
+<hr />
+<h2 class="c1" id="packages-and-install">Packages and Install</h2>
+<p>The code in this lesson needs three packages.</p>
+<figure class="visual"><div class="em-point"><b>The splitters have their own package.</b> The splitter classes are not inside <code>langchain</code>. Install the package that holds them.</div><div class="em-tbl ck-tbl"><table><tr><th>Package</th><th>What it gives you</th></tr><tr><td><code>langchain-text-splitters</code></td><td>the splitter classes, like <code>RecursiveCharacterTextSplitter</code></td></tr><tr><td><code>langchain-community</code></td><td>the loaders that make the Documents you split, like <code>PyPDFLoader</code></td></tr><tr><td><code>pypdf</code></td><td>reads the PDF for <code>PyPDFLoader</code></td></tr></table></div><div class="hl" data-x="1"><pre>pip install langchain-text-splitters langchain-community pypdf</pre></div><div class="em-point"><b>The import.</b> <code>from langchain_text_splitters import RecursiveCharacterTextSplitter</code></div><div class="em-point"><b>If a package is missing,</b> Python stops with an import error that names it. Install it and run again.</div>
+</figure>
+<hr /><div class="sc-head code-head">Code</div><details class="codecard"><summary><span class="cc-t">Text chunking with the recursive splitter</span><span class="cc-f">01_text_chunking.py · 35 lines</span><span class="cc-show">Show code</span></summary><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span></pre></div></td><td class="code"><div><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dotenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dotenv</span>
+
+<span class="n">load_dotenv</span><span class="p">()</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_community.document_loaders</span><span class="w"> </span><span class="kn">import</span> <span class="n">TextLoader</span> <span class="p">,</span> <span class="n">PyPDFLoader</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_text_splitters</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecursiveCharacterTextSplitter</span>
+
+<span class="sd">"""RecursiveCharacterTextSplitter: tries </span>
+
+<span class="sd">, then </span>
+<span class="sd">, then space, then any char"""</span>
+<span class="n">splitter</span> <span class="o">=</span>  <span class="n">RecursiveCharacterTextSplitter</span><span class="p">(</span><span class="n">chunk_size</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span><span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">40</span> <span class="p">,</span>  <span class="n">separators</span><span class="o">=</span><span class="p">[</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="s2">""</span><span class="p">])</span>
+
+<span class="n">raw_string</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">Generative AI is transforming modern software engineering.</span>
+<span class="s2">Developers build agents and RAG pipelines using LangChain and LCEL.</span>
+<span class="s2">Text Splitters break large text into smaller, manageable chunks.</span>
+<span class="s2">This prevents context window overflow and improves search precision.</span>
+<span class="s2">"""</span>
+
+<span class="sd">"""1. split_text: str -&gt; list of str"""</span>
+<span class="n">string_chunks</span> <span class="o">=</span> <span class="n">splitter</span><span class="o">.</span><span class="n">split_text</span><span class="p">(</span><span class="n">raw_string</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">string_chunks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">string_chunks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">string_chunks</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+
+<span class="sd">"""2. split_documents: list of Documents -&gt; smaller Documents (metadata kept)"""</span>
+<span class="n">loader</span> <span class="o">=</span> <span class="n">PyPDFLoader</span><span class="p">(</span><span class="s2">"data/rag_paper.pdf"</span><span class="p">)</span>
+<span class="n">docs</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+
+<span class="n">docs_chunks</span> <span class="o">=</span> <span class="n">splitter</span><span class="o">.</span><span class="n">split_documents</span><span class="p">(</span><span class="n">docs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">docs_chunks</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">metadata</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">docs_chunks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">docs_chunks</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+</pre></div></td></tr></table></div>
+</details></article></div></div>
 </main>
 <button id="mbtn" aria-label="Open menu">☰</button>
 <div id="scrim"></div>

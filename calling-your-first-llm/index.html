@@ -3,31 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calling Your First LLM | Generative AI Notes</title>
-<meta name="description" content="Package and API key for each company, then call Gemini, Groq and Mistral">
+<title>Calling Your First LLM – GenAI Basics | Generative AI Notes</title>
+<meta name="description" content="Package and API key for each company, then call Gemini, Groq and Mistral. Every LLM comes from a different company.">
 <link rel="canonical" href="https://genai-notes.vercel.app/calling-your-first-llm/">
 <meta name="theme-color" content="#0e3b3a">
+<meta name="author" content="Dhruv Narang">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:site_name" content="Generative AI Notes">
-<meta property="og:title" content="Calling Your First LLM | Generative AI Notes">
-<meta property="og:description" content="Package and API key for each company, then call Gemini, Groq and Mistral">
-<meta property="og:type" content="website">
+<meta property="og:title" content="Calling Your First LLM – GenAI Basics | Generative AI Notes">
+<meta property="og:description" content="Package and API key for each company, then call Gemini, Groq and Mistral. Every LLM comes from a different company.">
+<meta property="og:type" content="article">
 <meta property="og:url" content="https://genai-notes.vercel.app/calling-your-first-llm/">
 <meta property="og:image" content="https://genai-notes.vercel.app/og/calling-your-first-llm.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Calling Your First LLM | Generative AI Notes">
-<meta name="twitter:description" content="Package and API key for each company, then call Gemini, Groq and Mistral">
+<meta name="twitter:title" content="Calling Your First LLM – GenAI Basics | Generative AI Notes">
+<meta name="twitter:description" content="Package and API key for each company, then call Gemini, Groq and Mistral. Every LLM comes from a different company.">
 <meta name="twitter:image" content="https://genai-notes.vercel.app/og/calling-your-first-llm.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://genai-notes.vercel.app/calling-your-first-llm/#article", "headline": "Calling Your First LLM", "description": "Package and API key for each company, then call Gemini, Groq and Mistral. Every LLM comes from a different company.", "url": "https://genai-notes.vercel.app/calling-your-first-llm/", "mainEntityOfPage": "https://genai-notes.vercel.app/calling-your-first-llm/", "image": "https://genai-notes.vercel.app/og/calling-your-first-llm.jpg", "inLanguage": "en", "author": {"@type": "Person", "name": "Dhruv Narang"}, "publisher": {"@type": "Person", "name": "Dhruv Narang"}, "isPartOf": {"@id": "https://genai-notes.vercel.app/#site"}, "articleSection": "Start Here: GenAI Basics", "dateModified": "2026-11-25"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://genai-notes.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Syllabus", "item": "https://genai-notes.vercel.app/syllabus/"}, {"@type": "ListItem", "position": 3, "name": "Calling Your First LLM", "item": "https://genai-notes.vercel.app/calling-your-first-llm/"}]}, {"@type": "WebSite", "@id": "https://genai-notes.vercel.app/#site", "name": "Generative AI Notes", "url": "https://genai-notes.vercel.app/", "inLanguage": "en", "author": {"@type": "Person", "name": "Dhruv Narang"}}]}</script>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
-<link rel="stylesheet" href="../assets/app.css?v=fb6c1197">
+<link rel="stylesheet" href="../assets/app.css?v=7ee62bb5">
 </head>
 <body>
 
 <aside>
   <div class="brand">
-    <svg class="blogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="bt"><h1>Generative AI</h1><p>by Dhruv Narang</p></div>
+    <svg class="blogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="bt"><div class="bn">Generative AI</div><p>by Dhruv Narang</p></div>
     <button class="rb" data-side title="Collapse sidebar (S)">«</button>
   </div>
   <div class="rail">
@@ -36,19 +39,134 @@
   </div>
   <div class="search"><input id="q" placeholder="Search all notes…" autocomplete="off"></div>
   <div class="hits" id="hits" hidden></div>
-  <nav id="nav"></nav>
+  <nav id="nav"><a class="item" href="../" data-go="home"><span class="ic">⌂</span>Home</a><a class="item" href="../syllabus/" data-go="syllabus"><span class="ic">≡</span>Syllabus</a><div class="unit"><button class="uhead" data-unit="Unit 1"><span class="chev">▼</span><span><span class="ul">Unit 1</span><span class="un">Start Here: GenAI Basics</span></span></button><div class="ulist"><a class="item" href="../what-is-genai/" data-go="n02_1"><span>What is GenAI?</span></a><a class="item" href="../genai-in-action/" data-go="n02_2"><span>GenAI in Action</span></a><a class="item" href="../what-is-an-llm/" data-go="n03_1"><span>What is an LLM?</span></a><a class="item" href="../prompt-to-response/" data-go="n03_2"><span>Prompt to Response</span></a><a class="item" href="../virtual-environment-uv/" data-go="n05"><span>Virtual Environment &amp; uv</span></a><a class="item" href="../api-keys-and-limits/" data-go="n35"><span>API Keys and Limits</span></a><a class="item on" href="../calling-your-first-llm/" data-go="n04_1"><span>Calling Your First LLM</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 2"><span class="chev">▼</span><span><span class="ul">Unit 2</span><span class="un">Build with LangChain</span></span></button><div class="ulist"><a class="item" href="../whats-the-issue/" data-go="n04_2"><span>What&#x27;s the Issue?</span></a><a class="item" href="../what-is-langchain/" data-go="n06_1"><span>What is LangChain?</span></a><a class="item" href="../your-first-langchain-call/" data-go="n06_2"><span>Your First LangChain Call</span></a><a class="item" href="../temperature-max-tokens/" data-go="n04_3"><span>Temperature &amp; Max Tokens</span></a><a class="item" href="../what-is-a-prompt/" data-go="n07_1"><span>What is a Prompt?</span></a><a class="item" href="../writing-messages/" data-go="n07_2"><span>Writing Messages</span></a><a class="item" href="../prompt-templates/" data-go="n07_3"><span>Prompt Templates</span></a><a class="item" href="../your-first-chatbot/" data-go="n36"><span>Your First Chatbot</span></a><a class="item" href="../chat-history/" data-go="n10"><span>Chat History</span></a><a class="item" href="../output-parsers/" data-go="n11_1"><span>Output Parsers</span></a><a class="item" href="../structured-output/" data-go="n11_2"><span>Structured Output</span></a><a class="item" href="../the-story-of-chains/" data-go="n12_1"><span>The Story of Chains</span></a><a class="item" href="../pipe-runnables/" data-go="n12_2"><span>Pipe &amp; Runnables</span></a><a class="item" href="../common-runnables/" data-go="n13"><span>Common Runnables</span></a><a class="item" href="../why-tools/" data-go="n15_1"><span>Why Tools?</span></a><a class="item" href="../tool-calling-in-code/" data-go="n15_2"><span>Tool Calling in Code</span></a><a class="item" href="../crypto-price-project/" data-go="n37"><span>Crypto Price Project</span></a><a class="item" href="../web-search-with-tavily/" data-go="n15_3"><span>Web Search with Tavily</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 3"><span class="chev">▼</span><span><span class="ul">Unit 3</span><span class="un">Chat with Your Data (RAG)</span></span></button><div class="ulist"><a class="item" href="../what-is-rag/" data-go="n34"><span>What is RAG?</span></a><a class="item" href="../what-is-an-embedding-vector/" data-go="n19_1"><span>What Is an Embedding Vector?</span></a><a class="item" href="../from-chunk-to-vector/" data-go="n19_2"><span>From Chunk to Vector</span></a><a class="item" href="../store-and-search/" data-go="n20_1"><span>Store and Search</span></a><a class="item" href="../measuring-similarity/" data-go="n20_2"><span>Measuring Similarity</span></a><a class="item" href="../fast-search-ann/" data-go="n20_3"><span>Fast Search (ANN)</span></a><a class="item" href="../document-loaders/" data-go="n16"><span>Document Loaders</span></a><a class="item" href="../web-loaders/" data-go="n17"><span>Web Loaders</span></a><a class="item" href="../text-chunking/" data-go="n18"><span>Text Chunking</span></a><a class="item" href="../build-a-rag-app/" data-go="n21"><span>Build a RAG App</span></a><a class="item" href="../chat-with-history-rag/" data-go="n22"><span>Chat with History (RAG)</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 4"><span class="chev">▼</span><span><span class="ul">Unit 4</span><span class="un">Agents with LangGraph</span></span></button><div class="ulist"><a class="item" href="../why-langgraph/" data-go="n23_1"><span>Why LangGraph?</span></a><a class="item" href="../six-workflows/" data-go="n23_2"><span>Six Workflows</span></a><a class="item" href="../chains-vs-graphs/" data-go="n24"><span>Chains vs Graphs</span></a><a class="item" href="../what-is-state/" data-go="n25_1"><span>What Is State?</span></a><a class="item" href="../state-types-reducers/" data-go="n25_2"><span>State Types &amp; Reducers</span></a><a class="item" href="../building-a-graph/" data-go="n26_1"><span>Building a Graph</span></a><a class="item" href="../conditional-edges/" data-go="n26_2"><span>Conditional Edges</span></a><a class="item" href="../the-pipeline-idea/" data-go="n27_1"><span>The Pipeline Idea</span></a><a class="item" href="../build-and-run/" data-go="n27_2"><span>Build and Run</span></a><a class="item" href="../fan-out-and-fan-in/" data-go="n28_1"><span>Fan-Out and Fan-In</span></a><a class="item" href="../merging-with-reducers/" data-go="n28_2"><span>Merging with Reducers</span></a><a class="item" href="../write-review-rewrite/" data-go="n29_1"><span>Write, Review, Rewrite</span></a><a class="item" href="../run-it-then-add-tools/" data-go="n29_2"><span>Run It, Then Add Tools</span></a><a class="item" href="../memory/" data-go="n30"><span>Memory</span></a><a class="item" href="../human-in-the-loop/" data-go="n31"><span>Human-in-the-Loop</span></a><a class="item" href="../conditional-rag/" data-go="n32"><span>Conditional RAG</span></a></div></div></nav>
 </aside>
 
 <main>
   <div id="mhead"><button id="mbtn2" aria-label="Open menu">☰</button><svg class="mlogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="mbt"><b>Generative AI</b><small>by Dhruv Narang</small></div></div>
   <header class="top" id="head">
-    <div class="hmid"><div class="crumb" id="crumb"></div><h2 class="htitle" id="title"></h2></div>
+    <div class="hmid"><div class="crumb" id="crumb">Unit 1 · 7 of 7</div><h1 class="htitle" id="title">Calling Your First LLM</h1></div>
     <div class="seg" id="tabs"></div>
     <button class="sq" id="share" title="Share this lesson" aria-label="Share this lesson"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>
     <button class="sq" id="big" title="Bigger text (A)">Aa</button>
     <button class="sq" id="focus" title="Full screen reading (F) · Esc to exit">⛶</button>
   </header>
-  <div class="view" id="view"></div>
+  <div class="view" id="view"><div class="read solo"><article class="art" id="art"><h2 class="c1" id="1-before-you-call-an-llm">1. Before You Call an LLM</h2>
+<p><strong>Every LLM comes from a different company.</strong> OpenAI makes GPT, Anthropic makes Claude, Google makes Gemini, Mistral AI makes Mistral, and Groq runs open models.</p>
+<p>To use any of them from your code, you need two things:</p>
+<ol>
+<li>Its <mark class="hp">package</mark>: the Python library you download with <code>pip install</code>.</li>
+<li>Its <mark class="hk">API key</mark>: your secret password to that company's model.</li>
+</ol>
+<p>So for every company you use, you download its package and get its API key. Here they are:</p>
+<figure class="visual"><div class="exl prov">
+  <div class="exl-h"><span>Company</span><span>Install the package</span><span>Get the API key</span><span>Documentation</span></div>
+  <div class="exl-r"><b>OpenAI <small>GPT</small></b><span class="in">pip install openai</span><span class="d">platform.openai.com</span><span class="d"><a href="https://developers.openai.com/api/docs" target="_blank" rel="noopener">developers.openai.com/api/docs ↗</a></span></div>
+  <div class="exl-r"><b>Anthropic <small>Claude</small></b><span class="in">pip install anthropic</span><span class="d">console.anthropic.com</span><span class="d"><a href="https://platform.claude.com/docs/en/home" target="_blank" rel="noopener">platform.claude.com/docs ↗</a></span></div>
+  <div class="exl-r"><b>Google <small>Gemini</small></b><span class="in">pip install google-genai</span><span class="d">aistudio.google.com</span><span class="d"><a href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener">ai.google.dev/gemini-api/docs ↗</a></span></div>
+  <div class="exl-r"><b>Mistral AI <small>Mistral</small></b><span class="in">pip install mistralai</span><span class="d">console.mistral.ai</span><span class="d"><a href="https://docs.mistral.ai" target="_blank" rel="noopener">docs.mistral.ai ↗</a></span></div>
+  <div class="exl-r"><b>Groq <small>open models</small></b><span class="in">pip install groq</span><span class="d">console.groq.com</span><span class="d"><a href="https://console.groq.com/docs/overview" target="_blank" rel="noopener">console.groq.com/docs ↗</a></span></div>
+</div>
+</figure>
+<div class="sc-head code-head">Code</div><details class="codecard"><summary><span class="cc-t">Calling Gemini</span><span class="cc-f">callinggemini.py · 17 lines</span><span class="cc-show">Show code</span></summary><div class="cc-install">First install the package: <code>pip install google-genai python-dotenv</code></div><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dotenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dotenv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">google</span><span class="w"> </span><span class="kn">import</span> <span class="n">genai</span>
+
+<span class="n">load_dotenv</span><span class="p">()</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">genai</span><span class="o">.</span><span class="n">Client</span><span class="p">(</span><span class="n">api_key</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"GOOGLE_API_KEY"</span><span class="p">))</span>
+
+<span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">models</span><span class="o">.</span><span class="n">generate_content</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"gemini-2.5-flash"</span><span class="p">,</span>
+    <span class="n">contents</span><span class="o">=</span><span class="s2">"What is the capital of India?"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</pre></div></td></tr></table></div>
+</details><details class="codecard"><summary><span class="cc-t">Calling Groq</span><span class="cc-f">callinggroq.py · 18 lines</span><span class="cc-show">Show code</span></summary><div class="cc-install">First install the package: <code>pip install groq python-dotenv</code></div><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dotenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dotenv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">groq</span><span class="w"> </span><span class="kn">import</span> <span class="n">Groq</span>
+
+<span class="n">load_dotenv</span><span class="p">()</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">Groq</span><span class="p">(</span><span class="n">api_key</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"GROQ_API_KEY"</span><span class="p">))</span>
+
+<span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">completions</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"openai/gpt-oss-20b"</span><span class="p">,</span>
+    <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="s2">"What is the capital of India?"</span><span class="p">}],</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
+
+
+<span class="c1"># Models that work on the free plan:</span>
+<span class="c1"># openai/gpt-oss-20b</span>
+</pre></div></td></tr></table></div>
+</details><details class="codecard"><summary><span class="cc-t">Calling Mistral</span><span class="cc-f">callingmistral.py · 19 lines</span><span class="cc-show">Show code</span></summary><div class="cc-install">First install the package: <code>pip install mistralai python-dotenv</code></div><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dotenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dotenv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mistralai.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mistral</span>
+
+<span class="n">load_dotenv</span><span class="p">()</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">Mistral</span><span class="p">(</span><span class="n">api_key</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"MISTRAL_API_KEY"</span><span class="p">))</span>
+
+<span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">complete</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"open-mistral-nemo"</span><span class="p">,</span>
+    <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="s2">"What is the capital of India?"</span><span class="p">}],</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
+
+
+<span class="c1"># Models that work on our plan:</span>
+<span class="c1"># open-mistral-nemo</span>
+<span class="c1"># ministral-3b-latest</span>
+</pre></div></td></tr></table></div>
+</details></article></div></div>
 </main>
 <button id="mbtn" aria-label="Open menu">☰</button>
 <div id="scrim"></div>

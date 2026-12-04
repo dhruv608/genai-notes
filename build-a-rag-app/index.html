@@ -3,31 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Build a RAG App | Generative AI Notes</title>
-<meta name="description" content="The two parts of a RAG app, load and split, embed and store, first and next run, retrieve, augment and generate, and other models and stores">
+<title>Build a RAG App – RAG Tutorial | Generative AI Notes</title>
+<meta name="description" content="The two parts of a RAG app, load and split, embed and store, first and next run, retrieve, augment and generate, and other models and stores.">
 <link rel="canonical" href="https://genai-notes.vercel.app/build-a-rag-app/">
 <meta name="theme-color" content="#0e3b3a">
+<meta name="author" content="Dhruv Narang">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:site_name" content="Generative AI Notes">
-<meta property="og:title" content="Build a RAG App | Generative AI Notes">
-<meta property="og:description" content="The two parts of a RAG app, load and split, embed and store, first and next run, retrieve, augment and generate, and other models and stores">
-<meta property="og:type" content="website">
+<meta property="og:title" content="Build a RAG App – RAG Tutorial | Generative AI Notes">
+<meta property="og:description" content="The two parts of a RAG app, load and split, embed and store, first and next run, retrieve, augment and generate, and other models and stores.">
+<meta property="og:type" content="article">
 <meta property="og:url" content="https://genai-notes.vercel.app/build-a-rag-app/">
 <meta property="og:image" content="https://genai-notes.vercel.app/og/build-a-rag-app.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Build a RAG App | Generative AI Notes">
-<meta name="twitter:description" content="The two parts of a RAG app, load and split, embed and store, first and next run, retrieve, augment and generate, and other models and stores">
+<meta name="twitter:title" content="Build a RAG App – RAG Tutorial | Generative AI Notes">
+<meta name="twitter:description" content="The two parts of a RAG app, load and split, embed and store, first and next run, retrieve, augment and generate, and other models and stores.">
 <meta name="twitter:image" content="https://genai-notes.vercel.app/og/build-a-rag-app.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://genai-notes.vercel.app/build-a-rag-app/#article", "headline": "Build a RAG App", "description": "The two parts of a RAG app, load and split, embed and store, first and next run, retrieve, augment and generate, and other models and stores.", "url": "https://genai-notes.vercel.app/build-a-rag-app/", "mainEntityOfPage": "https://genai-notes.vercel.app/build-a-rag-app/", "image": "https://genai-notes.vercel.app/og/build-a-rag-app.jpg", "inLanguage": "en", "author": {"@type": "Person", "name": "Dhruv Narang"}, "publisher": {"@type": "Person", "name": "Dhruv Narang"}, "isPartOf": {"@id": "https://genai-notes.vercel.app/#site"}, "articleSection": "Chat with Your Data (RAG)", "dateModified": "2026-12-04"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://genai-notes.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Syllabus", "item": "https://genai-notes.vercel.app/syllabus/"}, {"@type": "ListItem", "position": 3, "name": "Build a RAG App", "item": "https://genai-notes.vercel.app/build-a-rag-app/"}]}, {"@type": "WebSite", "@id": "https://genai-notes.vercel.app/#site", "name": "Generative AI Notes", "url": "https://genai-notes.vercel.app/", "inLanguage": "en", "author": {"@type": "Person", "name": "Dhruv Narang"}}]}</script>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
-<link rel="stylesheet" href="../assets/app.css?v=fb6c1197">
+<link rel="stylesheet" href="../assets/app.css?v=7ee62bb5">
 </head>
 <body>
 
 <aside>
   <div class="brand">
-    <svg class="blogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="bt"><h1>Generative AI</h1><p>by Dhruv Narang</p></div>
+    <svg class="blogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="bt"><div class="bn">Generative AI</div><p>by Dhruv Narang</p></div>
     <button class="rb" data-side title="Collapse sidebar (S)">«</button>
   </div>
   <div class="rail">
@@ -36,19 +39,236 @@
   </div>
   <div class="search"><input id="q" placeholder="Search all notes…" autocomplete="off"></div>
   <div class="hits" id="hits" hidden></div>
-  <nav id="nav"></nav>
+  <nav id="nav"><a class="item" href="../" data-go="home"><span class="ic">⌂</span>Home</a><a class="item" href="../syllabus/" data-go="syllabus"><span class="ic">≡</span>Syllabus</a><div class="unit"><button class="uhead" data-unit="Unit 1"><span class="chev">▼</span><span><span class="ul">Unit 1</span><span class="un">Start Here: GenAI Basics</span></span></button><div class="ulist"><a class="item" href="../what-is-genai/" data-go="n02_1"><span>What is GenAI?</span></a><a class="item" href="../genai-in-action/" data-go="n02_2"><span>GenAI in Action</span></a><a class="item" href="../what-is-an-llm/" data-go="n03_1"><span>What is an LLM?</span></a><a class="item" href="../prompt-to-response/" data-go="n03_2"><span>Prompt to Response</span></a><a class="item" href="../virtual-environment-uv/" data-go="n05"><span>Virtual Environment &amp; uv</span></a><a class="item" href="../api-keys-and-limits/" data-go="n35"><span>API Keys and Limits</span></a><a class="item" href="../calling-your-first-llm/" data-go="n04_1"><span>Calling Your First LLM</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 2"><span class="chev">▼</span><span><span class="ul">Unit 2</span><span class="un">Build with LangChain</span></span></button><div class="ulist"><a class="item" href="../whats-the-issue/" data-go="n04_2"><span>What&#x27;s the Issue?</span></a><a class="item" href="../what-is-langchain/" data-go="n06_1"><span>What is LangChain?</span></a><a class="item" href="../your-first-langchain-call/" data-go="n06_2"><span>Your First LangChain Call</span></a><a class="item" href="../temperature-max-tokens/" data-go="n04_3"><span>Temperature &amp; Max Tokens</span></a><a class="item" href="../what-is-a-prompt/" data-go="n07_1"><span>What is a Prompt?</span></a><a class="item" href="../writing-messages/" data-go="n07_2"><span>Writing Messages</span></a><a class="item" href="../prompt-templates/" data-go="n07_3"><span>Prompt Templates</span></a><a class="item" href="../your-first-chatbot/" data-go="n36"><span>Your First Chatbot</span></a><a class="item" href="../chat-history/" data-go="n10"><span>Chat History</span></a><a class="item" href="../output-parsers/" data-go="n11_1"><span>Output Parsers</span></a><a class="item" href="../structured-output/" data-go="n11_2"><span>Structured Output</span></a><a class="item" href="../the-story-of-chains/" data-go="n12_1"><span>The Story of Chains</span></a><a class="item" href="../pipe-runnables/" data-go="n12_2"><span>Pipe &amp; Runnables</span></a><a class="item" href="../common-runnables/" data-go="n13"><span>Common Runnables</span></a><a class="item" href="../why-tools/" data-go="n15_1"><span>Why Tools?</span></a><a class="item" href="../tool-calling-in-code/" data-go="n15_2"><span>Tool Calling in Code</span></a><a class="item" href="../crypto-price-project/" data-go="n37"><span>Crypto Price Project</span></a><a class="item" href="../web-search-with-tavily/" data-go="n15_3"><span>Web Search with Tavily</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 3"><span class="chev">▼</span><span><span class="ul">Unit 3</span><span class="un">Chat with Your Data (RAG)</span></span></button><div class="ulist"><a class="item" href="../what-is-rag/" data-go="n34"><span>What is RAG?</span></a><a class="item" href="../what-is-an-embedding-vector/" data-go="n19_1"><span>What Is an Embedding Vector?</span></a><a class="item" href="../from-chunk-to-vector/" data-go="n19_2"><span>From Chunk to Vector</span></a><a class="item" href="../store-and-search/" data-go="n20_1"><span>Store and Search</span></a><a class="item" href="../measuring-similarity/" data-go="n20_2"><span>Measuring Similarity</span></a><a class="item" href="../fast-search-ann/" data-go="n20_3"><span>Fast Search (ANN)</span></a><a class="item" href="../document-loaders/" data-go="n16"><span>Document Loaders</span></a><a class="item" href="../web-loaders/" data-go="n17"><span>Web Loaders</span></a><a class="item" href="../text-chunking/" data-go="n18"><span>Text Chunking</span></a><a class="item on" href="../build-a-rag-app/" data-go="n21"><span>Build a RAG App</span></a><a class="item" href="../chat-with-history-rag/" data-go="n22"><span>Chat with History (RAG)</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 4"><span class="chev">▼</span><span><span class="ul">Unit 4</span><span class="un">Agents with LangGraph</span></span></button><div class="ulist"><a class="item" href="../why-langgraph/" data-go="n23_1"><span>Why LangGraph?</span></a><a class="item" href="../six-workflows/" data-go="n23_2"><span>Six Workflows</span></a><a class="item" href="../chains-vs-graphs/" data-go="n24"><span>Chains vs Graphs</span></a><a class="item" href="../what-is-state/" data-go="n25_1"><span>What Is State?</span></a><a class="item" href="../state-types-reducers/" data-go="n25_2"><span>State Types &amp; Reducers</span></a><a class="item" href="../building-a-graph/" data-go="n26_1"><span>Building a Graph</span></a><a class="item" href="../conditional-edges/" data-go="n26_2"><span>Conditional Edges</span></a><a class="item" href="../the-pipeline-idea/" data-go="n27_1"><span>The Pipeline Idea</span></a><a class="item" href="../build-and-run/" data-go="n27_2"><span>Build and Run</span></a><a class="item" href="../fan-out-and-fan-in/" data-go="n28_1"><span>Fan-Out and Fan-In</span></a><a class="item" href="../merging-with-reducers/" data-go="n28_2"><span>Merging with Reducers</span></a><a class="item" href="../write-review-rewrite/" data-go="n29_1"><span>Write, Review, Rewrite</span></a><a class="item" href="../run-it-then-add-tools/" data-go="n29_2"><span>Run It, Then Add Tools</span></a><a class="item" href="../memory/" data-go="n30"><span>Memory</span></a><a class="item" href="../human-in-the-loop/" data-go="n31"><span>Human-in-the-Loop</span></a><a class="item" href="../conditional-rag/" data-go="n32"><span>Conditional RAG</span></a></div></div></nav>
 </aside>
 
 <main>
   <div id="mhead"><button id="mbtn2" aria-label="Open menu">☰</button><svg class="mlogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="mbt"><b>Generative AI</b><small>by Dhruv Narang</small></div></div>
   <header class="top" id="head">
-    <div class="hmid"><div class="crumb" id="crumb"></div><h2 class="htitle" id="title"></h2></div>
+    <div class="hmid"><div class="crumb" id="crumb">Unit 3 · 10 of 11</div><h1 class="htitle" id="title">Build a RAG App</h1></div>
     <div class="seg" id="tabs"></div>
     <button class="sq" id="share" title="Share this lesson" aria-label="Share this lesson"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>
     <button class="sq" id="big" title="Bigger text (A)">Aa</button>
     <button class="sq" id="focus" title="Full screen reading (F) · Esc to exit">⛶</button>
   </header>
-  <div class="view" id="view"></div>
+  <div class="view" id="view"><div class="read solo"><article class="art" id="art"><h2 class="c1" id="the-rag-app-two-parts">The RAG App: Two Parts</h2>
+<p>A RAG app has two parts. The first builds the knowledge base, once. The second answers a question, every time.</p>
+<figure class="visual"><div class="stp-l" style="margin-top: 14px">Build the knowledge base, once</div><div class="bnt rt4 three" style="grid-template-columns: repeat(4, 1fr)"><div class="bnt-t c3"><div class="bnt-h">Load</div><div class="bnt-b">The loader</div><div class="bnt-p">The PDF becomes Documents</div></div><div class="bnt-t c3"><div class="bnt-h">Split</div><div class="bnt-b">The text splitter</div><div class="bnt-p">The Documents become chunks</div></div><div class="bnt-t c3"><div class="bnt-h">Embed</div><div class="bnt-b">The embedding model</div><div class="bnt-p">Each chunk becomes a vector</div></div><div class="bnt-t c3"><div class="bnt-h">Store</div><div class="bnt-b">Chroma</div><div class="bnt-p">The chunks and their vectors are saved</div></div></div><div class="stp-l" style="margin-top: 14px">Answer a question, every time</div><div class="bnt rt4 three" style="grid-template-columns: repeat(4, 1fr)"><div class="bnt-t c4"><div class="bnt-h">Embed</div><div class="bnt-b">The question</div><div class="bnt-p">The same embedding model makes its vector</div></div><div class="bnt-t c4"><div class="bnt-h">Retrieve</div><div class="bnt-b">The closest chunks</div><div class="bnt-p">The store returns the most similar chunks</div></div><div class="bnt-t c4"><div class="bnt-h">Augment</div><div class="bnt-b">The prompt</div><div class="bnt-p">The chunks and the question go into it</div></div><div class="bnt-t c4"><div class="bnt-h">Generate</div><div class="bnt-b">The LLM</div><div class="bnt-p">It answers from the chunks</div></div></div></figure>
+<hr />
+<h2 class="c2" id="packages-and-install">Packages and Install</h2>
+<p>This app needs a few packages and two keys. Install them first.</p>
+<figure class="visual"><div class="em-point"><b>Install everything once.</b> The app uses a few packages. Each one does a different job.</div><div class="em-tbl ck-tbl"><table><tr><th>Job</th><th>Package</th><th>Note</th></tr><tr><td>Load the PDF</td><td><code>langchain-community</code> and <code>pypdf</code></td><td>the loader class, and the package that reads PDFs</td></tr><tr><td>Split the text</td><td><code>langchain-text-splitters</code></td><td>the splitter classes</td></tr><tr><td>Embed (make vectors)</td><td><code>langchain-google-genai</code></td><td>Gemini embeddings. Free tier, with a free key from Google AI Studio</td></tr><tr><td>Store the vectors</td><td><code>langchain-chroma</code></td><td>Chroma, saved in a local folder</td></tr><tr><td>Chat model</td><td><code>langchain-groq</code></td><td>for <code>init_chat_model</code> with a Groq model. Free key from Groq</td></tr><tr><td>Read the keys</td><td><code>python-dotenv</code></td><td>loads the keys from the <code>.env</code> file</td></tr></table></div><div class="hl" data-x="1"><pre>pip install langchain langchain-community langchain-text-splitters langchain-google-genai langchain-chroma langchain-groq pypdf python-dotenv</pre></div><div class="em-point"><b>The keys go in .env.</b> Use your own keys. Never put them in the code, and never upload this file.</div><div class="hl" data-x="1"><pre>GOOGLE_API_KEY=your-google-key-here
+GROQ_API_KEY=your-groq-key-here</pre></div><div class="em-point"><b>Another provider?</b> Only the provider package and the model name change. For example, <code>langchain-mistralai</code> for Mistral. The rest of the code stays the same.</div>
+</figure>
+<hr />
+<h2 class="c3" id="load-and-split">Load and Split</h2>
+<p>The first two steps. You have seen both: the document loaders and the text splitters.</p>
+<figure class="visual"><div class="hl" data-x="1"><pre><span class="n">loader</span> <span class="o">=</span> <span class="n">PyPDFLoader</span><span class="p">(</span><span class="s2">"location of the PDF"</span><span class="p">)</span>
+<span class="n">docs</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="n">splitter</span> <span class="o">=</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">(</span><span class="n">chunk_size</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span><span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="n">doc_chunks</span> <span class="o">=</span> <span class="n">splitter</span><span class="o">.</span><span class="n">split_documents</span><span class="p">(</span><span class="n">docs</span><span class="p">)</span></pre></div>
+<div class="em-point"><b>The loader</b> reads the PDF and gives one Document for each page.</div>
+<div class="em-point"><b>The splitter</b> cuts the Documents into chunks of up to 500 characters, with an overlap of 50.</div>
+</figure>
+<hr />
+<h2 class="c4" id="embed-and-store">Embed and Store</h2>
+<p>Each chunk becomes a vector, and the vectors are saved in a vector store. This app uses Chroma.</p>
+<figure class="visual"><div class="hl" data-x="1"><pre><span class="n">DB_DIR</span> <span class="o">=</span> <span class="s2">"./chroma_db"</span>
+<span class="n">COLLECTION_NAME</span> <span class="o">=</span> <span class="s2">"rag_knowledge"</span>
+
+<span class="n">embeddingModel</span> <span class="o">=</span> <span class="n">GoogleGenerativeAIEmbeddings</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"models/gemini-embedding-001"</span><span class="p">)</span>
+
+<span class="n">vector_store</span> <span class="o">=</span> <span class="n">Chroma</span><span class="o">.</span><span class="n">from_documents</span><span class="p">(</span>
+    <span class="n">documents</span><span class="o">=</span><span class="n">doc_chunks</span><span class="p">,</span>
+    <span class="n">embedding</span><span class="o">=</span><span class="n">embeddingModel</span><span class="p">,</span>
+    <span class="n">persist_directory</span><span class="o">=</span><span class="n">DB_DIR</span><span class="p">,</span>
+    <span class="n">collection_name</span><span class="o">=</span><span class="n">COLLECTION_NAME</span><span class="p">,</span>
+<span class="p">)</span></pre></div>
+<div class="em-point"><b>embeddingModel</b> turns text into a vector. This is the model that embeds every chunk.</div>
+<div class="em-point"><b>Chroma.from_documents</b> embeds all the chunks and saves them with their vectors.</div>
+<div class="em-point"><b>persist_directory</b> is the folder where the database is saved. <b>collection_name</b> is the name of this collection inside Chroma.</div>
+<div class="em-point"><b>The same embedding model is used later to embed the question.</b> Only then can the question and the chunks be compared.</div>
+</figure>
+<hr />
+<h2 class="c5" id="first-run-and-next-run">First Run and Next Run</h2>
+<p>Building the knowledge base takes time and costs embedding calls. So the app does it only once.</p>
+<figure class="visual"><div class="hl" data-x="1"><pre><span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">DB_DIR</span><span class="p">):</span>
+    <span class="c1"># first run: load, split, embed and store</span>
+    <span class="o">...</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">vector_store</span> <span class="o">=</span> <span class="n">Chroma</span><span class="p">(</span>
+        <span class="n">persist_directory</span><span class="o">=</span><span class="n">DB_DIR</span><span class="p">,</span>
+        <span class="n">embedding_function</span><span class="o">=</span><span class="n">embeddingModel</span><span class="p">,</span>
+        <span class="n">collection_name</span><span class="o">=</span><span class="n">COLLECTION_NAME</span><span class="p">,</span>
+    <span class="p">)</span></pre></div>
+<div class="bnt rt4 three" style="grid-template-columns: repeat(2, 1fr)"><div class="bnt-t c3"><div class="bnt-h">First run</div><div class="bnt-b">No saved database yet</div><div class="bnt-p">The app loads, splits, embeds and stores. The database is saved in the folder.</div></div><div class="bnt-t c1"><div class="bnt-h">Next runs</div><div class="bnt-b">The folder exists</div><div class="bnt-p">The app only opens the saved database. No embedding calls, so it starts fast.</div></div></div><div class="em-point"><b>To build the database again,</b> delete the folder.</div>
+</figure>
+<hr />
+<h2 class="c1" id="retrieve-the-closest-chunks">Retrieve the Closest Chunks</h2>
+<p>The question is turned into a vector, and the store returns the chunks that are closest to it.</p>
+<figure class="visual"><div class="hl" data-x="1"><pre><span class="n">user_question</span> <span class="o">=</span> <span class="s2">"what is main advantage of Retrieval-Augmented Generation?"</span>
+<span class="n">retrieved_docs</span><span class="o">=</span> <span class="n">vector_store</span><span class="o">.</span><span class="n">similarity_search</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="n">user_question</span><span class="p">,</span><span class="n">k</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">context_text</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">doc</span><span class="o">.</span><span class="n">page_content</span> <span class="k">for</span> <span class="n">doc</span> <span class="ow">in</span> <span class="n">retrieved_docs</span><span class="p">])</span></pre></div>
+<div class="em-point"><b>similarity_search</b> embeds the question and compares it with the stored vectors. It returns the <b>k</b> closest chunks. Here <code>k=3</code>, so three chunks come back.</div>
+<div class="em-point"><b>context_text</b> joins the text of those chunks into one block.</div>
+</figure>
+<hr />
+<h2 class="c2" id="augment-and-generate">Augment and Generate</h2>
+<p>The chunks and the question go into a prompt, and the LLM answers from them.</p>
+<figure class="visual"><div class="bnt rt4 three" style="grid-template-columns: repeat(2, 1fr)"><div class="bnt-t c3"><div class="bnt-h">System message</div><div class="bnt-b">The rule for the LLM</div><div class="bnt-p">You are a helpful AI assistant. Answer the user's question ONLY based on the provided context. If the answer cannot be found in the context, say 'I cannot find the answer in the provided documents.'</div></div><div class="bnt-t c4"><div class="bnt-h">Human message</div><div class="bnt-b">The chunks and the question</div><div class="bnt-p"><code>Context:</code> the chunks<br><code>Question:</code> the user's question</div></div></div><div class="hl" data-x="1"><pre><span class="n">model</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">"groq:openai/gpt-oss-20b"</span><span class="p">)</span>
+<span class="n">rag_chain</span> <span class="o">=</span> <span class="n">rag_prompt</span> <span class="o">|</span> <span class="n">model</span> <span class="o">|</span> <span class="n">StrOutputParser</span><span class="p">()</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">rag_chain</span><span class="o">.</span><span class="n">invoke</span><span class="p">({</span><span class="s2">"context"</span><span class="p">:</span><span class="n">context_text</span> <span class="p">,</span> <span class="s2">"question"</span><span class="p">:</span><span class="n">user_question</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span></pre></div>
+<div class="em-point"><b>The system message is the key.</b> It tells the LLM to answer only from the context. If the answer is not there, the LLM says so, and does not guess.</div>
+<div class="em-point"><b>The chain</b> is the prompt, then the model, then the parser. You built chains like this in the LCEL lessons.</div>
+</figure>
+<hr />
+<h2 class="c3" id="things-to-try">Things to Try</h2>
+<p>Run the app and change one thing at a time.</p>
+<figure class="visual"><div class="bnt rt4 three" style="grid-template-columns: repeat(3, 1fr)"><div class="bnt-t c3"><div class="bnt-h">Change k</div><div class="bnt-b">How many chunks</div><div class="bnt-p">Try a smaller and a bigger <code>k</code>. Too few chunks and the answer may be missing. Too many add noise and cost.</div></div><div class="bnt-t c1"><div class="bnt-h">Change the question</div><div class="bnt-b">Ask something else</div><div class="bnt-p">Ask about another part of the document and see which chunks come back.</div></div><div class="bnt-t c4"><div class="bnt-h">Ask what is not there</div><div class="bnt-b">A question the document does not answer</div><div class="bnt-p">The LLM replies: I cannot find the answer in the provided documents.</div></div></div></figure>
+<hr />
+<h2 class="c4" id="other-embedding-models-and-vector-stores">Other Embedding Models and Vector Stores</h2>
+<p>Chroma and Gemini are one choice. These are others.</p>
+<figure class="visual"><div class="em-tbl ck-tbl"><table>
+<tr><th>Embedding model</th><th>Package</th><th>Note</th></tr>
+<tr class="hi"><td>gemini-embedding-001</td><td><code>langchain-google-genai</code></td><td>free tier, with a free key from Google AI Studio. Makes vectors of 3072 numbers.</td></tr>
+<tr><td>mistral-embed</td><td><code>langchain-mistralai</code></td><td>works only if your plan includes API use. On the free plan, the API can give an error (402). Check your plan on the Mistral site. Makes vectors of 1024 numbers.</td></tr>
+<tr><td>sentence-transformers/all-MiniLM-L6-v2</td><td><code>langchain-huggingface</code></td><td>free, runs on your own computer</td></tr>
+</table></div>
+<div class="em-tbl ck-tbl"><table>
+<tr><th>Vector store</th><th>Package</th><th>Note</th></tr>
+<tr class="hi"><td>Chroma</td><td><code>langchain-chroma</code></td><td>saves to a local folder</td></tr>
+<tr><td>FAISS</td><td><code>faiss-cpu</code></td><td>fast, in memory</td></tr>
+<tr><td>Pinecone, Qdrant, Weaviate</td><td>their own packages</td><td>in the cloud, for production</td></tr>
+</table></div>
+</figure>
+<hr /><div class="sc-head code-head">Code</div><details class="codecard"><summary><span class="cc-t">Simple RAG with Chroma and Gemini</span><span class="cc-f">01_simple_rag.py · 63 lines</span><span class="cc-show">Show code</span></summary><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span></pre></div></td><td class="code"><div><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dotenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dotenv</span>
+<span class="n">load_dotenv</span><span class="p">()</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_community.document_loaders</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyPDFLoader</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_text_splitters</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecursiveCharacterTextSplitter</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_google_genai</span><span class="w"> </span><span class="kn">import</span> <span class="n">GoogleGenerativeAIEmbeddings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_chroma</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chroma</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.prompts</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChatPromptTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.output_parsers</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrOutputParser</span>
+
+<span class="n">DB_DIR</span> <span class="o">=</span> <span class="s2">"./chroma_db"</span>
+<span class="n">COLLECTION_NAME</span> <span class="o">=</span> <span class="s2">"rag_knowledge"</span>
+
+<span class="c1"># print(f"Step 1: Loaded {len(docs)} pages from PDF.")</span>
+<span class="c1"># print(f"Step 2: Created {len(doc_chunks)} chunks.")</span>
+
+
+<span class="sd">"""Embedding model: text -&gt; a list of numbers (vector)"""</span>
+<span class="n">embeddingModel</span> <span class="o">=</span> <span class="n">GoogleGenerativeAIEmbeddings</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"models/gemini-embedding-001"</span><span class="p">)</span>
+
+<span class="sd">"""First run: load -&gt; split -&gt; embed -&gt; store in Chroma (saved in ./chroma_db). Next runs: open the saved DB"""</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">DB_DIR</span><span class="p">):</span>
+    <span class="n">loader</span> <span class="o">=</span> <span class="n">PyPDFLoader</span><span class="p">(</span><span class="s2">"data/iitd_ug_rules.pdf"</span><span class="p">)</span>
+    <span class="n">docs</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+    <span class="n">splitter</span> <span class="o">=</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">(</span><span class="n">chunk_size</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span><span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+    <span class="n">doc_chunks</span> <span class="o">=</span> <span class="n">splitter</span><span class="o">.</span><span class="n">split_documents</span><span class="p">(</span><span class="n">docs</span><span class="p">)</span>
+    
+    <span class="n">vector_store</span> <span class="o">=</span> <span class="n">Chroma</span><span class="o">.</span><span class="n">from_documents</span><span class="p">(</span><span class="n">documents</span><span class="o">=</span><span class="n">doc_chunks</span><span class="p">,</span>
+                                     <span class="n">embedding</span><span class="o">=</span><span class="n">embeddingModel</span><span class="p">,</span>
+                                     <span class="n">persist_directory</span><span class="o">=</span><span class="n">DB_DIR</span><span class="p">,</span>
+                                     <span class="n">collection_name</span><span class="o">=</span><span class="n">COLLECTION_NAME</span>
+                                     <span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+     <span class="n">vector_store</span> <span class="o">=</span> <span class="n">Chroma</span><span class="p">(</span>
+        <span class="n">persist_directory</span><span class="o">=</span><span class="n">DB_DIR</span><span class="p">,</span>
+        <span class="n">embedding_function</span><span class="o">=</span><span class="n">embeddingModel</span><span class="p">,</span>
+        <span class="n">collection_name</span><span class="o">=</span><span class="n">COLLECTION_NAME</span>
+     <span class="p">)</span>
+    
+<span class="n">user_question</span> <span class="o">=</span> <span class="s2">"How much attendance is needed to request an I grade?"</span>
+
+<span class="sd">"""Retrieve: find the 3 chunks closest in meaning to the question"""</span>
+<span class="n">retrieved_docs</span><span class="o">=</span> <span class="n">vector_store</span><span class="o">.</span><span class="n">similarity_search</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="n">user_question</span><span class="p">,</span><span class="n">k</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">context_text</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">doc</span><span class="o">.</span><span class="n">page_content</span> <span class="k">for</span> <span class="n">doc</span> <span class="ow">in</span> <span class="n">retrieved_docs</span><span class="p">])</span>
+
+<span class="sd">"""Augment + Generate: put the chunks in the prompt, the LLM answers from them"""</span>
+<span class="n">rag_prompt</span> <span class="o">=</span> <span class="n">ChatPromptTemplate</span><span class="o">.</span><span class="n">from_messages</span><span class="p">([</span>
+    <span class="p">(</span><span class="s2">"system"</span><span class="p">,</span> <span class="s2">"You are a helpful AI assistant. Answer the user's question ONLY based on the provided context. If the answer cannot be found in the context, say 'I cannot find the answer in the provided documents.'"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"human"</span><span class="p">,</span> <span class="s2">"Context:</span><span class="se">\n</span><span class="si">{context}</span><span class="se">\n\n</span><span class="s2">Question: </span><span class="si">{question}</span><span class="s2">"</span><span class="p">)</span>
+<span class="p">])</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">"groq:openai/gpt-oss-20b"</span><span class="p">)</span>
+
+<span class="n">rag_chain</span> <span class="o">=</span> <span class="n">rag_prompt</span> <span class="o">|</span> <span class="n">model</span> <span class="o">|</span> <span class="n">StrOutputParser</span><span class="p">()</span>
+
+<span class="n">response</span> <span class="o">=</span> <span class="n">rag_chain</span><span class="o">.</span><span class="n">invoke</span><span class="p">({</span><span class="s2">"context"</span><span class="p">:</span><span class="n">context_text</span> <span class="p">,</span> <span class="s2">"question"</span><span class="p">:</span><span class="n">user_question</span><span class="p">})</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+
+
+<span class="c1"># </span>
+</pre></div></td></tr></table></div>
+</details></article></div></div>
 </main>
 <button id="mbtn" aria-label="Open menu">☰</button>
 <div id="scrim"></div>

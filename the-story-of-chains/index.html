@@ -3,31 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Story of Chains | Generative AI Notes</title>
-<meta name="description" content="Old chains, the 3 repeated steps, deprecation">
+<title>The Story of Chains – LangChain Tutorial | Generative AI Notes</title>
+<meta name="description" content="Old chains, the 3 repeated steps, deprecation. Every app we built repeats the same three steps by hand.">
 <link rel="canonical" href="https://genai-notes.vercel.app/the-story-of-chains/">
 <meta name="theme-color" content="#0e3b3a">
+<meta name="author" content="Dhruv Narang">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:site_name" content="Generative AI Notes">
-<meta property="og:title" content="The Story of Chains | Generative AI Notes">
-<meta property="og:description" content="Old chains, the 3 repeated steps, deprecation">
-<meta property="og:type" content="website">
+<meta property="og:title" content="The Story of Chains – LangChain Tutorial | Generative AI Notes">
+<meta property="og:description" content="Old chains, the 3 repeated steps, deprecation. Every app we built repeats the same three steps by hand.">
+<meta property="og:type" content="article">
 <meta property="og:url" content="https://genai-notes.vercel.app/the-story-of-chains/">
 <meta property="og:image" content="https://genai-notes.vercel.app/og/the-story-of-chains.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Story of Chains | Generative AI Notes">
-<meta name="twitter:description" content="Old chains, the 3 repeated steps, deprecation">
+<meta name="twitter:title" content="The Story of Chains – LangChain Tutorial | Generative AI Notes">
+<meta name="twitter:description" content="Old chains, the 3 repeated steps, deprecation. Every app we built repeats the same three steps by hand.">
 <meta name="twitter:image" content="https://genai-notes.vercel.app/og/the-story-of-chains.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://genai-notes.vercel.app/the-story-of-chains/#article", "headline": "The Story of Chains", "description": "Old chains, the 3 repeated steps, deprecation. Every app we built repeats the same three steps by hand.", "url": "https://genai-notes.vercel.app/the-story-of-chains/", "mainEntityOfPage": "https://genai-notes.vercel.app/the-story-of-chains/", "image": "https://genai-notes.vercel.app/og/the-story-of-chains.jpg", "inLanguage": "en", "author": {"@type": "Person", "name": "Dhruv Narang"}, "publisher": {"@type": "Person", "name": "Dhruv Narang"}, "isPartOf": {"@id": "https://genai-notes.vercel.app/#site"}, "articleSection": "Build with LangChain", "dateModified": "2026-11-30"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://genai-notes.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Syllabus", "item": "https://genai-notes.vercel.app/syllabus/"}, {"@type": "ListItem", "position": 3, "name": "The Story of Chains", "item": "https://genai-notes.vercel.app/the-story-of-chains/"}]}, {"@type": "WebSite", "@id": "https://genai-notes.vercel.app/#site", "name": "Generative AI Notes", "url": "https://genai-notes.vercel.app/", "inLanguage": "en", "author": {"@type": "Person", "name": "Dhruv Narang"}}]}</script>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
-<link rel="stylesheet" href="../assets/app.css?v=fb6c1197">
+<link rel="stylesheet" href="../assets/app.css?v=7ee62bb5">
 </head>
 <body>
 
 <aside>
   <div class="brand">
-    <svg class="blogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="bt"><h1>Generative AI</h1><p>by Dhruv Narang</p></div>
+    <svg class="blogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="bt"><div class="bn">Generative AI</div><p>by Dhruv Narang</p></div>
     <button class="rb" data-side title="Collapse sidebar (S)">«</button>
   </div>
   <div class="rail">
@@ -36,19 +39,141 @@
   </div>
   <div class="search"><input id="q" placeholder="Search all notes…" autocomplete="off"></div>
   <div class="hits" id="hits" hidden></div>
-  <nav id="nav"></nav>
+  <nav id="nav"><a class="item" href="../" data-go="home"><span class="ic">⌂</span>Home</a><a class="item" href="../syllabus/" data-go="syllabus"><span class="ic">≡</span>Syllabus</a><div class="unit"><button class="uhead" data-unit="Unit 1"><span class="chev">▼</span><span><span class="ul">Unit 1</span><span class="un">Start Here: GenAI Basics</span></span></button><div class="ulist"><a class="item" href="../what-is-genai/" data-go="n02_1"><span>What is GenAI?</span></a><a class="item" href="../genai-in-action/" data-go="n02_2"><span>GenAI in Action</span></a><a class="item" href="../what-is-an-llm/" data-go="n03_1"><span>What is an LLM?</span></a><a class="item" href="../prompt-to-response/" data-go="n03_2"><span>Prompt to Response</span></a><a class="item" href="../virtual-environment-uv/" data-go="n05"><span>Virtual Environment &amp; uv</span></a><a class="item" href="../api-keys-and-limits/" data-go="n35"><span>API Keys and Limits</span></a><a class="item" href="../calling-your-first-llm/" data-go="n04_1"><span>Calling Your First LLM</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 2"><span class="chev">▼</span><span><span class="ul">Unit 2</span><span class="un">Build with LangChain</span></span></button><div class="ulist"><a class="item" href="../whats-the-issue/" data-go="n04_2"><span>What&#x27;s the Issue?</span></a><a class="item" href="../what-is-langchain/" data-go="n06_1"><span>What is LangChain?</span></a><a class="item" href="../your-first-langchain-call/" data-go="n06_2"><span>Your First LangChain Call</span></a><a class="item" href="../temperature-max-tokens/" data-go="n04_3"><span>Temperature &amp; Max Tokens</span></a><a class="item" href="../what-is-a-prompt/" data-go="n07_1"><span>What is a Prompt?</span></a><a class="item" href="../writing-messages/" data-go="n07_2"><span>Writing Messages</span></a><a class="item" href="../prompt-templates/" data-go="n07_3"><span>Prompt Templates</span></a><a class="item" href="../your-first-chatbot/" data-go="n36"><span>Your First Chatbot</span></a><a class="item" href="../chat-history/" data-go="n10"><span>Chat History</span></a><a class="item" href="../output-parsers/" data-go="n11_1"><span>Output Parsers</span></a><a class="item" href="../structured-output/" data-go="n11_2"><span>Structured Output</span></a><a class="item on" href="../the-story-of-chains/" data-go="n12_1"><span>The Story of Chains</span></a><a class="item" href="../pipe-runnables/" data-go="n12_2"><span>Pipe &amp; Runnables</span></a><a class="item" href="../common-runnables/" data-go="n13"><span>Common Runnables</span></a><a class="item" href="../why-tools/" data-go="n15_1"><span>Why Tools?</span></a><a class="item" href="../tool-calling-in-code/" data-go="n15_2"><span>Tool Calling in Code</span></a><a class="item" href="../crypto-price-project/" data-go="n37"><span>Crypto Price Project</span></a><a class="item" href="../web-search-with-tavily/" data-go="n15_3"><span>Web Search with Tavily</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 3"><span class="chev">▼</span><span><span class="ul">Unit 3</span><span class="un">Chat with Your Data (RAG)</span></span></button><div class="ulist"><a class="item" href="../what-is-rag/" data-go="n34"><span>What is RAG?</span></a><a class="item" href="../what-is-an-embedding-vector/" data-go="n19_1"><span>What Is an Embedding Vector?</span></a><a class="item" href="../from-chunk-to-vector/" data-go="n19_2"><span>From Chunk to Vector</span></a><a class="item" href="../store-and-search/" data-go="n20_1"><span>Store and Search</span></a><a class="item" href="../measuring-similarity/" data-go="n20_2"><span>Measuring Similarity</span></a><a class="item" href="../fast-search-ann/" data-go="n20_3"><span>Fast Search (ANN)</span></a><a class="item" href="../document-loaders/" data-go="n16"><span>Document Loaders</span></a><a class="item" href="../web-loaders/" data-go="n17"><span>Web Loaders</span></a><a class="item" href="../text-chunking/" data-go="n18"><span>Text Chunking</span></a><a class="item" href="../build-a-rag-app/" data-go="n21"><span>Build a RAG App</span></a><a class="item" href="../chat-with-history-rag/" data-go="n22"><span>Chat with History (RAG)</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 4"><span class="chev">▼</span><span><span class="ul">Unit 4</span><span class="un">Agents with LangGraph</span></span></button><div class="ulist"><a class="item" href="../why-langgraph/" data-go="n23_1"><span>Why LangGraph?</span></a><a class="item" href="../six-workflows/" data-go="n23_2"><span>Six Workflows</span></a><a class="item" href="../chains-vs-graphs/" data-go="n24"><span>Chains vs Graphs</span></a><a class="item" href="../what-is-state/" data-go="n25_1"><span>What Is State?</span></a><a class="item" href="../state-types-reducers/" data-go="n25_2"><span>State Types &amp; Reducers</span></a><a class="item" href="../building-a-graph/" data-go="n26_1"><span>Building a Graph</span></a><a class="item" href="../conditional-edges/" data-go="n26_2"><span>Conditional Edges</span></a><a class="item" href="../the-pipeline-idea/" data-go="n27_1"><span>The Pipeline Idea</span></a><a class="item" href="../build-and-run/" data-go="n27_2"><span>Build and Run</span></a><a class="item" href="../fan-out-and-fan-in/" data-go="n28_1"><span>Fan-Out and Fan-In</span></a><a class="item" href="../merging-with-reducers/" data-go="n28_2"><span>Merging with Reducers</span></a><a class="item" href="../write-review-rewrite/" data-go="n29_1"><span>Write, Review, Rewrite</span></a><a class="item" href="../run-it-then-add-tools/" data-go="n29_2"><span>Run It, Then Add Tools</span></a><a class="item" href="../memory/" data-go="n30"><span>Memory</span></a><a class="item" href="../human-in-the-loop/" data-go="n31"><span>Human-in-the-Loop</span></a><a class="item" href="../conditional-rag/" data-go="n32"><span>Conditional RAG</span></a></div></div></nav>
 </aside>
 
 <main>
   <div id="mhead"><button id="mbtn2" aria-label="Open menu">☰</button><svg class="mlogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="mbt"><b>Generative AI</b><small>by Dhruv Narang</small></div></div>
   <header class="top" id="head">
-    <div class="hmid"><div class="crumb" id="crumb"></div><h2 class="htitle" id="title"></h2></div>
+    <div class="hmid"><div class="crumb" id="crumb">Unit 2 · 12 of 18</div><h1 class="htitle" id="title">The Story of Chains</h1></div>
     <div class="seg" id="tabs"></div>
     <button class="sq" id="share" title="Share this lesson" aria-label="Share this lesson"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>
     <button class="sq" id="big" title="Bigger text (A)">Aa</button>
     <button class="sq" id="focus" title="Full screen reading (F) · Esc to exit">⛶</button>
   </header>
-  <div class="view" id="view"></div>
+  <div class="view" id="view"><div class="read solo"><article class="art" id="art"><h2 class="c1" id="1-the-same-3-steps-every-time">1. The Same 3 Steps Every Time</h2>
+<p>Every app we built repeats the same three steps by hand.</p>
+<figure class="visual"><div class="cflw">
+  <div class="cfl-c"><div class="cfl-l">Step 1: prompt</div><code>template.invoke({...})</code></div>
+  <div class="cfl-a">&rarr;</div>
+  <div class="cfl-c"><div class="cfl-l">Step 2: model</div><code>model.invoke(prompt)</code></div>
+  <div class="cfl-a">&rarr;</div>
+  <div class="cfl-c"><div class="cfl-l">Step 3: parser</div><code>parser.invoke(res)</code></div>
+</div>
+<div class="cflw-n">Three calls, every time. The output of one is the input of the next.</div>
+</figure>
+<hr />
+<h2 class="c2" id="2-llmchain-one-prompt-one-model">2. LLMChain: One Prompt, One Model</h2>
+<p>LangChain's first answer (2022) was to join the steps into one object called a <strong>chain</strong>. An <code>LLMChain</code> joins one prompt and one model. You give it the blank, and it gives back the answer as text.</p>
+<figure class="visual"><div class="hl" data-x="1"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_classic.chains.llm</span><span class="w"> </span><span class="kn">import</span> <span class="n">LLMChain</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.prompts</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChatPromptTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"mistralai:open-mistral-nemo"</span><span class="p">)</span>
+
+<span class="n">prompt1</span> <span class="o">=</span> <span class="n">ChatPromptTemplate</span><span class="o">.</span><span class="n">from_template</span><span class="p">(</span>
+    <span class="s2">"What is a catchy company name for a business that makes </span><span class="si">{product}</span><span class="s2">? Give ONLY the name in 2-3 words."</span>
+<span class="p">)</span>
+<span class="n">chain1</span> <span class="o">=</span> <span class="n">LLMChain</span><span class="p">(</span><span class="n">llm</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">prompt</span><span class="o">=</span><span class="n">prompt1</span><span class="p">)</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">chain1</span><span class="o">.</span><span class="n">invoke</span><span class="p">({</span><span class="s2">"product"</span><span class="p">:</span> <span class="s2">"AI model"</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"text"</span><span class="p">])</span></pre></div><div class="em-point"><b>Two examples.</b> Change the product, run again. Nothing else changes.</div><div class="em-tbl ck-tbl"><table><tr><th>You give</th><th>You get</th></tr><tr><td>AI model</td><td>Neural Nexus Labs</td></tr><tr><td>Electric Skateboard</td><td>Volt Glide</td></tr></table></div><div class="em-cap" style="margin:4px 0 14px">Example answers. Yours will be different.</div><div class="em-point"><b>Why use it?</b> The prompt and the model run together, in one call. You do not fill the prompt, call the model and read the reply by hand.</div><div class="em-point"><b>Why plain text?</b> An LLMChain has a <code>StrOutputParser</code> inside. It takes the text out of the model's reply and gives it back under the key <code>'text'</code>.</div>
+</figure>
+<hr />
+<h2 class="c3" id="3-simplesequentialchain-chain-1-into-chain-2">3. SimpleSequentialChain: Chain 1 Into Chain 2</h2>
+<p>A <code>SimpleSequentialChain</code> runs chains one after another. The answer of chain 1 goes into chain 2.</p>
+<figure class="visual"><div class="hl" data-x="1"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_classic.chains.sequential</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleSequentialChain</span>
+
+<span class="n">prompt2</span> <span class="o">=</span> <span class="n">ChatPromptTemplate</span><span class="o">.</span><span class="n">from_template</span><span class="p">(</span>
+    <span class="s2">"Write a punchy 1-line advertising slogan for a company named </span><span class="si">{company_name}</span><span class="s2">."</span>
+<span class="p">)</span>
+<span class="n">chain2</span> <span class="o">=</span> <span class="n">LLMChain</span><span class="p">(</span><span class="n">llm</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">prompt</span><span class="o">=</span><span class="n">prompt2</span><span class="p">)</span>
+
+<span class="n">overall_legacy_chain</span> <span class="o">=</span> <span class="n">SimpleSequentialChain</span><span class="p">(</span>
+    <span class="n">chains</span><span class="o">=</span><span class="p">[</span><span class="n">chain1</span><span class="p">,</span> <span class="n">chain2</span><span class="p">]</span>
+<span class="p">)</span>
+
+<span class="n">final_slogan</span> <span class="o">=</span> <span class="n">overall_legacy_chain</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"Electric Skateboard"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">final_slogan</span><span class="p">)</span></pre></div><div class="em-point"><b>Two examples.</b> Chain 1 writes a company name. Chain 2 writes a slogan for that name.</div><div class="em-tbl ck-tbl"><table><tr><th>You give</th><th>You get</th></tr><tr><td>Electric Skateboard</td><td>Volt Glide: Power Up, Glide On.</td></tr><tr><td>AI model</td><td>QuantumSynth AI: Amplify Your Ideas with Quantum Precision.</td></tr></table></div><div class="em-cap" style="margin:4px 0 14px">Example answers. Yours will be different.</div><div class="em-point"><b>Why use it?</b> Use it when the answer of one step is the input of the next step. Here the name from chain 1 fills the blank <code>{company_name}</code> in chain 2.</div><div class="em-point"><b>What comes back?</b> Only the last answer. The company name in the middle is not shown.</div><div class="em-point"><b><code>.run</code></b> shows a deprecation warning. It still works.</div>
+</figure>
+<hr />
+<h2 class="c4" id="4-whats-the-issue-then">4. What's the Issue, Then?</h2>
+<p>Old chains worked, but they had real problems.</p>
+<figure class="visual"><div class="bnt">
+  <div class="bnt-t big c1"><div class="bnt-h">Issue 1</div><div class="bnt-b">40+ chain classes</div>
+    <div class="bnt-p">A new class for almost every job. You had to know all the names:</div>
+    <div class="bnt-g"><div class="bnt-n"><code>LLMChain</code><span>one prompt + one model</span></div><div class="bnt-n"><code>SimpleSequentialChain</code><span>the output of chain 1 goes into chain 2</span></div><div class="bnt-n"><code>SequentialChain</code><span>many chains, with named inputs and outputs</span></div><div class="bnt-n"><code>ConversationChain</code><span>a chat that remembers</span></div><div class="bnt-n"><code>ConversationalRetrievalChain</code><span>a chat over your documents</span></div><div class="bnt-n"><code>RetrievalQAWithSourcesChain</code><span>answers from documents, with sources</span></div><div class="bnt-n"><code>StuffDocumentsChain</code><span>put all documents into one prompt</span></div><div class="bnt-n"><code>MapReduceDocumentsChain</code><span>summarise each document, then combine</span></div><div class="bnt-n"><code>RefineDocumentsChain</code><span>improve the answer document by document</span></div><div class="bnt-n"><code>LLMMathChain</code><span>solve a maths question with the model</span></div><div class="bnt-n"><code>MultiPromptChain</code><span>pick the right prompt for the question</span></div><div class="bnt-n"><code>TransformChain</code><span>run a plain Python function as a step</span></div><div class="bnt-n"><code>ConstitutionalChain</code><span>check an answer against rules</span></div><div class="bnt-n"><code>OpenAIModerationChain</code><span>flag unsafe text</span></div></div>
+    <div class="bnt-p">&hellip;and 25+ more.</div></div>
+  <div class="bnt-t c2"><div class="bnt-h">Issue 2</div><div class="bnt-b">A black box</div>
+    <div class="bnt-p">You could not put your own step inside a chain. For example: clean the company name before chain 2 uses it.</div></div>
+  <div class="bnt-t c3"><div class="bnt-h">Issue 3</div><div class="bnt-b">Different methods</div>
+    <div class="bnt-p">One job, three names:</div>
+    <div class="bnt-m"><code>chain.run(&hellip;)</code><code>chain.predict(&hellip;)</code><code>chain.apply(&hellip;)</code></div></div>
+  <div class="bnt-t c4"><div class="bnt-h">Issue 4</div><div class="bnt-b">Hard to stream</div>
+    <div class="bnt-p">Some chains could not stream the answer, or run many inputs at once.</div></div>
+  <div class="bnt-t wide neutral"><div class="bnt-h">What happened next</div><div class="bnt-b">Deprecated</div>
+    <div class="bnt-p">2024: old chains deprecated. Oct 2025: LangChain 1.0 moved them to <code>langchain-classic</code>. You only need them to read old code.</div></div>
+</div>
+</figure>
+<div class="sc-head code-head">Code</div><details class="codecard"><summary><span class="cc-t">01_legacy_chains.py</span><span class="cc-f">01_legacy_chains.py · 29 lines</span><span class="cc-show">Show code</span></summary><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span></pre></div></td><td class="code"><div><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dotenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dotenv</span>
+
+<span class="n">load_dotenv</span><span class="p">()</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_classic.chains</span><span class="w"> </span><span class="kn">import</span> <span class="n">LLMChain</span><span class="p">,</span> <span class="n">SimpleSequentialChain</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.prompts</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChatPromptTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"mistralai:open-mistral-nemo"</span><span class="p">)</span>
+
+<span class="sd">"""Old way (2023): LLMChain = prompt + model in one ready-made class"""</span>
+<span class="n">prompt1</span> <span class="o">=</span> <span class="n">ChatPromptTemplate</span><span class="o">.</span><span class="n">from_template</span><span class="p">(</span>
+    <span class="s2">"What is a catchy company name for a business that makes </span><span class="si">{product}</span><span class="s2">? Give ONLY the name in 2-3 words."</span>
+<span class="p">)</span>
+<span class="n">chain1</span> <span class="o">=</span> <span class="n">LLMChain</span><span class="p">(</span><span class="n">llm</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">prompt</span><span class="o">=</span><span class="n">prompt1</span><span class="p">)</span>
+
+
+<span class="n">prompt2</span> <span class="o">=</span> <span class="n">ChatPromptTemplate</span><span class="o">.</span><span class="n">from_template</span><span class="p">(</span>
+    <span class="s2">"Write a punchy 1-line advertising slogan for a company named </span><span class="si">{company_name}</span><span class="s2">."</span>
+<span class="p">)</span>
+<span class="n">chain2</span> <span class="o">=</span> <span class="n">LLMChain</span><span class="p">(</span><span class="n">llm</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">prompt</span><span class="o">=</span><span class="n">prompt2</span><span class="p">)</span>
+
+<span class="sd">"""SimpleSequentialChain: output of chain1 goes into chain2, called with .run()"""</span>
+<span class="n">overall_legacy_chain</span> <span class="o">=</span> <span class="n">SimpleSequentialChain</span><span class="p">(</span>
+    <span class="n">chains</span><span class="o">=</span><span class="p">[</span><span class="n">chain1</span><span class="p">,</span> <span class="n">chain2</span><span class="p">]</span>
+<span class="p">)</span>
+
+<span class="n">final_slogan</span> <span class="o">=</span> <span class="n">overall_legacy_chain</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"Electric Skateboard"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">final_slogan</span><span class="p">)</span>
+</pre></div></td></tr></table></div>
+</details></article></div></div>
 </main>
 <button id="mbtn" aria-label="Open menu">☰</button>
 <div id="scrim"></div>

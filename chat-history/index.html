@@ -3,31 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chat History | Generative AI Notes</title>
-<meta name="description" content="Why LLMs forget, resending the history, the context window and MessagesPlaceholder">
+<title>Chat History – LangChain Tutorial | Generative AI Notes</title>
+<meta name="description" content="Why LLMs forget, resending the history, the context window and MessagesPlaceholder. An LLM is stateless .">
 <link rel="canonical" href="https://genai-notes.vercel.app/chat-history/">
 <meta name="theme-color" content="#0e3b3a">
+<meta name="author" content="Dhruv Narang">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:site_name" content="Generative AI Notes">
-<meta property="og:title" content="Chat History | Generative AI Notes">
-<meta property="og:description" content="Why LLMs forget, resending the history, the context window and MessagesPlaceholder">
-<meta property="og:type" content="website">
+<meta property="og:title" content="Chat History – LangChain Tutorial | Generative AI Notes">
+<meta property="og:description" content="Why LLMs forget, resending the history, the context window and MessagesPlaceholder. An LLM is stateless .">
+<meta property="og:type" content="article">
 <meta property="og:url" content="https://genai-notes.vercel.app/chat-history/">
 <meta property="og:image" content="https://genai-notes.vercel.app/og/chat-history.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Chat History | Generative AI Notes">
-<meta name="twitter:description" content="Why LLMs forget, resending the history, the context window and MessagesPlaceholder">
+<meta name="twitter:title" content="Chat History – LangChain Tutorial | Generative AI Notes">
+<meta name="twitter:description" content="Why LLMs forget, resending the history, the context window and MessagesPlaceholder. An LLM is stateless .">
 <meta name="twitter:image" content="https://genai-notes.vercel.app/og/chat-history.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://genai-notes.vercel.app/chat-history/#article", "headline": "Chat History", "description": "Why LLMs forget, resending the history, the context window and MessagesPlaceholder. An LLM is stateless .", "url": "https://genai-notes.vercel.app/chat-history/", "mainEntityOfPage": "https://genai-notes.vercel.app/chat-history/", "image": "https://genai-notes.vercel.app/og/chat-history.jpg", "inLanguage": "en", "author": {"@type": "Person", "name": "Dhruv Narang"}, "publisher": {"@type": "Person", "name": "Dhruv Narang"}, "isPartOf": {"@id": "https://genai-notes.vercel.app/#site"}, "articleSection": "Build with LangChain", "dateModified": "2026-11-28"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://genai-notes.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Syllabus", "item": "https://genai-notes.vercel.app/syllabus/"}, {"@type": "ListItem", "position": 3, "name": "Chat History", "item": "https://genai-notes.vercel.app/chat-history/"}]}, {"@type": "WebSite", "@id": "https://genai-notes.vercel.app/#site", "name": "Generative AI Notes", "url": "https://genai-notes.vercel.app/", "inLanguage": "en", "author": {"@type": "Person", "name": "Dhruv Narang"}}]}</script>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
-<link rel="stylesheet" href="../assets/app.css?v=fb6c1197">
+<link rel="stylesheet" href="../assets/app.css?v=7ee62bb5">
 </head>
 <body>
 
 <aside>
   <div class="brand">
-    <svg class="blogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="bt"><h1>Generative AI</h1><p>by Dhruv Narang</p></div>
+    <svg class="blogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="bt"><div class="bn">Generative AI</div><p>by Dhruv Narang</p></div>
     <button class="rb" data-side title="Collapse sidebar (S)">«</button>
   </div>
   <div class="rail">
@@ -36,19 +39,246 @@
   </div>
   <div class="search"><input id="q" placeholder="Search all notes…" autocomplete="off"></div>
   <div class="hits" id="hits" hidden></div>
-  <nav id="nav"></nav>
+  <nav id="nav"><a class="item" href="../" data-go="home"><span class="ic">⌂</span>Home</a><a class="item" href="../syllabus/" data-go="syllabus"><span class="ic">≡</span>Syllabus</a><div class="unit"><button class="uhead" data-unit="Unit 1"><span class="chev">▼</span><span><span class="ul">Unit 1</span><span class="un">Start Here: GenAI Basics</span></span></button><div class="ulist"><a class="item" href="../what-is-genai/" data-go="n02_1"><span>What is GenAI?</span></a><a class="item" href="../genai-in-action/" data-go="n02_2"><span>GenAI in Action</span></a><a class="item" href="../what-is-an-llm/" data-go="n03_1"><span>What is an LLM?</span></a><a class="item" href="../prompt-to-response/" data-go="n03_2"><span>Prompt to Response</span></a><a class="item" href="../virtual-environment-uv/" data-go="n05"><span>Virtual Environment &amp; uv</span></a><a class="item" href="../api-keys-and-limits/" data-go="n35"><span>API Keys and Limits</span></a><a class="item" href="../calling-your-first-llm/" data-go="n04_1"><span>Calling Your First LLM</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 2"><span class="chev">▼</span><span><span class="ul">Unit 2</span><span class="un">Build with LangChain</span></span></button><div class="ulist"><a class="item" href="../whats-the-issue/" data-go="n04_2"><span>What&#x27;s the Issue?</span></a><a class="item" href="../what-is-langchain/" data-go="n06_1"><span>What is LangChain?</span></a><a class="item" href="../your-first-langchain-call/" data-go="n06_2"><span>Your First LangChain Call</span></a><a class="item" href="../temperature-max-tokens/" data-go="n04_3"><span>Temperature &amp; Max Tokens</span></a><a class="item" href="../what-is-a-prompt/" data-go="n07_1"><span>What is a Prompt?</span></a><a class="item" href="../writing-messages/" data-go="n07_2"><span>Writing Messages</span></a><a class="item" href="../prompt-templates/" data-go="n07_3"><span>Prompt Templates</span></a><a class="item" href="../your-first-chatbot/" data-go="n36"><span>Your First Chatbot</span></a><a class="item on" href="../chat-history/" data-go="n10"><span>Chat History</span></a><a class="item" href="../output-parsers/" data-go="n11_1"><span>Output Parsers</span></a><a class="item" href="../structured-output/" data-go="n11_2"><span>Structured Output</span></a><a class="item" href="../the-story-of-chains/" data-go="n12_1"><span>The Story of Chains</span></a><a class="item" href="../pipe-runnables/" data-go="n12_2"><span>Pipe &amp; Runnables</span></a><a class="item" href="../common-runnables/" data-go="n13"><span>Common Runnables</span></a><a class="item" href="../why-tools/" data-go="n15_1"><span>Why Tools?</span></a><a class="item" href="../tool-calling-in-code/" data-go="n15_2"><span>Tool Calling in Code</span></a><a class="item" href="../crypto-price-project/" data-go="n37"><span>Crypto Price Project</span></a><a class="item" href="../web-search-with-tavily/" data-go="n15_3"><span>Web Search with Tavily</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 3"><span class="chev">▼</span><span><span class="ul">Unit 3</span><span class="un">Chat with Your Data (RAG)</span></span></button><div class="ulist"><a class="item" href="../what-is-rag/" data-go="n34"><span>What is RAG?</span></a><a class="item" href="../what-is-an-embedding-vector/" data-go="n19_1"><span>What Is an Embedding Vector?</span></a><a class="item" href="../from-chunk-to-vector/" data-go="n19_2"><span>From Chunk to Vector</span></a><a class="item" href="../store-and-search/" data-go="n20_1"><span>Store and Search</span></a><a class="item" href="../measuring-similarity/" data-go="n20_2"><span>Measuring Similarity</span></a><a class="item" href="../fast-search-ann/" data-go="n20_3"><span>Fast Search (ANN)</span></a><a class="item" href="../document-loaders/" data-go="n16"><span>Document Loaders</span></a><a class="item" href="../web-loaders/" data-go="n17"><span>Web Loaders</span></a><a class="item" href="../text-chunking/" data-go="n18"><span>Text Chunking</span></a><a class="item" href="../build-a-rag-app/" data-go="n21"><span>Build a RAG App</span></a><a class="item" href="../chat-with-history-rag/" data-go="n22"><span>Chat with History (RAG)</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 4"><span class="chev">▼</span><span><span class="ul">Unit 4</span><span class="un">Agents with LangGraph</span></span></button><div class="ulist"><a class="item" href="../why-langgraph/" data-go="n23_1"><span>Why LangGraph?</span></a><a class="item" href="../six-workflows/" data-go="n23_2"><span>Six Workflows</span></a><a class="item" href="../chains-vs-graphs/" data-go="n24"><span>Chains vs Graphs</span></a><a class="item" href="../what-is-state/" data-go="n25_1"><span>What Is State?</span></a><a class="item" href="../state-types-reducers/" data-go="n25_2"><span>State Types &amp; Reducers</span></a><a class="item" href="../building-a-graph/" data-go="n26_1"><span>Building a Graph</span></a><a class="item" href="../conditional-edges/" data-go="n26_2"><span>Conditional Edges</span></a><a class="item" href="../the-pipeline-idea/" data-go="n27_1"><span>The Pipeline Idea</span></a><a class="item" href="../build-and-run/" data-go="n27_2"><span>Build and Run</span></a><a class="item" href="../fan-out-and-fan-in/" data-go="n28_1"><span>Fan-Out and Fan-In</span></a><a class="item" href="../merging-with-reducers/" data-go="n28_2"><span>Merging with Reducers</span></a><a class="item" href="../write-review-rewrite/" data-go="n29_1"><span>Write, Review, Rewrite</span></a><a class="item" href="../run-it-then-add-tools/" data-go="n29_2"><span>Run It, Then Add Tools</span></a><a class="item" href="../memory/" data-go="n30"><span>Memory</span></a><a class="item" href="../human-in-the-loop/" data-go="n31"><span>Human-in-the-Loop</span></a><a class="item" href="../conditional-rag/" data-go="n32"><span>Conditional RAG</span></a></div></div></nav>
 </aside>
 
 <main>
   <div id="mhead"><button id="mbtn2" aria-label="Open menu">☰</button><svg class="mlogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="mbt"><b>Generative AI</b><small>by Dhruv Narang</small></div></div>
   <header class="top" id="head">
-    <div class="hmid"><div class="crumb" id="crumb"></div><h2 class="htitle" id="title"></h2></div>
+    <div class="hmid"><div class="crumb" id="crumb">Unit 2 · 9 of 18</div><h1 class="htitle" id="title">Chat History</h1></div>
     <div class="seg" id="tabs"></div>
     <button class="sq" id="share" title="Share this lesson" aria-label="Share this lesson"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>
     <button class="sq" id="big" title="Bigger text (A)">Aa</button>
     <button class="sq" id="focus" title="Full screen reading (F) · Esc to exit">⛶</button>
   </header>
-  <div class="view" id="view"></div>
+  <div class="view" id="view"><div class="read solo"><article class="art" id="art"><h2 class="c1" id="1-an-llm-has-no-memory">1. An LLM Has No Memory</h2>
+<blockquote class="def"><span class="deflab">Definition</span>
+<p>An LLM is <mark class="hp">stateless</mark>. Every call is new, and the model <mark class="hk">does not remember</mark> earlier calls.</p>
+</blockquote>
+<figure class="visual"><div class="cth">
+  <div class="cth-u">My name is Riya.</div>
+  <div class="cth-a">Nice to meet you, Riya!</div>
+  <div class="cth-sep"><span>Next call: the model starts from zero</span></div>
+  <div class="cth-u">What is my name?</div>
+  <div class="cth-a">I don't know your name.</div>
+</div>
+</figure>
+<hr />
+<h2 class="c2" id="2-memory-is-a-list-you-resend">2. Memory Is a List You Resend</h2>
+<p>The model forgets, so <strong>you</strong> keep the memory. Store every message in a list and send the whole list on every call. The reply goes into the list too.</p>
+<figure class="visual"><div class="cht">
+  <div class="cht-l"><div class="chg-t">Your list (the memory)</div>
+    <div class="cx s"><b>system</b>rules</div>
+    <div class="cx h"><b>human</b>question 1</div>
+    <div class="cx a"><b>ai</b>answer 1</div>
+    <div class="cx h"><b>human</b>question 2</div></div>
+  <div class="cht-m"><span>send the whole list</span><i>&rarr;</i></div>
+  <div class="cht-c"><div class="cht-llm">LLM</div></div>
+  <div class="cht-m"><span>reply</span><i>&rarr;</i></div>
+  <div class="cht-r"><div class="cx a"><b>ai</b>answer 2</div><p>Added to the list, ready for the next turn.</p></div>
+</div>
+</figure>
+<hr />
+<h2 class="c3" id="3-what-is-a-context-window">3. What Is a Context Window?</h2>
+<blockquote class="def"><span class="deflab">Definition</span>
+<p>A <strong>context window</strong> is the <mark class="hp">maximum number of tokens</mark> a model can read in <mark class="hk">one call</mark>.</p>
+</blockquote>
+<p>The list grows every turn, so one day it no longer fits.</p>
+<figure class="visual"><div class="chw">
+  <div class="chw-x"><span>Context window sizes</span><u>GPT-4o: 128K tokens</u><u>Mistral Nemo: 128K tokens</u><u>Gemini 2.5 Flash: 1M tokens</u></div>
+</div>
+</figure>
+<hr />
+<div class="sc-head code-head">Code</div><details class="codecard"><summary><span class="cc-t">Chatbot with history</span><span class="cc-f">chat_history.py · 35 lines</span><span class="cc-show">Show code</span></summary><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span></pre></div></td><td class="code"><div><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dotenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dotenv</span>
+<span class="n">load_dotenv</span><span class="p">()</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.messages</span><span class="w"> </span><span class="kn">import</span> <span class="n">AIMessage</span><span class="p">,</span><span class="n">SystemMessage</span><span class="p">,</span><span class="n">HumanMessage</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rich</span><span class="w"> </span><span class="kn">import</span> <span class="nb">print</span>
+
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">"mistralai:mistral-small-2603"</span><span class="p">,</span> <span class="n">temperature</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
+
+<span class="n">chat_history</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">SystemMessage</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="s2">"You are a helpful coding tutor. Keep answers brief."</span><span class="p">)</span>
+<span class="p">]</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">SystemMessage</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="s2">"You are a helpful coding tutor. Keep answers brief."</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"welcome to chatbot type exit to quit"</span><span class="p">)</span>
+
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="n">user_input</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"You : ask any think: "</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">user_input</span> <span class="o">==</span> <span class="s2">"exit"</span><span class="p">:</span>
+        <span class="k">break</span>
+    <span class="n">chat_history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">HumanMessage</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="n">user_input</span><span class="p">))</span>
+    
+    <span class="n">response</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">chat_history</span><span class="p">)</span>
+    
+    <span class="n">chat_history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">AIMessage</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">content</span><span class="p">))</span>
+    
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Bot: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">content</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">chat_history</span><span class="p">)</span>
+    
+        
+</pre></div></td></tr></table></div>
+</details><h2 class="c4" id="4-messagesplaceholder">4. MessagesPlaceholder</h2>
+<blockquote class="def"><span class="deflab">Definition</span>
+<p>A <strong>MessagesPlaceholder</strong> is a slot in a <code>ChatPromptTemplate</code> that you <mark class="hp">fill with a list of messages</mark>.</p>
+</blockquote>
+<p>A normal blank like <code>{state}</code> holds one piece of text. History is a list, so it needs a slot of its own. There are two ways to write it. Pick a tab.</p>
+<figure class="visual"><div class="dw"><div class="dw-c t">
+  <input type="radio" name="dwt" id="t1" checked><label for="t1">("placeholder", ...)</label>
+  <input type="radio" name="dwt" id="t2"><label for="t2">MessagesPlaceholder(...)</label>
+  <div class="hl" data-x="1"><pre><span class="vt1"><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.prompts</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChatPromptTemplate</span></span><span class="vt2"><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.prompts</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChatPromptTemplate</span><span class="p">,</span> <span class="n">MessagesPlaceholder</span></span>
+
+<span class="n">template</span> <span class="o">=</span> <span class="n">ChatPromptTemplate</span><span class="o">.</span><span class="n">from_messages</span><span class="p">([</span>
+    <span class="p">(</span><span class="s2">"system"</span><span class="p">,</span> <span class="s2">"You are a helpful assistant."</span><span class="p">),</span>
+<span class="vt1">    <span class="p">(</span><span class="s2">"placeholder"</span><span class="p">,</span> <span class="s2">"</span><span class="si">{chat_history}</span><span class="s2">"</span><span class="p">),</span></span><span class="vt2">    <span class="n">MessagesPlaceholder</span><span class="p">(</span><span class="s2">"chat_history"</span><span class="p">),</span></span>
+    <span class="p">(</span><span class="s2">"human"</span><span class="p">,</span> <span class="s2">"</span><span class="si">{question}</span><span class="s2">"</span><span class="p">),</span>
+<span class="p">])</span></pre></div>
+  <div class="dw-cap"><span class="vt1">The short form. No extra import.</span><span class="vt2">The class. The import has one more name, <code>MessagesPlaceholder</code>. The result is the same.</span></div>
+</div></div>
+</figure>
+<p>Now fill the slot with the history.</p>
+<figure class="visual"><div class="chf chf2">
+  <div class="chf-in">template.invoke({"chat_history": chat_history, "question": "What is Python?"})</div>
+  <div class="chf-c"><div class="chf-lab">Before: the slot is empty</div>
+    <div class="cx s"><b>system</b>You are a helpful assistant.</div>
+    <div class="cx slot"><b>placeholder</b>{chat_history}</div>
+    <div class="cx h"><b>human</b>{question}</div></div>
+  <div class="chf-ar">&rarr;</div>
+  <div class="chf-c"><div class="chf-lab">After: the list is unrolled</div>
+    <div class="cx s"><b>system</b>You are a helpful assistant.</div>
+    <div class="chx-g">
+      <div class="cx h"><b>human</b>Hello</div>
+      <div class="cx a"><b>ai</b>Hi!</div>
+      <div class="cx h"><b>human</b>What is Java?</div>
+    </div>
+    <div class="cx h"><b>human</b>What is Python?</div></div>
+</div>
+</figure>
+<p>The first word of each tuple is a <strong>fixed keyword</strong>, not a name you choose. <code>"system"</code>, <code>"human"</code> and <code>"ai"</code> are the roles from the lesson Writing Messages. <code>"placeholder"</code> is one more keyword, and it is not a role. It is the short form of <code>MessagesPlaceholder</code>.</p>
+<div class="docs"><span class="docs-l">LangChain docs</span><a href="https://reference.langchain.com/python/langchain-core/prompts/chat/MessagesPlaceholder" target="_blank" rel="noopener">MessagesPlaceholder</a><a href="https://reference.langchain.com/python/langchain_core/prompts/chat/ChatPromptTemplate" target="_blank" rel="noopener">ChatPromptTemplate</a></div>
+
+<hr /><div class="sc-head code-head">Code</div><details class="codecard"><summary><span class="cc-t">Chatbot with MessagesPlaceholder</span><span class="cc-f">chat_history_placeholder.py · 41 lines</span><span class="cc-show">Show code</span></summary><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span></pre></div></td><td class="code"><div><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dotenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dotenv</span>
+<span class="n">load_dotenv</span><span class="p">()</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.prompts</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChatPromptTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.messages</span><span class="w"> </span><span class="kn">import</span> <span class="n">HumanMessage</span><span class="p">,</span> <span class="n">AIMessage</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">"mistralai:mistral-small-2603"</span><span class="p">,</span> <span class="n">temperature</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
+
+<span class="c1"># 1. Define Template with placeholder in the middle</span>
+<span class="n">template</span> <span class="o">=</span> <span class="n">ChatPromptTemplate</span><span class="o">.</span><span class="n">from_messages</span><span class="p">([</span>
+    <span class="p">(</span><span class="s2">"system"</span><span class="p">,</span> <span class="s2">"You are a helpful and concise AI tutor."</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"placeholder"</span><span class="p">,</span> <span class="s2">"</span><span class="si">{chat_history}</span><span class="s2">"</span><span class="p">),</span>  <span class="c1"># Dynamic message list slot</span>
+    <span class="p">(</span><span class="s2">"human"</span><span class="p">,</span> <span class="s2">"</span><span class="si">{question}</span><span class="s2">"</span><span class="p">)</span>             <span class="c1"># Current user question</span>
+<span class="p">])</span>
+
+<span class="c1"># 2. History Storage</span>
+<span class="n">chat_history</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"welcome to chatbot - Type 'exit' to quit"</span><span class="p">)</span>
+
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="n">user_query</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"You: "</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">user_query</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"exit"</span><span class="p">:</span>
+        <span class="k">break</span>
+
+    <span class="c1"># Step A: Format template with history and current question</span>
+    <span class="n">formatted_prompt</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">invoke</span><span class="p">({</span>
+        <span class="s2">"chat_history"</span><span class="p">:</span> <span class="n">chat_history</span><span class="p">,</span>
+        <span class="s2">"question"</span><span class="p">:</span> <span class="n">user_query</span>
+    <span class="p">})</span>
+
+    <span class="c1"># Step B: Call the model</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">formatted_prompt</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"AI:"</span><span class="p">,</span> <span class="n">response</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">()</span>
+
+    <span class="c1"># Step C: Update history for the next iteration</span>
+    <span class="n">chat_history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">HumanMessage</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="n">user_query</span><span class="p">))</span>
+    <span class="n">chat_history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">AIMessage</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">content</span><span class="p">))</span>
+</pre></div></td></tr></table></div>
+</details></article></div></div>
 </main>
 <button id="mbtn" aria-label="Open menu">☰</button>
 <div id="scrim"></div>

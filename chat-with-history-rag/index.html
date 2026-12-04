@@ -3,31 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chat with History (RAG) | Generative AI Notes</title>
-<meta name="description" content="Multi-turn chat that retrieves">
+<title>Chat with History (RAG) – RAG Tutorial | Generative AI Notes</title>
+<meta name="description" content="Multi-turn chat that retrieves. Standard (Naive) RAG assumes every question is an isolated, single-turn query.">
 <link rel="canonical" href="https://genai-notes.vercel.app/chat-with-history-rag/">
 <meta name="theme-color" content="#0e3b3a">
+<meta name="author" content="Dhruv Narang">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:site_name" content="Generative AI Notes">
-<meta property="og:title" content="Chat with History (RAG) | Generative AI Notes">
-<meta property="og:description" content="Multi-turn chat that retrieves">
-<meta property="og:type" content="website">
+<meta property="og:title" content="Chat with History (RAG) – RAG Tutorial | Generative AI Notes">
+<meta property="og:description" content="Multi-turn chat that retrieves. Standard (Naive) RAG assumes every question is an isolated, single-turn query.">
+<meta property="og:type" content="article">
 <meta property="og:url" content="https://genai-notes.vercel.app/chat-with-history-rag/">
 <meta property="og:image" content="https://genai-notes.vercel.app/og/chat-with-history-rag.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Chat with History (RAG) | Generative AI Notes">
-<meta name="twitter:description" content="Multi-turn chat that retrieves">
+<meta name="twitter:title" content="Chat with History (RAG) – RAG Tutorial | Generative AI Notes">
+<meta name="twitter:description" content="Multi-turn chat that retrieves. Standard (Naive) RAG assumes every question is an isolated, single-turn query.">
 <meta name="twitter:image" content="https://genai-notes.vercel.app/og/chat-with-history-rag.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://genai-notes.vercel.app/chat-with-history-rag/#article", "headline": "Chat with History (RAG)", "description": "Multi-turn chat that retrieves. Standard (Naive) RAG assumes every question is an isolated, single-turn query.", "url": "https://genai-notes.vercel.app/chat-with-history-rag/", "mainEntityOfPage": "https://genai-notes.vercel.app/chat-with-history-rag/", "image": "https://genai-notes.vercel.app/og/chat-with-history-rag.jpg", "inLanguage": "en", "author": {"@type": "Person", "name": "Dhruv Narang"}, "publisher": {"@type": "Person", "name": "Dhruv Narang"}, "isPartOf": {"@id": "https://genai-notes.vercel.app/#site"}, "articleSection": "Chat with Your Data (RAG)", "dateModified": "2026-11-14"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://genai-notes.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Syllabus", "item": "https://genai-notes.vercel.app/syllabus/"}, {"@type": "ListItem", "position": 3, "name": "Chat with History (RAG)", "item": "https://genai-notes.vercel.app/chat-with-history-rag/"}]}, {"@type": "WebSite", "@id": "https://genai-notes.vercel.app/#site", "name": "Generative AI Notes", "url": "https://genai-notes.vercel.app/", "inLanguage": "en", "author": {"@type": "Person", "name": "Dhruv Narang"}}]}</script>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
-<link rel="stylesheet" href="../assets/app.css?v=fb6c1197">
+<link rel="stylesheet" href="../assets/app.css?v=7ee62bb5">
 </head>
 <body>
 
 <aside>
   <div class="brand">
-    <svg class="blogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="bt"><h1>Generative AI</h1><p>by Dhruv Narang</p></div>
+    <svg class="blogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="bt"><div class="bn">Generative AI</div><p>by Dhruv Narang</p></div>
     <button class="rb" data-side title="Collapse sidebar (S)">«</button>
   </div>
   <div class="rail">
@@ -36,19 +39,226 @@
   </div>
   <div class="search"><input id="q" placeholder="Search all notes…" autocomplete="off"></div>
   <div class="hits" id="hits" hidden></div>
-  <nav id="nav"></nav>
+  <nav id="nav"><a class="item" href="../" data-go="home"><span class="ic">⌂</span>Home</a><a class="item" href="../syllabus/" data-go="syllabus"><span class="ic">≡</span>Syllabus</a><div class="unit"><button class="uhead" data-unit="Unit 1"><span class="chev">▼</span><span><span class="ul">Unit 1</span><span class="un">Start Here: GenAI Basics</span></span></button><div class="ulist"><a class="item" href="../what-is-genai/" data-go="n02_1"><span>What is GenAI?</span></a><a class="item" href="../genai-in-action/" data-go="n02_2"><span>GenAI in Action</span></a><a class="item" href="../what-is-an-llm/" data-go="n03_1"><span>What is an LLM?</span></a><a class="item" href="../prompt-to-response/" data-go="n03_2"><span>Prompt to Response</span></a><a class="item" href="../virtual-environment-uv/" data-go="n05"><span>Virtual Environment &amp; uv</span></a><a class="item" href="../api-keys-and-limits/" data-go="n35"><span>API Keys and Limits</span></a><a class="item" href="../calling-your-first-llm/" data-go="n04_1"><span>Calling Your First LLM</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 2"><span class="chev">▼</span><span><span class="ul">Unit 2</span><span class="un">Build with LangChain</span></span></button><div class="ulist"><a class="item" href="../whats-the-issue/" data-go="n04_2"><span>What&#x27;s the Issue?</span></a><a class="item" href="../what-is-langchain/" data-go="n06_1"><span>What is LangChain?</span></a><a class="item" href="../your-first-langchain-call/" data-go="n06_2"><span>Your First LangChain Call</span></a><a class="item" href="../temperature-max-tokens/" data-go="n04_3"><span>Temperature &amp; Max Tokens</span></a><a class="item" href="../what-is-a-prompt/" data-go="n07_1"><span>What is a Prompt?</span></a><a class="item" href="../writing-messages/" data-go="n07_2"><span>Writing Messages</span></a><a class="item" href="../prompt-templates/" data-go="n07_3"><span>Prompt Templates</span></a><a class="item" href="../your-first-chatbot/" data-go="n36"><span>Your First Chatbot</span></a><a class="item" href="../chat-history/" data-go="n10"><span>Chat History</span></a><a class="item" href="../output-parsers/" data-go="n11_1"><span>Output Parsers</span></a><a class="item" href="../structured-output/" data-go="n11_2"><span>Structured Output</span></a><a class="item" href="../the-story-of-chains/" data-go="n12_1"><span>The Story of Chains</span></a><a class="item" href="../pipe-runnables/" data-go="n12_2"><span>Pipe &amp; Runnables</span></a><a class="item" href="../common-runnables/" data-go="n13"><span>Common Runnables</span></a><a class="item" href="../why-tools/" data-go="n15_1"><span>Why Tools?</span></a><a class="item" href="../tool-calling-in-code/" data-go="n15_2"><span>Tool Calling in Code</span></a><a class="item" href="../crypto-price-project/" data-go="n37"><span>Crypto Price Project</span></a><a class="item" href="../web-search-with-tavily/" data-go="n15_3"><span>Web Search with Tavily</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 3"><span class="chev">▼</span><span><span class="ul">Unit 3</span><span class="un">Chat with Your Data (RAG)</span></span></button><div class="ulist"><a class="item" href="../what-is-rag/" data-go="n34"><span>What is RAG?</span></a><a class="item" href="../what-is-an-embedding-vector/" data-go="n19_1"><span>What Is an Embedding Vector?</span></a><a class="item" href="../from-chunk-to-vector/" data-go="n19_2"><span>From Chunk to Vector</span></a><a class="item" href="../store-and-search/" data-go="n20_1"><span>Store and Search</span></a><a class="item" href="../measuring-similarity/" data-go="n20_2"><span>Measuring Similarity</span></a><a class="item" href="../fast-search-ann/" data-go="n20_3"><span>Fast Search (ANN)</span></a><a class="item" href="../document-loaders/" data-go="n16"><span>Document Loaders</span></a><a class="item" href="../web-loaders/" data-go="n17"><span>Web Loaders</span></a><a class="item" href="../text-chunking/" data-go="n18"><span>Text Chunking</span></a><a class="item" href="../build-a-rag-app/" data-go="n21"><span>Build a RAG App</span></a><a class="item on" href="../chat-with-history-rag/" data-go="n22"><span>Chat with History (RAG)</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 4"><span class="chev">▼</span><span><span class="ul">Unit 4</span><span class="un">Agents with LangGraph</span></span></button><div class="ulist"><a class="item" href="../why-langgraph/" data-go="n23_1"><span>Why LangGraph?</span></a><a class="item" href="../six-workflows/" data-go="n23_2"><span>Six Workflows</span></a><a class="item" href="../chains-vs-graphs/" data-go="n24"><span>Chains vs Graphs</span></a><a class="item" href="../what-is-state/" data-go="n25_1"><span>What Is State?</span></a><a class="item" href="../state-types-reducers/" data-go="n25_2"><span>State Types &amp; Reducers</span></a><a class="item" href="../building-a-graph/" data-go="n26_1"><span>Building a Graph</span></a><a class="item" href="../conditional-edges/" data-go="n26_2"><span>Conditional Edges</span></a><a class="item" href="../the-pipeline-idea/" data-go="n27_1"><span>The Pipeline Idea</span></a><a class="item" href="../build-and-run/" data-go="n27_2"><span>Build and Run</span></a><a class="item" href="../fan-out-and-fan-in/" data-go="n28_1"><span>Fan-Out and Fan-In</span></a><a class="item" href="../merging-with-reducers/" data-go="n28_2"><span>Merging with Reducers</span></a><a class="item" href="../write-review-rewrite/" data-go="n29_1"><span>Write, Review, Rewrite</span></a><a class="item" href="../run-it-then-add-tools/" data-go="n29_2"><span>Run It, Then Add Tools</span></a><a class="item" href="../memory/" data-go="n30"><span>Memory</span></a><a class="item" href="../human-in-the-loop/" data-go="n31"><span>Human-in-the-Loop</span></a><a class="item" href="../conditional-rag/" data-go="n32"><span>Conditional RAG</span></a></div></div></nav>
 </aside>
 
 <main>
   <div id="mhead"><button id="mbtn2" aria-label="Open menu">☰</button><svg class="mlogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="mbt"><b>Generative AI</b><small>by Dhruv Narang</small></div></div>
   <header class="top" id="head">
-    <div class="hmid"><div class="crumb" id="crumb"></div><h2 class="htitle" id="title"></h2></div>
+    <div class="hmid"><div class="crumb" id="crumb">Unit 3 · 11 of 11</div><h1 class="htitle" id="title">Chat with History (RAG)</h1></div>
     <div class="seg" id="tabs"></div>
     <button class="sq" id="share" title="Share this lesson" aria-label="Share this lesson"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>
     <button class="sq" id="big" title="Bigger text (A)">Aa</button>
     <button class="sq" id="focus" title="Full screen reading (F) · Esc to exit">⛶</button>
   </header>
-  <div class="view" id="view"></div>
+  <div class="view" id="view"><div class="read solo"><article class="art" id="art"><h2 class="c1" id="1-why-naive-rag-fails-in-multi-turn-conversations">1. Why Naive RAG Fails in Multi-Turn Conversations</h2>
+<p>Standard (Naive) RAG assumes every question is an isolated, single-turn query. In real-world chat applications ("Chat with your PDF", enterprise support bots), conversations are inherently contextual.</p>
+<p>Consider this two-turn conversation:</p>
+<div class="hl"><pre><span></span><code>Turn 1:
+User: "What is the warranty period for the Acme X100 server?"
+Retriever searches: "What is the warranty period for the Acme X100 server?"
+Vector Store returns: Relevant chunk: "Acme X100 includes a 3-year hardware warranty."
+AI: "The Acme X100 server comes with a 3-year hardware warranty."
+
+Turn 2:
+User: "Can you explain its renewal conditions?"
+Retriever searches: "Can you explain its renewal conditions?"
+Vector Store returns: IRRELEVANT CHUNKS (Nothing matches "its renewal conditions").
+AI: Hallucinates or says "I don't have enough information."
+</code></pre></div>
+
+<h3 id="the-root-cause">The Root Cause:</h3>
+<p>The vector retriever has no access to previous conversation turns. It performs semantic search using only the raw string <code>"Can you explain its renewal conditions?"</code>. Because pronouns like <code>"it"</code>, <code>"its"</code>, or <code>"that"</code> lack semantic keywords, the vector search retrieves irrelevant chunks.</p>
+<hr />
+<h2 class="c2" id="2-the-solution-two-stage-conversational-rag-architecture">2. The Solution: Two-Stage Conversational RAG Architecture</h2>
+<p>To solve this, production conversational RAG systems decouple retrieval into two specialized sub-chains:</p>
+<figure class="diagram"><pre class="mermaid">flowchart TB
+  subgraph S1[&quot;1 · Query reformulation&quot;]
+    H[&quot;Chat history + follow-up question&quot;] -- &quot;LLM call: rewrite into a standalone question&quot; --&gt; SQ[&quot;Standalone search query&lt;br/&gt;&lt;small&gt;&#x27;What are the warranty renewal conditions for X100?&#x27;&lt;/small&gt;&quot;]
+  end
+  subgraph S2[&quot;2 · Retrieval&quot;]
+    SQ -- &quot;vector search&quot; --&gt; CH[&quot;Relevant document chunks&quot;]
+  end
+  subgraph S3[&quot;3 · Answer&quot;]
+    CH --&gt; F[&quot;Chunks + chat history + original question&quot;] -- &quot;LLM final call&quot; --&gt; ANS[&quot;Grounded answer&quot;]
+  end
+classDef term fill:#0e3b3a,stroke:#0e3b3a,color:#ffffff,font-weight:bold
+classDef gate fill:#fdf1ec,stroke:#c9583a,color:#7a2e1a
+classDef store fill:#f5f5f4,stroke:#57534e,color:#292524
+classDef c0 fill:#d4ecea,stroke:#2a7a79,color:#0e3b3a
+classDef c1 fill:#fbe5dc,stroke:#c9583a,color:#7a2e1a
+classDef c2 fill:#e3f5ee,stroke:#4aa58a,color:#14463a
+classDef c3 fill:#f6f4f0,stroke:#a7a29a,color:#3f3b35
+classDef c4 fill:#eef7f7,stroke:#1a5c5b,color:#0e3b3a
+class S1 c0
+class H c1
+class SQ c2
+class S2 c3
+class CH c4
+class S3 c0
+class F c1
+class ANS c2
+style S1 fill:#f4fafa,stroke:#9fcfce,stroke-width:1.5px
+style S2 fill:#fdf6f3,stroke:#ecc0ae,stroke-width:1.5px
+style S3 fill:#f3faf7,stroke:#9fe0c7,stroke-width:1.5px</pre><div class="dg-ascii" hidden><div class="hl"><pre><span></span><code>+-----------------------------------------------------------------------------------+
+| CONVERSATIONAL RAG WORKFLOW                                                       |
++-----------------------------------------------------------------------------------+
+|                                                                                   |
+| 1. Query Reformulation Sub-Chain:                                                 |
+|    [Chat History] + [Raw Follow-up Question]                                      |
+|            │                                                                      |
+|            ▼ (LLM Sub-call: Reformulates pronoun-heavy prompt)                    |
+|    [Standalone Search Query: "What are the warranty renewal conditions for X100?"]|
+|            │                                                                      |
+| 2. Vector DB Retrieval:                                                           |
+|            ▼ (Vector Store semantic search)                                       |
+|    [Relevant Document Chunks]                                                     |
+|            │                                                                      |
+| 3. Final Answer Generation:                                                       |
+|    [Retrieved Chunks] + [Chat History] + [Original Question]                      |
+|            │                                                                      |
+|            ▼ (LLM Final call)                                                     |
+|    [Grounded Natural Language Response]                                           |
++-----------------------------------------------------------------------------------+
+</code></pre></div></div></figure>
+
+<ol>
+<li><strong>Stage 1 (Query Reformulation)</strong>: A lightweight prompt takes the chat history and the latest user query, rewriting it into a <strong>standalone search query</strong> that contains all necessary entity names.</li>
+<li><strong>Stage 2 (Grounded Generation)</strong>: The standalone query retrieves the correct chunks from the vector database. Those chunks, along with conversation history, are passed to the final generator to answer the user.</li>
+</ol>
+<hr />
+<h2 class="c3" id="3-production-implementation-history-aware-rag-in-langchain">3. Production Implementation: History-Aware RAG in LangChain</h2>
+<p>Complete working script combining <code>create_history_aware_retriever</code>, <code>create_retrieval_chain</code>, and ChromaDB:</p>
+<div class="hl"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dotenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dotenv</span>
+<span class="n">load_dotenv</span><span class="p">()</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_mistralai</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChatMistralAI</span><span class="p">,</span> <span class="n">MistralAIEmbeddings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_chroma</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chroma</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.documents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.messages</span><span class="w"> </span><span class="kn">import</span> <span class="n">HumanMessage</span><span class="p">,</span> <span class="n">AIMessage</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.prompts</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChatPromptTemplate</span><span class="p">,</span> <span class="n">MessagesPlaceholder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chains</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_history_aware_retriever</span><span class="p">,</span> <span class="n">create_retrieval_chain</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chains.combine_documents</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_stuff_documents_chain</span>
+
+<span class="c1"># 1. Initialize LLM and Embedding Model</span>
+<span class="n">llm</span> <span class="o">=</span> <span class="n">ChatMistralAI</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"mistral-large-latest"</span><span class="p">,</span> <span class="n">temperature</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="n">embeddings</span> <span class="o">=</span> <span class="n">MistralAIEmbeddings</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"mistral-embed"</span><span class="p">)</span>
+
+<span class="c1"># 2. Setup Vector Store with Sample Knowledge Base</span>
+<span class="n">sample_docs</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">Document</span><span class="p">(</span>
+        <span class="n">page_content</span><span class="o">=</span><span class="s2">"The Acme X100 server has a standard 3-year hardware warranty covering parts and labor."</span><span class="p">,</span>
+        <span class="n">metadata</span><span class="o">=</span><span class="p">{</span><span class="s2">"source"</span><span class="p">:</span> <span class="s2">"warranty_manual.pdf"</span><span class="p">}</span>
+    <span class="p">),</span>
+    <span class="n">Document</span><span class="p">(</span>
+        <span class="n">page_content</span><span class="o">=</span><span class="s2">"To renew the Acme X100 warranty, the renewal request must be submitted 30 days prior to expiration and requires a certified hardware inspection."</span><span class="p">,</span>
+        <span class="n">metadata</span><span class="o">=</span><span class="p">{</span><span class="s2">"source"</span><span class="p">:</span> <span class="s2">"warranty_manual.pdf"</span><span class="p">}</span>
+    <span class="p">)</span>
+<span class="p">]</span>
+
+<span class="n">vector_store</span> <span class="o">=</span> <span class="n">Chroma</span><span class="o">.</span><span class="n">from_documents</span><span class="p">(</span>
+    <span class="n">documents</span><span class="o">=</span><span class="n">sample_docs</span><span class="p">,</span>
+    <span class="n">embedding</span><span class="o">=</span><span class="n">embeddings</span><span class="p">,</span>
+    <span class="n">collection_name</span><span class="o">=</span><span class="s2">"warranty_kb"</span>
+<span class="p">)</span>
+<span class="n">retriever</span> <span class="o">=</span> <span class="n">vector_store</span><span class="o">.</span><span class="n">as_retriever</span><span class="p">(</span><span class="n">search_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"k"</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+
+<span class="c1"># 3. Sub-Chain 1: History-Aware Query Reformulation Prompt</span>
+<span class="n">contextualize_q_system_prompt</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"Given a chat history and the latest user question "</span>
+    <span class="s2">"which might reference context in the chat history, "</span>
+    <span class="s2">"formulate a standalone question which can be understood "</span>
+    <span class="s2">"without the chat history. Do NOT answer the question, "</span>
+    <span class="s2">"just reformulate it if needed and otherwise return it as is."</span>
+<span class="p">)</span>
+<span class="n">contextualize_q_prompt</span> <span class="o">=</span> <span class="n">ChatPromptTemplate</span><span class="o">.</span><span class="n">from_messages</span><span class="p">([</span>
+    <span class="p">(</span><span class="s2">"system"</span><span class="p">,</span> <span class="n">contextualize_q_system_prompt</span><span class="p">),</span>
+    <span class="n">MessagesPlaceholder</span><span class="p">(</span><span class="s2">"chat_history"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"human"</span><span class="p">,</span> <span class="s2">"</span><span class="si">{input}</span><span class="s2">"</span><span class="p">),</span>
+<span class="p">])</span>
+
+<span class="n">history_aware_retriever</span> <span class="o">=</span> <span class="n">create_history_aware_retriever</span><span class="p">(</span>
+    <span class="n">llm</span><span class="p">,</span> <span class="n">retriever</span><span class="p">,</span> <span class="n">contextualize_q_prompt</span>
+<span class="p">)</span>
+
+<span class="c1"># 4. Sub-Chain 2: Question-Answering Prompt Grounded in Context</span>
+<span class="n">qa_system_prompt</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"You are an assistant for question-answering tasks. "</span>
+    <span class="s2">"Use the following pieces of retrieved context to answer "</span>
+    <span class="s2">"the question. If you don't know the answer, say that you "</span>
+    <span class="s2">"don't know. Keep the answer concise.</span><span class="se">\n\n</span><span class="s2">"</span>
+    <span class="s2">"</span><span class="si">{context}</span><span class="s2">"</span>
+<span class="p">)</span>
+<span class="n">qa_prompt</span> <span class="o">=</span> <span class="n">ChatPromptTemplate</span><span class="o">.</span><span class="n">from_messages</span><span class="p">([</span>
+    <span class="p">(</span><span class="s2">"system"</span><span class="p">,</span> <span class="n">qa_system_prompt</span><span class="p">),</span>
+    <span class="n">MessagesPlaceholder</span><span class="p">(</span><span class="s2">"chat_history"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"human"</span><span class="p">,</span> <span class="s2">"</span><span class="si">{input}</span><span class="s2">"</span><span class="p">),</span>
+<span class="p">])</span>
+
+<span class="n">question_answer_chain</span> <span class="o">=</span> <span class="n">create_stuff_documents_chain</span><span class="p">(</span><span class="n">llm</span><span class="p">,</span> <span class="n">qa_prompt</span><span class="p">)</span>
+<span class="n">rag_chain</span> <span class="o">=</span> <span class="n">create_retrieval_chain</span><span class="p">(</span><span class="n">history_aware_retriever</span><span class="p">,</span> <span class="n">question_answer_chain</span><span class="p">)</span>
+
+<span class="c1"># 5. Multi-Turn Interactive Execution Loop</span>
+<span class="n">chat_history</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"=== CONVERSATIONAL RAG (Type 'exit' to quit) ===</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="n">user_input</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"You: "</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">user_input</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"exit"</span><span class="p">,</span> <span class="s2">"quit"</span><span class="p">]:</span>
+        <span class="k">break</span>
+
+    <span class="c1"># Execute chain with both query and accumulated history</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">rag_chain</span><span class="o">.</span><span class="n">invoke</span><span class="p">({</span>
+        <span class="s2">"input"</span><span class="p">:</span> <span class="n">user_input</span><span class="p">,</span>
+        <span class="s2">"chat_history"</span><span class="p">:</span> <span class="n">chat_history</span>
+    <span class="p">})</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">AI: </span><span class="si">{</span><span class="n">response</span><span class="p">[</span><span class="s1">'answer'</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="c1"># Update conversational history</span>
+    <span class="n">chat_history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">HumanMessage</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="n">user_input</span><span class="p">))</span>
+    <span class="n">chat_history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">AIMessage</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="n">response</span><span class="p">[</span><span class="s2">"answer"</span><span class="p">]))</span>
+</code></pre></div>
+
+<hr />
+<h2 class="c4" id="4-architectural-comparison-naive-rag-vs-conversational-rag">4. Architectural Comparison: Naive RAG vs. Conversational RAG</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Evaluation Metric</th>
+<th>Naive RAG (Single-Turn)</th>
+<th>Conversational RAG (Multi-Turn)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LLM Calls per Request</strong></td>
+<td>1 call (Final answer generation)</td>
+<td>2 calls (1 for query re-writing + 1 for answer generation)</td>
+</tr>
+<tr>
+<td><strong>Latency Overhead</strong></td>
+<td>Lower (<span class="math">\approx 1\times</span>)</td>
+<td>Slightly higher (<span class="math">\approx 1.5\times</span> to <span class="math">2\times</span>)</td>
+</tr>
+<tr>
+<td><strong>Pronoun Resolution</strong></td>
+<td>Fails on words like "it", "they", "that"</td>
+<td>Seamlessly resolves pronouns to specific entities</td>
+</tr>
+<tr>
+<td><strong>Context Grounding</strong></td>
+<td>High for standalone queries</td>
+<td>High across all turns of long dialogues</td>
+</tr>
+<tr>
+<td><strong>Production Viability</strong></td>
+<td>One-off search bars &amp; documentation lookup</td>
+<td>Enterprise AI chat agents, customer support, and PDF copilots</td>
+</tr>
+</tbody>
+</table></div></article></div></div>
 </main>
 <button id="mbtn" aria-label="Open menu">☰</button>
 <div id="scrim"></div>

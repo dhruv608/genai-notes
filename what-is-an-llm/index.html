@@ -3,31 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What is an LLM? | Generative AI Notes</title>
-<meta name="description" content="How an LLM predicts, parameters and tokens">
+<title>What is an LLM? – GenAI Basics | Generative AI Notes</title>
+<meta name="description" content="How an LLM predicts, parameters and tokens. A Large Language Model is an AI model trained on huge amounts of text that can understand and generate human...">
 <link rel="canonical" href="https://genai-notes.vercel.app/what-is-an-llm/">
 <meta name="theme-color" content="#0e3b3a">
+<meta name="author" content="Dhruv Narang">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:site_name" content="Generative AI Notes">
-<meta property="og:title" content="What is an LLM? | Generative AI Notes">
-<meta property="og:description" content="How an LLM predicts, parameters and tokens">
-<meta property="og:type" content="website">
+<meta property="og:title" content="What is an LLM? – GenAI Basics | Generative AI Notes">
+<meta property="og:description" content="How an LLM predicts, parameters and tokens. A Large Language Model is an AI model trained on huge amounts of text that can understand and generate human...">
+<meta property="og:type" content="article">
 <meta property="og:url" content="https://genai-notes.vercel.app/what-is-an-llm/">
 <meta property="og:image" content="https://genai-notes.vercel.app/og/what-is-an-llm.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="What is an LLM? | Generative AI Notes">
-<meta name="twitter:description" content="How an LLM predicts, parameters and tokens">
+<meta name="twitter:title" content="What is an LLM? – GenAI Basics | Generative AI Notes">
+<meta name="twitter:description" content="How an LLM predicts, parameters and tokens. A Large Language Model is an AI model trained on huge amounts of text that can understand and generate human...">
 <meta name="twitter:image" content="https://genai-notes.vercel.app/og/what-is-an-llm.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://genai-notes.vercel.app/what-is-an-llm/#article", "headline": "What is an LLM?", "description": "How an LLM predicts, parameters and tokens. A Large Language Model is an AI model trained on huge amounts of text that can understand and generate human...", "url": "https://genai-notes.vercel.app/what-is-an-llm/", "mainEntityOfPage": "https://genai-notes.vercel.app/what-is-an-llm/", "image": "https://genai-notes.vercel.app/og/what-is-an-llm.jpg", "inLanguage": "en", "author": {"@type": "Person", "name": "Dhruv Narang"}, "publisher": {"@type": "Person", "name": "Dhruv Narang"}, "isPartOf": {"@id": "https://genai-notes.vercel.app/#site"}, "articleSection": "Start Here: GenAI Basics", "dateModified": "2026-11-14"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://genai-notes.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Syllabus", "item": "https://genai-notes.vercel.app/syllabus/"}, {"@type": "ListItem", "position": 3, "name": "What is an LLM?", "item": "https://genai-notes.vercel.app/what-is-an-llm/"}]}, {"@type": "WebSite", "@id": "https://genai-notes.vercel.app/#site", "name": "Generative AI Notes", "url": "https://genai-notes.vercel.app/", "inLanguage": "en", "author": {"@type": "Person", "name": "Dhruv Narang"}}]}</script>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
-<link rel="stylesheet" href="../assets/app.css?v=fb6c1197">
+<link rel="stylesheet" href="../assets/app.css?v=7ee62bb5">
 </head>
 <body>
 
 <aside>
   <div class="brand">
-    <svg class="blogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="bt"><h1>Generative AI</h1><p>by Dhruv Narang</p></div>
+    <svg class="blogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="bt"><div class="bn">Generative AI</div><p>by Dhruv Narang</p></div>
     <button class="rb" data-side title="Collapse sidebar (S)">«</button>
   </div>
   <div class="rail">
@@ -36,19 +39,92 @@
   </div>
   <div class="search"><input id="q" placeholder="Search all notes…" autocomplete="off"></div>
   <div class="hits" id="hits" hidden></div>
-  <nav id="nav"></nav>
+  <nav id="nav"><a class="item" href="../" data-go="home"><span class="ic">⌂</span>Home</a><a class="item" href="../syllabus/" data-go="syllabus"><span class="ic">≡</span>Syllabus</a><div class="unit"><button class="uhead" data-unit="Unit 1"><span class="chev">▼</span><span><span class="ul">Unit 1</span><span class="un">Start Here: GenAI Basics</span></span></button><div class="ulist"><a class="item" href="../what-is-genai/" data-go="n02_1"><span>What is GenAI?</span></a><a class="item" href="../genai-in-action/" data-go="n02_2"><span>GenAI in Action</span></a><a class="item on" href="../what-is-an-llm/" data-go="n03_1"><span>What is an LLM?</span></a><a class="item" href="../prompt-to-response/" data-go="n03_2"><span>Prompt to Response</span></a><a class="item" href="../virtual-environment-uv/" data-go="n05"><span>Virtual Environment &amp; uv</span></a><a class="item" href="../api-keys-and-limits/" data-go="n35"><span>API Keys and Limits</span></a><a class="item" href="../calling-your-first-llm/" data-go="n04_1"><span>Calling Your First LLM</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 2"><span class="chev">▼</span><span><span class="ul">Unit 2</span><span class="un">Build with LangChain</span></span></button><div class="ulist"><a class="item" href="../whats-the-issue/" data-go="n04_2"><span>What&#x27;s the Issue?</span></a><a class="item" href="../what-is-langchain/" data-go="n06_1"><span>What is LangChain?</span></a><a class="item" href="../your-first-langchain-call/" data-go="n06_2"><span>Your First LangChain Call</span></a><a class="item" href="../temperature-max-tokens/" data-go="n04_3"><span>Temperature &amp; Max Tokens</span></a><a class="item" href="../what-is-a-prompt/" data-go="n07_1"><span>What is a Prompt?</span></a><a class="item" href="../writing-messages/" data-go="n07_2"><span>Writing Messages</span></a><a class="item" href="../prompt-templates/" data-go="n07_3"><span>Prompt Templates</span></a><a class="item" href="../your-first-chatbot/" data-go="n36"><span>Your First Chatbot</span></a><a class="item" href="../chat-history/" data-go="n10"><span>Chat History</span></a><a class="item" href="../output-parsers/" data-go="n11_1"><span>Output Parsers</span></a><a class="item" href="../structured-output/" data-go="n11_2"><span>Structured Output</span></a><a class="item" href="../the-story-of-chains/" data-go="n12_1"><span>The Story of Chains</span></a><a class="item" href="../pipe-runnables/" data-go="n12_2"><span>Pipe &amp; Runnables</span></a><a class="item" href="../common-runnables/" data-go="n13"><span>Common Runnables</span></a><a class="item" href="../why-tools/" data-go="n15_1"><span>Why Tools?</span></a><a class="item" href="../tool-calling-in-code/" data-go="n15_2"><span>Tool Calling in Code</span></a><a class="item" href="../crypto-price-project/" data-go="n37"><span>Crypto Price Project</span></a><a class="item" href="../web-search-with-tavily/" data-go="n15_3"><span>Web Search with Tavily</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 3"><span class="chev">▼</span><span><span class="ul">Unit 3</span><span class="un">Chat with Your Data (RAG)</span></span></button><div class="ulist"><a class="item" href="../what-is-rag/" data-go="n34"><span>What is RAG?</span></a><a class="item" href="../what-is-an-embedding-vector/" data-go="n19_1"><span>What Is an Embedding Vector?</span></a><a class="item" href="../from-chunk-to-vector/" data-go="n19_2"><span>From Chunk to Vector</span></a><a class="item" href="../store-and-search/" data-go="n20_1"><span>Store and Search</span></a><a class="item" href="../measuring-similarity/" data-go="n20_2"><span>Measuring Similarity</span></a><a class="item" href="../fast-search-ann/" data-go="n20_3"><span>Fast Search (ANN)</span></a><a class="item" href="../document-loaders/" data-go="n16"><span>Document Loaders</span></a><a class="item" href="../web-loaders/" data-go="n17"><span>Web Loaders</span></a><a class="item" href="../text-chunking/" data-go="n18"><span>Text Chunking</span></a><a class="item" href="../build-a-rag-app/" data-go="n21"><span>Build a RAG App</span></a><a class="item" href="../chat-with-history-rag/" data-go="n22"><span>Chat with History (RAG)</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 4"><span class="chev">▼</span><span><span class="ul">Unit 4</span><span class="un">Agents with LangGraph</span></span></button><div class="ulist"><a class="item" href="../why-langgraph/" data-go="n23_1"><span>Why LangGraph?</span></a><a class="item" href="../six-workflows/" data-go="n23_2"><span>Six Workflows</span></a><a class="item" href="../chains-vs-graphs/" data-go="n24"><span>Chains vs Graphs</span></a><a class="item" href="../what-is-state/" data-go="n25_1"><span>What Is State?</span></a><a class="item" href="../state-types-reducers/" data-go="n25_2"><span>State Types &amp; Reducers</span></a><a class="item" href="../building-a-graph/" data-go="n26_1"><span>Building a Graph</span></a><a class="item" href="../conditional-edges/" data-go="n26_2"><span>Conditional Edges</span></a><a class="item" href="../the-pipeline-idea/" data-go="n27_1"><span>The Pipeline Idea</span></a><a class="item" href="../build-and-run/" data-go="n27_2"><span>Build and Run</span></a><a class="item" href="../fan-out-and-fan-in/" data-go="n28_1"><span>Fan-Out and Fan-In</span></a><a class="item" href="../merging-with-reducers/" data-go="n28_2"><span>Merging with Reducers</span></a><a class="item" href="../write-review-rewrite/" data-go="n29_1"><span>Write, Review, Rewrite</span></a><a class="item" href="../run-it-then-add-tools/" data-go="n29_2"><span>Run It, Then Add Tools</span></a><a class="item" href="../memory/" data-go="n30"><span>Memory</span></a><a class="item" href="../human-in-the-loop/" data-go="n31"><span>Human-in-the-Loop</span></a><a class="item" href="../conditional-rag/" data-go="n32"><span>Conditional RAG</span></a></div></div></nav>
 </aside>
 
 <main>
   <div id="mhead"><button id="mbtn2" aria-label="Open menu">☰</button><svg class="mlogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="mbt"><b>Generative AI</b><small>by Dhruv Narang</small></div></div>
   <header class="top" id="head">
-    <div class="hmid"><div class="crumb" id="crumb"></div><h2 class="htitle" id="title"></h2></div>
+    <div class="hmid"><div class="crumb" id="crumb">Unit 1 · 3 of 7</div><h1 class="htitle" id="title">What is an LLM?</h1></div>
     <div class="seg" id="tabs"></div>
     <button class="sq" id="share" title="Share this lesson" aria-label="Share this lesson"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>
     <button class="sq" id="big" title="Bigger text (A)">Aa</button>
     <button class="sq" id="focus" title="Full screen reading (F) · Esc to exit">⛶</button>
   </header>
-  <div class="view" id="view"></div>
+  <div class="view" id="view"><div class="read solo"><article class="art" id="art"><h2 class="c1" id="1-what-is-a-large-language-model-llm">1. What Is a Large Language Model (LLM)?</h2>
+<blockquote class="def"><span class="deflab">Definition</span>
+<p>A <strong>Large Language Model</strong> is an AI model trained on huge amounts of text that can understand and generate human language. It is the engine behind ChatGPT, Claude and Gemini.</p>
+</blockquote>
+<ul>
+<li><strong>L</strong>arge: billions of parameters, trained on a huge amount of text</li>
+<li><strong>L</strong>anguage: reads and writes human language</li>
+<li><strong>M</strong>odel: a program that learned from data, not from written rules</li>
+</ul>
+<p><strong>Fun fact:</strong> Training GPT-4 cost OpenAI more than $100 million (₹800+ crore), as CEO Sam Altman said in 2023.</p>
+<hr />
+<h2 class="c2" id="2-how-an-llm-thinks-predicts">2. How an LLM <s>Thinks</s> <b>Predicts</b></h2>
+<p>Prompt: <em>"The capital of India is ..."</em> goes into the <strong>LLM</strong> (a Transformer neural network), which gives a probability for every token in its vocabulary.</p>
+<figure class="visual"><div class="pred">
+  <div class="pred-flow">
+    <div class="pred-in">The capital of India is</div>
+    <div class="pred-arrow">→</div>
+    <div class="pred-llm"><b>LLM</b><span>Transformer neural network</span></div>
+    <div class="pred-arrow">→</div>
+    <div class="pred-bars">
+      <div class="pred-t">Probability for every token in the vocabulary</div>
+      <div class="pr"><span>New</span><i class="c1" style="width:81%"></i><b>81%</b></div>
+      <div class="pr"><span>Delhi</span><i class="c2" style="width:15%"></i><b>15%</b></div>
+      <div class="pr"><span>Mumbai</span><i class="c3" style="width:2%"></i><b>1%</b></div>
+      <div class="pr"><span>others</span><i class="c4" style="width:2%"></i><b>&lt;1%</b></div>
+    </div>
+  </div>
+  <div class="pred-cards">
+    <div class="pc"><h5>It guesses, it doesn't "know"</h5><p>Every possible next word gets a probability. The model picks one from the top.</p></div>
+    <div class="pc"><h5>It learned by itself</h5><p>It read huge amounts of text and kept guessing the next word. No one labelled the data.</p></div>
+    <div class="pc"><h5>A new answer each time</h5><p>Because it picks from probabilities, the reply can change every time you ask.</p></div>
+  </div>
+</div>
+</figure>
+<hr />
+<h2 class="c3" id="3-what-are-parameters">3. What Are Parameters?</h2>
+<blockquote class="def"><span class="deflab">Definition</span>
+<p><strong>Parameters</strong> are the <strong>weights and biases</strong> inside a model. They are numbers the model learns during training, and together they store everything it knows. "8B" means 8 billion of them.</p>
+<p><strong>Weights</strong> decide how much each input matters. <strong>Biases</strong> shift the result up or down.</p>
+</blockquote>
+<figure class="visual"><div class="psz">
+  <div class="psz-t">Number of parameters (B = billion)</div>
+  <div class="jb"><span>GPT-2</span><div class="jb-track"><i style="width:2%"></i></div><b>1.5B</b></div>
+  <div class="jb"><span>Llama 3 · small</span><div class="jb-track"><i style="width:3.5%"></i></div><b>8B</b></div>
+  <div class="jb"><span>Llama 3 · medium</span><div class="jb-track"><i style="width:17.3%"></i></div><b>70B</b></div>
+  <div class="jb"><span>GPT-3</span><div class="jb-track"><i style="width:43.2%"></i></div><b>175B</b></div>
+  <div class="jb"><span>Llama 3 · large</span><div class="jb-track"><i style="width:100%"></i></div><b>405B</b></div>
+  <div class="psz-n">GPT-4, Claude and Gemini: <b>not disclosed</b></div>
+</div>
+</figure>
+<p><strong>Bigger is smarter:</strong> more parameters usually means a more capable model.</p>
+<hr />
+<h2 class="c4" id="4-what-is-a-token">4. What Is a Token?</h2>
+<blockquote class="def"><span class="deflab">Definition</span>
+<p>A <strong>token</strong> is the small piece of text an LLM reads and writes. It can be a whole word, part of a word, or a symbol. The model never sees letters or words, only the <strong>number (ID)</strong> of each token.</p>
+</blockquote>
+<figure class="visual"><div class="tok">
+  <div class="tok-l">Text</div>
+  <div class="tok-r"><span class="tok-text">I am learning LangChain</span></div>
+  <div class="tok-a"><span>↓</span> split into tokens</div>
+  <div class="tok-l">Tokens</div>
+  <div class="tok-r"><span class="tk a">I</span><span class="tk b">&nbsp;am</span><span class="tk a">&nbsp;learning</span><span class="tk b">&nbsp;Lang</span><span class="tk a">Chain</span></div>
+  <div class="tok-a"><span>↓</span> each token has a fixed ID</div>
+  <div class="tok-l">Token IDs</div>
+  <div class="tok-r"><span class="tid">40</span><span class="tid">939</span><span class="tid">7524</span><span class="tid">27830</span><span class="tid">20848</span></div>
+</div>
+</figure>
+<p><strong>Why do we need tokens?</strong> Computers only work with numbers, so text has to become numbers first. Letters would make every text very long. Whole words would need a huge vocabulary and would break on new words. Tokens are the middle way. Cost, speed and the context window are all counted in tokens.</p>
+<p><strong>Rule of thumb:</strong> <span class="math">1 \text{ token} \approx 0.75 \text{ words}</span> (about 4 characters in English). Try it yourself at <a href="https://platform.openai.com/tokenizer">platform.openai.com/tokenizer</a>.</p>
+<p><strong>Every company has its own tokenizer</strong> (its own algorithm and vocabulary), so the same text can become different tokens and IDs in different models.</p>
+<p><strong>Recap: what happens after the ID?</strong> Each ID is looked up in a table and becomes a list of numbers (an embedding). The Transformer works on these numbers and gives a score to every token in the vocabulary. The scores become the probabilities you saw above, and the model picks the next token.</p>
+<p><strong>Vocabulary size</strong> is the number of different tokens a model knows. GPT-2 had about 50k (50,257). Llama 3 has about 128k, and newer models go higher.</p>
+<p><strong>What about other languages?</strong> The vocabulary is shared by all languages, so there is no separate English vocabulary. Languages like Hindi get fewer whole-word tokens, so the same sentence breaks into more pieces. That costs more tokens and fills the context window faster.</p>
+</article></div></div>
 </main>
 <button id="mbtn" aria-label="Open menu">☰</button>
 <div id="scrim"></div>
