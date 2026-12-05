@@ -103,6 +103,8 @@ Hugging Face gives free embedding models that run on our own computer. No key an
 | Internet | Every run | Only for the first download |
 | Vector size | 3072 numbers | 384 numbers |
 
+> **Install inside the virtual environment.** Turn it on first, then install both packages: `.venv\Scripts\Activate.ps1`, then `pip install langchain-huggingface sentence-transformers`. The packages live in the environment. The model is saved once for the whole computer.
+
 > **The model downloads by itself.** On the first run, `HuggingFaceEmbeddings` downloads `all-MiniLM-L6-v2` (about 92 MB) and keeps it in the `.cache/huggingface` folder of the user. The next runs use the saved copy.
 
 > **A new vector size needs a new folder.** One Chroma collection holds one vector size. The Hugging Face code saves to `chroma_db_hf`, so it never mixes with the Gemini one.
