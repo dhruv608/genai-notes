@@ -2,7 +2,7 @@
 
 # Generative AI Notes
 
-**LangChain, RAG and LangGraph. Clear visual lessons with code you can run.**
+**Generative AI and Agentic AI. Clear visual lessons with code you can run.**
 
 [**Read the notes on the site →**](https://genai-notes.vercel.app/)
 
@@ -10,7 +10,7 @@
 
 [![Home page](docs/home.png)](https://genai-notes.vercel.app/)
 
-From your first LLM call to RAG apps and agents that remember. Every lesson is short, picture-first and comes with the real code.
+From your first LLM call to RAG apps and agents that remember. Built with LangChain and LangGraph. Every lesson is short, picture-first and comes with the real code.
 
 > If these notes help you, please give the repo a ⭐. It helps other learners find it.
 
