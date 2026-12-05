@@ -20,7 +20,7 @@ Notes for **AI engineers** and anyone **learning to become one**. Use them to le
 |---|---|---|
 | 🚀 | **Start Here: GenAI Basics** | 7 |
 | 🔗 | **Build with LangChain** | 18 |
-| 📚 | **Chat with Your Data (RAG)** | 11 |
+| 📚 | **Chat with Your Data (RAG)** | 10 |
 | 🕸️ | **Agents with LangGraph** | 16 |
 
 ## Start here
@@ -107,7 +107,6 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 - [Web Loaders](https://genai-notes.vercel.app/web-loaders/) – BeautifulSoup, WebBaseLoader, RecursiveUrlLoader and PlaywrightURLLoader: what each does, the headless browser, and what to install
 - [Text Chunking](https://genai-notes.vercel.app/text-chunking/) – What chunking is and why, chunk_size and chunk_overlap, the four kinds of text splitters, the recursive splitter, split_text and split_documents
 - [Build a RAG App](https://genai-notes.vercel.app/build-a-rag-app/) – The two parts of a RAG app, load and split, embed and store, first and next run, retrieve, augment and generate, and other models and stores
-- [Chat with History (RAG)](https://genai-notes.vercel.app/chat-with-history-rag/) – Multi-turn chat that retrieves
 
 ### Unit 4: Agents with LangGraph
 
