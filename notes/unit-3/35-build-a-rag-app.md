@@ -111,3 +111,5 @@ Chroma and Gemini are one choice. These are others.
 Code
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/build-a-rag-app/).
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/build-a-rag-app/).
