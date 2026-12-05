@@ -52,9 +52,18 @@ The code is the same as the Chroma app. Only the embedding model changes.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/free-rag-with-hugging-face/).
 
-## One Vector Size Per Folder
+## Try Other Models
 
-A new model can mean a new vector size.
+Change only the model name. Each model has its own vector size, so each gets its own folder.
+
+| Model name | Download | Vector size | Note |
+|---|---|---|---|
+| `sentence-transformers/all-MiniLM-L6-v2` | 92 MB | 384 | Small and fast. English. Used in this lesson. |
+| `BAAI/bge-small-en-v1.5` | 133 MB | 384 | Small. English. Made for search. |
+| `sentence-transformers/all-mpnet-base-v2` | 438 MB | 768 | Bigger and slower. English. |
+| `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | 471 MB | 384 | Many languages, Hindi too. |
+
+> **To try one,** change only the name in `model_name` and use a new folder name, for example `chroma_db_bge`. Each model downloads once.
 
 > **One Chroma collection holds one vector size.** Gemini makes 3072 numbers, this model makes 384. The Hugging Face code saves to `chroma_db_hf`, so it never mixes with the Gemini one.
 
