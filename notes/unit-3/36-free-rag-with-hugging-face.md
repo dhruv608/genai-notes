@@ -42,7 +42,7 @@ Four steps. Do them inside the virtual environment.
 
 The code is the same as the Chroma app. Only the embedding model changes.
 
-> **The model downloads by itself.** On the first run, `HuggingFaceEmbeddings` downloads `all-MiniLM-L6-v2` (about 92 MB). Wait a little. The next runs use the saved copy and need no internet.
+> **The model downloads by itself.** On the first run, `HuggingFaceEmbeddings` downloads [`all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) (about 92 MB). Wait a little. The next runs use the saved copy and need no internet.
 
 > **Where it is saved.** In the `.cache/huggingface` folder of the user, for the whole computer. It is not inside the project or the virtual environment, so a new project does not download it again.
 
