@@ -12,7 +12,7 @@ Every file here is the code taught in the lessons. Each folder has its own READM
 | [`07_chains_runnables`](07_chains_runnables/) | Chains Runnables | [The Story of Chains](https://genai-notes.vercel.app/the-story-of-chains/), [Common Runnables](https://genai-notes.vercel.app/common-runnables/) |
 | [`08_rag_document_loaders`](08_rag_document_loaders/) | RAG Document Loaders | [Document Loaders](https://genai-notes.vercel.app/document-loaders/), [Web Loaders](https://genai-notes.vercel.app/web-loaders/) |
 | [`09_rag_text_splitting`](09_rag_text_splitting/) | RAG Text Splitting | [Text Chunking](https://genai-notes.vercel.app/text-chunking/) |
-| [`10_rag_embeddings_vectorstore`](10_rag_embeddings_vectorstore/) | RAG Embeddings Vectorstore | [Store and Search](https://genai-notes.vercel.app/store-and-search/), [Build a RAG App](https://genai-notes.vercel.app/build-a-rag-app/) |
+| [`10_rag_embeddings_vectorstore`](10_rag_embeddings_vectorstore/) | RAG Embeddings Vectorstore | [Store and Search](https://genai-notes.vercel.app/store-and-search/), [Build a RAG App](https://genai-notes.vercel.app/build-a-rag-app/), [Free RAG with Hugging Face](https://genai-notes.vercel.app/free-rag-with-hugging-face/) |
 | [`11_tools`](11_tools/) | Tools | [Why Tools?](https://genai-notes.vercel.app/why-tools/), [Crypto Price Project](https://genai-notes.vercel.app/crypto-price-project/) |
 | [`12_graph_rag`](12_graph_rag/) | Graph RAG |  |
 | [`13_langgraph_intro_sequential`](13_langgraph_intro_sequential/) | Langgraph Intro Sequential | [What Is State?](https://genai-notes.vercel.app/what-is-state/), [The Pipeline Idea](https://genai-notes.vercel.app/the-pipeline-idea/) |

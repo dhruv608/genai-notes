@@ -4,6 +4,7 @@ Lessons that use this code:
 
 - [Store and Search](https://genai-notes.vercel.app/store-and-search/)
 - [Build a RAG App](https://genai-notes.vercel.app/build-a-rag-app/)
+- [Free RAG with Hugging Face](https://genai-notes.vercel.app/free-rag-with-hugging-face/)
 
 ## Files
 

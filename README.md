@@ -20,7 +20,7 @@ Notes for **AI engineers** and anyone **learning to become one**. Use them to le
 |---|---|---|
 | 🚀 | **Start Here: GenAI Basics** | 7 |
 | 🔗 | **Build with LangChain** | 18 |
-| 📚 | **Chat with Your Data (RAG)** | 10 |
+| 📚 | **Chat with Your Data (RAG)** | 11 |
 | 🕸️ | **Agents with LangGraph** | 16 |
 
 ## Start here
@@ -53,7 +53,7 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 | [`07_chains_runnables`](code/07_chains_runnables/) | Chains Runnables | [The Story of Chains](https://genai-notes.vercel.app/the-story-of-chains/), [Common Runnables](https://genai-notes.vercel.app/common-runnables/) |
 | [`08_rag_document_loaders`](code/08_rag_document_loaders/) | RAG Document Loaders | [Document Loaders](https://genai-notes.vercel.app/document-loaders/), [Web Loaders](https://genai-notes.vercel.app/web-loaders/) |
 | [`09_rag_text_splitting`](code/09_rag_text_splitting/) | RAG Text Splitting | [Text Chunking](https://genai-notes.vercel.app/text-chunking/) |
-| [`10_rag_embeddings_vectorstore`](code/10_rag_embeddings_vectorstore/) | RAG Embeddings Vectorstore | [Store and Search](https://genai-notes.vercel.app/store-and-search/), [Build a RAG App](https://genai-notes.vercel.app/build-a-rag-app/) |
+| [`10_rag_embeddings_vectorstore`](code/10_rag_embeddings_vectorstore/) | RAG Embeddings Vectorstore | [Store and Search](https://genai-notes.vercel.app/store-and-search/), [Build a RAG App](https://genai-notes.vercel.app/build-a-rag-app/) … |
 | [`11_tools`](code/11_tools/) | Tools | [Why Tools?](https://genai-notes.vercel.app/why-tools/), [Crypto Price Project](https://genai-notes.vercel.app/crypto-price-project/) |
 | [`12_graph_rag`](code/12_graph_rag/) | Graph RAG |  |
 | [`13_langgraph_intro_sequential`](code/13_langgraph_intro_sequential/) | Langgraph Intro Sequential | [What Is State?](https://genai-notes.vercel.app/what-is-state/), [The Pipeline Idea](https://genai-notes.vercel.app/the-pipeline-idea/) |
@@ -107,6 +107,7 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 - [Web Loaders](https://genai-notes.vercel.app/web-loaders/) – BeautifulSoup, WebBaseLoader, RecursiveUrlLoader and PlaywrightURLLoader: what each does, the headless browser, and what to install
 - [Text Chunking](https://genai-notes.vercel.app/text-chunking/) – What chunking is and why, chunk_size and chunk_overlap, the four kinds of text splitters, the recursive splitter, split_text and split_documents
 - [Build a RAG App](https://genai-notes.vercel.app/build-a-rag-app/) – The two parts of a RAG app, load and split, embed and store, first and next run, retrieve, augment and generate, and other models and stores
+- [Free RAG with Hugging Face](https://genai-notes.vercel.app/free-rag-with-hugging-face/) – Multi-turn chat that retrieves
 
 ### Unit 4: Agents with LangGraph
 
