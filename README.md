@@ -10,9 +10,9 @@
 
 [![Home page](docs/home.png)](https://genai-notes.vercel.app/)
 
-From your first LLM call to RAG apps and agents that remember. Built with LangChain and LangGraph. Every lesson is short, picture-first and comes with the real code.
+Notes for **AI engineers** and anyone **learning to become one**. Use them to learn from scratch, to revise before an interview or a project, or to understand a topic better. From your first LLM call to RAG apps and agents that remember, built with LangChain and LangGraph. Every lesson is short, picture-first and comes with the real code.
 
-> If these notes help you, please give the repo a ⭐. It helps other learners find it.
+> **⭐ Star this repo for revision and updates.** New lessons are coming: GraphRAG, advanced agents and more. Starring keeps it in your GitHub list, so you can find it when you need to revise.
 
 ## What you will learn
 
