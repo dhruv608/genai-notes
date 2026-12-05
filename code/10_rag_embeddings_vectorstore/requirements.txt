@@ -10,3 +10,4 @@ langchain-pinecone
 pinecone
 langchain-huggingface
 sentence-transformers
+langchain-classic
