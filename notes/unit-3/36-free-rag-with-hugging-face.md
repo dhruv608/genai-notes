@@ -48,8 +48,6 @@ The code is the same as the Chroma app. Only the embedding model changes.
 
 > **Where it is saved.** In the `.cache/huggingface` folder of the user, for the whole computer. It is not inside the project or the virtual environment, so a new project does not download it again.
 
-> **Some warnings are normal.** A warning about symlinks, or about `HF_TOKEN`, may show. Both are harmless. `Loading weights: 100%` is not a download. It is the saved model opening, and it happens on every run.
-
 > **Real run:** 190 chunks of the IIT Delhi PDF were embedded in 23 seconds, with no limit error. The question about the I grade found the right chunk: at least 75% attendance.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/free-rag-with-hugging-face/).
