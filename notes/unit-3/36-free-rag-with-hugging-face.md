@@ -16,7 +16,7 @@ Both turn text into numbers. The difference is where the work happens, and what 
 |  | Gemini | Hugging Face |
 |---|---|---|
 | **Needs a key?** | Yes, a free key from Google AI Studio | No |
-| **Needs internet?** | Every time we run the code | Only to download the model, one time |
+| **Needs internet?** | Every time we run the code | To download the model, one time. Later runs only check for a new version |
 | **Speed limit?** | 100 requests per minute on the free key | None |
 | **Time for the 190 chunks** | About 3 minutes, because we wait 1 minute between batches | 23 seconds |
 | **Where the work happens** | On Google's computer | On our own computer |
@@ -44,11 +44,11 @@ Four steps. Do them inside the virtual environment.
 
 The code is the same as the Chroma app. Only the embedding model changes.
 
-> **The model downloads by itself.** On the first run, `HuggingFaceEmbeddings` downloads [`all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) (about 92 MB). Wait a little. The next runs use the saved copy and need no internet.
+> **The model downloads by itself.** On the first run, `HuggingFaceEmbeddings` downloads [`all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) (about 92 MB). Wait a little. The next runs use the saved copy and do not download it again.
 
 > **Where it is saved.** In the `.cache/huggingface` folder of the user, for the whole computer. It is not inside the project or the virtual environment, so a new project does not download it again.
 
-> **A warning about symlinks may show on Windows.** It is harmless. Ignore it.
+> **Some warnings are normal.** A warning about symlinks, or about `HF_TOKEN`, may show. Both are harmless. `Loading weights: 100%` is not a download. It is the saved model opening, and it happens on every run.
 
 > **Real run:** 190 chunks of the IIT Delhi PDF were embedded in 23 seconds, with no limit error. The question about the I grade found the right chunk: at least 75% attendance.
 
