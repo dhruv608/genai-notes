@@ -34,7 +34,7 @@ Four steps. Do them inside the virtual environment.
 | 3 | Change two lines in the code: the import and the embedding model (see the code at the end) |
 | 4 | Delete the old `chroma_db` folder, because the vector size is new |
 
-> **Two packages, two jobs.** `langchain-huggingface` connects LangChain to Hugging Face. `sentence-transformers` loads and runs the model.
+> **Two packages, two jobs.** `langchain-huggingface` connects LangChain to Hugging Face. `sentence-transformers` loads the model and turns text into numbers. Without it the model file has nothing to run it. In a RAG app, this is what turns each chunk and the question into vectors, so Chroma can find the chunk with the closest meaning.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/free-rag-with-hugging-face/).
 
@@ -59,6 +59,18 @@ A new model can mean a new vector size.
 > **One Chroma collection holds one vector size.** Gemini makes 3072 numbers, this model makes 384. The Hugging Face code saves to `chroma_db_hf`, so it never mixes with the Gemini one.
 
 > **More models:** pick any other embedding model on [huggingface.co/models](https://huggingface.co/models?pipeline_tag=sentence-similarity). Put its name in `model_name`. Its vector size may differ, so use a new folder.
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/free-rag-with-hugging-face/).
+
+## If You See an Error
+
+Three errors you may meet, and the fix for each.
+
+| Error | Why | Fix |
+|---|---|---|
+| `ModuleNotFoundError: No module named 'sentence_transformers'` | Only one package was installed. | `pip install sentence-transformers` |
+| The same error, but the install said it worked | The virtual environment was not on. | Turn it on, then install again. The prompt shows `(practice)` when it is on. |
+| Dimension error from Chroma | The old `chroma_db` has vectors of another size. | Delete the `chroma_db` folder, or use a new folder. |
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/free-rag-with-hugging-face/).
 
