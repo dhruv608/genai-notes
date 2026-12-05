@@ -23,8 +23,6 @@ From your first LLM call to RAG apps and agents that remember. Every lesson is s
 | 📚 | **Chat with Your Data (RAG)** | 11 |
 | 🕸️ | **Agents with LangGraph** | 16 |
 
-52 lessons in total.
-
 ## Start here
 
 1. Read the lessons on the **[site](https://genai-notes.vercel.app/)**, in order.
