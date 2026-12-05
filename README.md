@@ -134,7 +134,7 @@ Your own keys go in a local `.env` file. It is never committed, and `.env.exampl
 
 ## Author
 
-Made by **Dhruv Narang**. Questions or fixes are welcome as issues.
+Made by **Dhruv Narang** · [LinkedIn](https://www.linkedin.com/in/dhruvnarang608) · [GitHub](https://github.com/dhruv608). Questions or fixes are welcome as issues.
 
 ## License
 
