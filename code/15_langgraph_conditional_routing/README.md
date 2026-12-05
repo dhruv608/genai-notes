@@ -1,0 +1,31 @@
+# Langgraph Conditional Routing
+
+Lessons that use this code:
+
+- [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/)
+
+## Files
+
+| File | What it is |
+|---|---|
+| `01_conditional_rag.py` | Conditional rag |
+| `data/academics_handbook.pdf` | Sample data used by the code |
+| `data/fee_structure.pdf` | Sample data used by the code |
+
+## Run it
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+copy .env.example .env     # macOS/Linux: cp .env.example .env
+python 01_conditional_rag.py
+```
+
+## Keys
+
+Put your keys in a `.env` file next to the code. Never commit it.
+
+| Name | Get it here |
+|---|---|
+| `MISTRAL_API_KEY` | https://console.mistral.ai/api-keys |

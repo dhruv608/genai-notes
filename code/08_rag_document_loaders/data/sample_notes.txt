@@ -1,0 +1,28 @@
+TechNova Solutions
+
+About Us:
+TechNova Solutions is a software development company based in Bengaluru, India.
+The company specializes in web development, cloud computing, and artificial intelligence.
+
+Our Services:
+1. Web Development
+2. Mobile Application Development
+3. Cloud Solutions
+4. AI and Machine Learning
+5. Data Analytics
+
+Technologies:
+TechNova works with Python, JavaScript, TypeScript, React, Next.js, Node.js,
+PostgreSQL, MongoDB, Docker, and AWS.
+
+Team:
+The company was founded in 2022 by a team of software engineers and AI researchers.
+The current team has more than 25 members.
+
+Contact:
+Email: contact@technova.example
+Location: Bengaluru, Karnataka, India
+
+Mission:
+Our mission is to help businesses automate repetitive processes and build
+intelligent software products using modern technologies.

@@ -1,0 +1,12 @@
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+langchain-pinecone
+langchain-neo4j
+langchain-google-genai
+pinecone
+streamlit
+python-dotenv
+rich
+openai

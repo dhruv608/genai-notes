@@ -1,0 +1,5 @@
+langchain
+langchain-classic
+langchain-mistralai
+python-dotenv
+rich
