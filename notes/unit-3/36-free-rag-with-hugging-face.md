@@ -11,15 +11,17 @@ Hugging Face is a website where people share AI models. We use it to get a free 
 
 ## Gemini or Hugging Face
 
-Both make vectors from text. The difference is where the model runs.
+Both turn text into numbers. The difference is where the work happens, and what we need to start.
 
 |  | Gemini | Hugging Face |
 |---|---|---|
-| Key | Free key from Google AI Studio | No key |
-| Limit | 100 requests per minute | No limit |
-| Runs on | Google server | Our own computer |
-| Internet | Every run | Only for the first download |
-| Vector size | 3072 numbers | 384 numbers |
+| **Needs a key?** | Yes, a free key from Google AI Studio | No |
+| **Needs internet?** | Every time we run the code | Only to download the model, one time |
+| **Speed limit?** | 100 requests per minute on the free key | None |
+| **Time for the 190 chunks** | About 3 minutes, because we wait 1 minute between batches | 23 seconds |
+| **Where the work happens** | On Google's computer | On our own computer |
+| **Set up** | Get a key, put it in `.env` | Install two packages, wait for a 92 MB download |
+| **Pick it when** | We want the easiest start and have a key | We want no key and no limit, for example in a class |
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/free-rag-with-hugging-face/).
 
