@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 load_dotenv()
 import os
+import time
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
@@ -27,11 +28,13 @@ if not os.path.exists(DB_DIR):
     splitter = RecursiveCharacterTextSplitter(chunk_size=500,chunk_overlap=50)
     doc_chunks = splitter.split_documents(docs)
     
-    vector_store = Chroma.from_documents(documents=doc_chunks,
-                                     embedding=embeddingModel,
-                                     persist_directory=DB_DIR,
-                                     collection_name=COLLECTION_NAME
-                                     )
+    """Free key: 100 requests per minute. So embed 90 chunks, then wait 1 minute"""
+    vector_store = Chroma(persist_directory=DB_DIR,
+                          embedding_function=embeddingModel,
+                          collection_name=COLLECTION_NAME)
+    for i in range(0, len(doc_chunks), 90):
+        vector_store.add_documents(doc_chunks[i:i + 90])
+        time.sleep(60)
 else:
      vector_store = Chroma(
         persist_directory=DB_DIR,

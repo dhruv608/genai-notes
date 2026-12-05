@@ -92,6 +92,24 @@ print(docs[0].page_content)
 
 *A CSV with 3 rows gives 3 Documents. One row is one Document.*
 
+**DirectoryLoader**
+
+```bash
+pip install langchain-community pypdf
+```
+
+```python
+from langchain_community.document_loaders import DirectoryLoader, PyPDFLoader
+
+dirLoader = DirectoryLoader("data", glob="*.pdf", loader_cls=PyPDFLoader)
+docs = dirLoader.load()
+
+print(len(docs))
+print(docs[0].metadata["source"])
+```
+
+*Every PDF in the folder is loaded. glob picks the files, and loader_cls is the loader used for each file. Each page is one Document.*
+
 Docs
 
 [LangChain: document loaders](https://docs.langchain.com/oss/python/integrations/document_loaders/index)

@@ -11,6 +11,7 @@ Lessons that use this code:
 |---|---|
 | `01_simple_rag.py` | Simple rag |
 | `02_simple_rag_pinecone.py` | Simple rag pinecone |
+| `03_simple_rag_huggingface.py` | Simple rag huggingface |
 | `data/iitd_ug_rules.pdf` | Sample data used by the code |
 
 ## Run it

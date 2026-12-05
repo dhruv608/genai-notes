@@ -8,3 +8,5 @@ python-dotenv
 langchain-groq
 langchain-pinecone
 pinecone
+langchain-huggingface
+sentence-transformers

@@ -91,6 +91,26 @@ Run the app and change one thing at a time.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/build-a-rag-app/).
 
+## Free Embeddings with Hugging Face
+
+Hugging Face gives free embedding models that run on our own computer. No key and no limit.
+
+|  | Gemini | Hugging Face |
+|---|---|---|
+| Key | Free key from Google AI Studio | No key |
+| Limit | 100 requests per minute | No limit |
+| Runs on | Google server | Our own computer |
+| Internet | Every run | Only for the first download |
+| Vector size | 3072 numbers | 384 numbers |
+
+> **The model downloads by itself.** On the first run, `HuggingFaceEmbeddings` downloads `all-MiniLM-L6-v2` (about 92 MB) and keeps it in the `.cache/huggingface` folder of the user. The next runs use the saved copy.
+
+> **A new vector size needs a new folder.** One Chroma collection holds one vector size. The Hugging Face code saves to `chroma_db_hf`, so it never mixes with the Gemini one.
+
+> **Real run:** 190 chunks of the IIT Delhi PDF were embedded in 23 seconds, with no limit error. More models: [huggingface.co/models](https://huggingface.co/models?pipeline_tag=sentence-similarity).
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/build-a-rag-app/).
+
 ## Other Embedding Models and Vector Stores
 
 Chroma and Gemini are one choice. These are others.
@@ -109,6 +129,8 @@ Chroma and Gemini are one choice. These are others.
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/build-a-rag-app/).
 
 Code
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/build-a-rag-app/).
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/build-a-rag-app/).
 
