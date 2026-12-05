@@ -102,27 +102,16 @@ Docs
 
 An encoding is the rule that turns the bytes in a file into characters. Read a file with the same rule it was saved with.
 
-| Character | UTF-8 bytes | UTF-16 bytes |
-|---|---|---|
-| A | 1 | 2 |
-| न (Hindi) | 3 | 2 |
-| 中 (Chinese) | 3 | 2 |
-| 😀 (emoji) | 4 | 4 |
+| Setting | What we get |
+|---|---|
+| `TextLoader(path)` | Error. The default of this Windows computer cannot read Hindi. |
+| `encoding="utf-8"` | नमस्ते दुनिया 😀 |
+| `encoding="utf-16"` | Error: UTF-16 stream does not start with BOM |
+| `encoding="latin-1"` | à¤¨à¤®à¤¸à¥ ... garbled text, no error |
 
-| Setting | Match with the file | What we get |
-|---|---|---|
-| `TextLoader(path)` | No encoding given | Error. The default of this Windows computer cannot read Hindi. |
-| `encoding="utf-8"` | Same as the file | नमस्ते दुनिया 😀 |
-| `encoding="utf-16"` | Not the same as the file | Error: UTF-16 stream does not start with BOM |
-| `encoding="latin-1"` | Not the same as the file | à¤¨à¤®à¤¸à¥ ... garbled text, no error |
+> **One file, saved as UTF-8,** read with four settings. It holds Hindi and an emoji.
 
-> **8 and 16 are the size of one box, in bits.** They are not the number of languages. Both UTF-8 and UTF-16 can hold every language. A character takes one box or more.
-
-> **One file, saved as UTF-8,** read with four settings. It holds Hindi and an emoji. A file saved as UTF-16 needs `encoding="utf-16"`, and `utf-8` then gives an error.
-
-> **Why does UTF-16 exist?** It started when 16 bits looked like enough for every character. Windows, Java and JavaScript use it inside. On the web and in most files, UTF-8 won.
-
-> **Most files are UTF-8.** Write `encoding="utf-8"` and it works for Hindi, English and emoji.
+> **Most files are UTF-8.** Write `encoding="utf-8"` and it works for every language. If a file was saved as UTF-16, write `encoding="utf-16"`.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/document-loaders/).
 
