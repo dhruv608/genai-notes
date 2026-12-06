@@ -21,7 +21,7 @@ Notes for **AI engineers** and anyone **learning to become one**. Use them to le
 | 🚀 | **Start Here: GenAI Basics** | 7 |
 | 🔗 | **Build with LangChain** | 18 |
 | 📚 | **Chat with Your Data (RAG)** | 11 |
-| 🕸️ | **Agents with LangGraph** | 16 |
+| 🕸️ | **Agents with LangGraph** | 20 |
 
 ## Start here
 
@@ -61,6 +61,9 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 | [`15_langgraph_conditional_routing`](code/15_langgraph_conditional_routing/) | Langgraph Conditional Routing | [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) |
 | [`16_langgraph_iterative_loops`](code/16_langgraph_iterative_loops/) | Langgraph Iterative Loops | [Write, Review, Rewrite](https://genai-notes.vercel.app/write-review-rewrite/) |
 | [`17_langgraph_memory_human_in_loop`](code/17_langgraph_memory_human_in_loop/) | Langgraph Memory Human In Loop | [Memory](https://genai-notes.vercel.app/memory/), [Human-in-the-Loop](https://genai-notes.vercel.app/human-in-the-loop/) … |
+| [`18_langgraph_routing`](code/18_langgraph_routing/) | Langgraph Routing | [Routing](https://genai-notes.vercel.app/routing/) |
+| [`19_langgraph_orchestrator_worker`](code/19_langgraph_orchestrator_worker/) | Langgraph Orchestrator Worker | [Orchestrator-Worker](https://genai-notes.vercel.app/orchestrator-worker/) |
+| [`20_langgraph_agent_streaming`](code/20_langgraph_agent_streaming/) | Langgraph Agent Streaming | [Agents](https://genai-notes.vercel.app/agents/), [Streaming](https://genai-notes.vercel.app/streaming/) |
 
 ## Syllabus
 
@@ -122,8 +125,12 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 - [Build and Run](https://genai-notes.vercel.app/build-and-run/) – The full graph, running it, an example result, and why a pipeline beats one prompt
 - [Fan-Out and Fan-In](https://genai-notes.vercel.app/fan-out-and-fan-in/) – Why run independent checks together, fan-out and fan-in, and the three checks
 - [Merging with Reducers](https://genai-notes.vercel.app/merging-with-reducers/) – Three nodes writing one key, the merge reducer, running it, and other reducers
+- [Routing](https://genai-notes.vercel.app/routing/) – Why one prompt cannot serve every question, the router node, conditional edges, and three real routes
+- [Orchestrator-Worker](https://genai-notes.vercel.app/orchestrator-worker/) – Planning parts at run time, Send for one worker each, the add reducer, and parallel versus orchestrator-worker
 - [Write, Review, Rewrite](https://genai-notes.vercel.app/write-review-rewrite/) – Why one try is not enough, reflection, the writer and reviewer nodes, and the stop rule
 - [Run It, Then Add Tools](https://genai-notes.vercel.app/run-it-then-add-tools/) – Running the loop, adding a search tool, and two loops in one graph
+- [Agents](https://genai-notes.vercel.app/agents/) – Tools as functions, the model loop, tools_condition, a real five step run, and agent versus workflow
+- [Streaming](https://genai-notes.vercel.app/streaming/) – Why stream, the updates mode, the messages mode, and reading the chunks
 - [Memory](https://genai-notes.vercel.app/memory/) – Persisting state across turns
 - [Human-in-the-Loop](https://genai-notes.vercel.app/human-in-the-loop/) – Pausing for human approval
 - [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) – Adaptive routing between RAG paths

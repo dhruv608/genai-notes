@@ -1,6 +1,6 @@
 # Write, Review, Rewrite
 
-> Unit 4 · Agents with LangGraph · Lesson 12  
+> Unit 4 · Agents with LangGraph · Lesson 14  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/write-review-rewrite/)
 
 ## The Problem: One Try Is Not Enough

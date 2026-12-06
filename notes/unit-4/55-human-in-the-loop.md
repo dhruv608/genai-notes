@@ -1,6 +1,6 @@
 # Human-in-the-Loop
 
-> Unit 4 · Agents with LangGraph · Lesson 15  
+> Unit 4 · Agents with LangGraph · Lesson 19  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/human-in-the-loop/)
 
 ## 1. Architectural Purpose & Mental Model
