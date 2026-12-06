@@ -5,7 +5,7 @@
 
 ## The Problem: One Try Is Not Enough
 
-We want a LinkedIn post that follows five editorial rules.
+We want a LinkedIn post that follows five editorial rules. In the LangGraph docs, this shape is called **evaluator-optimizer**.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/write-review-rewrite/).
 

@@ -5,7 +5,7 @@
 
 ## The Problem: Slow, Independent Checks
 
-Before a video script goes out, we check it three ways.
+Before a video script goes out, we check it three ways. In the LangGraph docs, this shape is called **parallelization**.
 
 > **We tested this on your installed LangGraph.** Three nodes that each waited one second finished in about one second in total, not three.
 

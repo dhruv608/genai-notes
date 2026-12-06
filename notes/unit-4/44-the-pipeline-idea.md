@@ -5,7 +5,7 @@
 
 ## The Problem: One Big Prompt Does Too Much
 
-We want to turn a rough text into a Hinglish video script.
+We want to turn a rough text into a Hinglish video script. In the LangGraph docs, this shape is called **prompt chaining**.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/the-pipeline-idea/).
 

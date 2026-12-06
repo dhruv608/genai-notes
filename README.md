@@ -112,7 +112,7 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 ### Unit 4: Agents with LangGraph
 
 - [Why LangGraph?](https://genai-notes.vercel.app/why-langgraph/) – Why a chain is not enough, the four levels of AI apps, and what state, node and edge mean
-- [Six Workflows](https://genai-notes.vercel.app/six-workflows/) – The six workflows we build in this unit, and which job needs which shape
+- [Shapes and Powers](https://genai-notes.vercel.app/shapes-and-powers/) – The six workflows we build in this unit, and which job needs which shape
 - [Chains vs Graphs](https://genai-notes.vercel.app/chains-vs-graphs/) – Linear chains vs cyclic graphs
 - [What Is State?](https://genai-notes.vercel.app/what-is-state/) – Why steps share data, what the state is, and why a node returns only what it changes
 - [State Types & Reducers](https://genai-notes.vercel.app/state-types-reducers/) – The four ways to write the state, and reducers: overwrite or merge

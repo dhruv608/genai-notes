@@ -12,7 +12,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
 DB_DIR = "./chroma_db"
-COLLECTION_NAME = "rag_knowledge"
+COLLECTION_NAME = "iitd_ug_rules"
 
 # print(f"Step 1: Loaded {len(docs)} pages from PDF.")
 # print(f"Step 2: Created {len(doc_chunks)} chunks.")
@@ -42,7 +42,7 @@ else:
         collection_name=COLLECTION_NAME
      )
     
-user_question = "How much attendance is needed to request an I grade?"
+user_question = "How much CGPA is needed to apply for change of branch?"
 
 """Retrieve: find the 3 chunks closest in meaning to the question"""
 retrieved_docs= vector_store.similarity_search(query=user_question,k=3)

@@ -1,6 +1,18 @@
 {
   "cleanUrls": false,
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/six-workflows/",
+      "destination": "/shapes-and-powers/",
+      "permanent": true
+    },
+    {
+      "source": "/chat-with-history-rag/",
+      "destination": "/build-a-rag-app/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

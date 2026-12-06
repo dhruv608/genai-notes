@@ -15,7 +15,7 @@ embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 # 2. Open the vector store made by 01_simple_rag.py (from data/iitd_ug_rules.pdf)
 vector_store = Chroma(
     persist_directory="./chroma_db",
-    collection_name="rag_knowledge",
+    collection_name="iitd_ug_rules",
     embedding_function=embeddings,
 )
 retriever = vector_store.as_retriever(search_kwargs={"k": 3})
