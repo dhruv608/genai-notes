@@ -50,7 +50,7 @@ class State(TypedDict):
 **Pydantic**
 
 ```bash
-pip install langgraph pydantic
+pip install langgraph
 ```
 
 ```python
@@ -70,24 +70,6 @@ class State(BaseModel):
 ```
 
 *The same keys, but it checks the data. Here, a negative score raises an error.*
-
-**dataclass**
-
-```bash
-pip install langgraph
-```
-
-```python
-from dataclasses import dataclass , field
-
-@dataclass
-class State():
-    topic:str =""
-    score :int=0
-    messages :list = field(default_factory=list)
-```
-
-*A normal Python class with a default value for each key.*
 
 **MessagesState**
 
