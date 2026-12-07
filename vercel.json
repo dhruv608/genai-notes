@@ -13,6 +13,11 @@
       "permanent": true
     },
     {
+      "source": "/chains-vs-graphs/",
+      "destination": "/meet-langgraph/",
+      "permanent": true
+    },
+    {
       "source": "/why-langgraph/",
       "destination": "/when-chains-stop-working/",
       "permanent": true

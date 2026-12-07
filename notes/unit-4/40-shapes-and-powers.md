@@ -1,6 +1,6 @@
 # Shapes and Powers
 
-> Unit 4 · Agents with LangGraph · Lesson 3  
+> Unit 4 · Agents with LangGraph · Lesson 4  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/shapes-and-powers/)
 
 ## Four Shapes and Two Powers

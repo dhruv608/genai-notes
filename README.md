@@ -114,10 +114,10 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 
 ### Unit 4: Agents with LangGraph
 
-- [When Chains Stop Working](https://genai-notes.vercel.app/when-chains-stop-working/) – Why a chain cannot go back, and why we need a graph
-- [Meet LangGraph](https://genai-notes.vercel.app/meet-langgraph/) – What LangGraph is: state, node and edge
+- [When Chains Stop Working](https://genai-notes.vercel.app/when-chains-stop-working/) – Why a chain cannot go back, and six real jobs that need more than a chain
+- [What Is Agentic AI?](https://genai-notes.vercel.app/what-is-agentic-ai/) – What an agentic app is: LLM calls with their own system prompts, joined in a workflow
+- [Meet LangGraph](https://genai-notes.vercel.app/meet-langgraph/) – What LangGraph is: state, node and edge, and when to choose a chain or a graph
 - [Shapes and Powers](https://genai-notes.vercel.app/shapes-and-powers/) – The six workflows we build in this unit: four shapes and two powers
-- [Chains vs Graphs](https://genai-notes.vercel.app/chains-vs-graphs/) – Why a chain cannot loop, and when to choose a chain or a graph
 - [What Is State?](https://genai-notes.vercel.app/what-is-state/) – Why steps share data, what the state is, and why a node returns only what it changes
 - [Overwrite or Merge](https://genai-notes.vercel.app/overwrite-or-merge/) – Overwrite or merge: reducers
 - [Building a Graph](https://genai-notes.vercel.app/building-a-graph/) – Why we describe the flow, then add_node, add_edge with START and END, and compile and invoke

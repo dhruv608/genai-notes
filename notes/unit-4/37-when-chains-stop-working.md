@@ -8,3 +8,9 @@
 So far every app we built went in one direction: prompt, model, parser. Real tasks are messier.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/when-chains-stop-working/).
+
+## More Jobs a Chain Cannot Do
+
+These are real jobs. Each one needs something a chain does not have.
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/when-chains-stop-working/).
