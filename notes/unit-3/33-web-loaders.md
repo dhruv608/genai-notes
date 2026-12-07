@@ -37,15 +37,15 @@ from bs4 import BeautifulSoup
 
 | You look at | You see |
 |---|---|
-| `len(static_docs)` | 2 (two addresses give two Documents) |
-| `len(doc.page_content)` | 2075 characters for page 1, and 3858 for page 2 |
-| `doc.metadata` | `source` (the address), `title` (`'Quotes to Scrape'`) and `language` (`'en'`) |
+| `len(static_docs)` | 1 (one address gives one Document) |
+| `len(static_docs[0].page_content)` | 2075 characters |
+| `static_docs[0].metadata` | `source` (the address), `title` (`'Quotes to Scrape'`) and `language` (`'en'`) |
 
 > **It reads only the HTML the server sends.** Text that JavaScript adds later is missing. The Playwright loader fixes that.
 
 > **The whole page comes back,** so menu words such as `Home` and `Sign in` are in the text too. The metadata has the `source` (the address) and the `title`.
 
-> **A real run.** We loaded two pages of `https://quotes.toscrape.com`, a practice website made for this.
+> **A real page.** We loaded `https://quotes.toscrape.com/`, a practice website made for this.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/web-loaders/).
 
@@ -88,19 +88,14 @@ pip install langchain-community beautifulsoup4
 ```python
 from langchain_community.document_loaders import WebBaseLoader
 
-urls = [
-    "https://quotes.toscrape.com/",
-    "https://quotes.toscrape.com/page/2/",
-]
-static_loader = WebBaseLoader(urls)
+static_loader = WebBaseLoader("https://quotes.toscrape.com/")
 static_docs = static_loader.load()
 
 print(len(static_docs))
-for doc in static_docs:
-    print(doc.metadata["source"], len(doc.page_content))
+print(static_docs[0].metadata)
 ```
 
-*One address gives one Document. This list has two addresses, so it gives two Documents.*
+*One page gives one Document. A list of addresses gives one Document for each.*
 
 **RecursiveUrlLoader**
 
