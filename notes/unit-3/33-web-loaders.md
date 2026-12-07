@@ -5,13 +5,7 @@
 
 ## Getting Data from Websites
 
-Our goal now: download data from online websites, and turn it into Documents. LangChain has several web loaders. These are the main three. Start with `WebBaseLoader`, and use the others only when a page needs them.
-
-| Loader | Use it for | It gives |
-|---|---|---|
-| `WebBaseLoader` | one normal page, or a list of pages | one Document for each address |
-| `RecursiveUrlLoader` | a website: the start page and the pages it links to | one Document for each page found |
-| `PlaywrightURLLoader` | pages that JavaScript builds | one Document for each address |
+Our goal now: download data from online websites, and turn it into Documents. LangChain has many web loaders. Start with `WebBaseLoader`, and use the others only when a page needs them.
 
 > **Every loader returns a list of Documents.** One address gives one Document. If a loader follows links, every page it reaches is its own Document, so you get many Documents in the list.
 
