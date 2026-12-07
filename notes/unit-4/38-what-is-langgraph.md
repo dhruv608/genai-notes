@@ -1,7 +1,7 @@
-# Meet LangGraph
+# What Is LangGraph?
 
 > Unit 4 · Workflows with LangGraph · Lesson 2  
-> 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/meet-langgraph/)
+> 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/what-is-langgraph/)
 
 ## What Is LangGraph?
 
@@ -11,10 +11,10 @@ Both are free and open source. LangChain and LangGraph work together. **LangChai
 
 Here is a small example. A writer writes an answer. A checker reads it. If the answer is bad, the graph goes back to the writer. A chain cannot go back like this.
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/meet-langgraph/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/what-is-langgraph/).
 
 ## Chain or LangGraph?
 
 A graph is not always better. It is more work, so use it only when you need it.
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/meet-langgraph/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/what-is-langgraph/).
