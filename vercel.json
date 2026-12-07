@@ -8,6 +8,11 @@
       "permanent": true
     },
     {
+      "source": "/why-langgraph/",
+      "destination": "/when-chains-stop-working/",
+      "permanent": true
+    },
+    {
       "source": "/chat-with-history-rag/",
       "destination": "/build-a-rag-app/",
       "permanent": true

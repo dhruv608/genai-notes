@@ -21,7 +21,7 @@ Notes for **AI engineers** and anyone **learning to become one**. Use them to le
 | 🚀 | **Start Here: GenAI Basics** | 7 |
 | 🔗 | **Build with LangChain** | 18 |
 | 📚 | **Chat with Your Data (RAG)** | 11 |
-| 🕸️ | **Agents with LangGraph** | 16 |
+| 🕸️ | **Agents with LangGraph** | 17 |
 
 ## Start here
 
@@ -114,8 +114,9 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 
 ### Unit 4: Agents with LangGraph
 
-- [Why LangGraph?](https://genai-notes.vercel.app/why-langgraph/) – Why a chain is not enough, the four levels of AI apps, and what state, node and edge mean
-- [Shapes and Powers](https://genai-notes.vercel.app/shapes-and-powers/) – The six workflows we build in this unit, and which job needs which shape
+- [When Chains Stop Working](https://genai-notes.vercel.app/when-chains-stop-working/) – Why a chain cannot go back, and the four levels of AI apps
+- [Meet LangGraph](https://genai-notes.vercel.app/meet-langgraph/) – What LangGraph is: state, node and edge
+- [Shapes and Powers](https://genai-notes.vercel.app/shapes-and-powers/) – The six workflows we build in this unit: four shapes and two powers
 - [Chains vs Graphs](https://genai-notes.vercel.app/chains-vs-graphs/) – Linear chains vs cyclic graphs
 - [What Is State?](https://genai-notes.vercel.app/what-is-state/) – Why steps share data, what the state is, and why a node returns only what it changes
 - [State Types & Reducers](https://genai-notes.vercel.app/state-types-reducers/) – The four ways to write the state, and reducers: overwrite or merge

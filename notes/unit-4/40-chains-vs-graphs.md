@@ -1,6 +1,6 @@
 # Chains vs Graphs
 
-> Unit 4 · Agents with LangGraph · Lesson 3  
+> Unit 4 · Agents with LangGraph · Lesson 4  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/chains-vs-graphs/)
 
 ## Same Job, Two Ways

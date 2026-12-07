@@ -1,6 +1,6 @@
 # State Types & Reducers
 
-> Unit 4 · Agents with LangGraph · Lesson 5  
+> Unit 4 · Agents with LangGraph · Lesson 6  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/state-types-reducers/)
 
 ## Four Ways to Write the State
