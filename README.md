@@ -21,7 +21,7 @@ Notes for **AI engineers** and anyone **learning to become one**. Use them to le
 | 🚀 | **Start Here: GenAI Basics** | 7 |
 | 🔗 | **Build with LangChain** | 18 |
 | 📚 | **Chat with Your Data (RAG)** | 11 |
-| 🕸️ | **Workflows with LangGraph** | 12 |
+| 🕸️ | **Workflows with LangGraph** | 11 |
 
 ## Start here
 
@@ -56,7 +56,7 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 | [`10_rag_embeddings_vectorstore`](code/10_rag_embeddings_vectorstore/) | RAG Embeddings Vectorstore | [Store and Search](https://genai-notes.vercel.app/store-and-search/), [Build a RAG App](https://genai-notes.vercel.app/build-a-rag-app/) … |
 | [`11_tools`](code/11_tools/) | Tools | [Why Tools?](https://genai-notes.vercel.app/why-tools/), [Crypto Price Project](https://genai-notes.vercel.app/crypto-price-project/) |
 | [`12_graph_rag`](code/12_graph_rag/) | Graph RAG |  |
-| [`13_langgraph_intro_sequential`](code/13_langgraph_intro_sequential/) | Langgraph Intro Sequential | [What Is State?](https://genai-notes.vercel.app/what-is-state/), [Building a Graph](https://genai-notes.vercel.app/building-a-graph/) … |
+| [`13_langgraph_intro_sequential`](code/13_langgraph_intro_sequential/) | Langgraph Intro Sequential | [Sequential Workflow](https://genai-notes.vercel.app/sequential-workflow/) |
 | [`14_langgraph_parallel_reducers`](code/14_langgraph_parallel_reducers/) | Langgraph Parallel Reducers | [Parallel Workflow](https://genai-notes.vercel.app/parallel-workflow/) |
 | [`15_langgraph_conditional_routing`](code/15_langgraph_conditional_routing/) | Langgraph Conditional Routing | [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) |
 | [`16_langgraph_iterative_loops`](code/16_langgraph_iterative_loops/) | Langgraph Iterative Loops | [Loop Workflow](https://genai-notes.vercel.app/loop-workflow/) |
@@ -117,8 +117,7 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 - [Problems LangGraph Solves](https://genai-notes.vercel.app/problems-langgraph-solves/) – Why a chain cannot go back, and six real jobs that need more than a chain
 - [Meet LangGraph](https://genai-notes.vercel.app/meet-langgraph/) – What LangGraph is: state, node and edge, and when to choose a chain or a graph
 - [Types of Workflows](https://genai-notes.vercel.app/types-of-workflows/) – The six workflows we build in this unit: four shapes and two powers
-- [What Is State?](https://genai-notes.vercel.app/what-is-state/)
-- [Building a Graph](https://genai-notes.vercel.app/building-a-graph/) – Why we describe the flow, then add_node, add_edge with START and END, and compile and invoke
+- [LangGraph Fundamentals](https://genai-notes.vercel.app/langgraph-fundamentals/)
 - [Sequential Workflow](https://genai-notes.vercel.app/sequential-workflow/) – Why one big prompt fails, the assembly-line idea, and the three nodes with their roles
 - [Conditional Edges](https://genai-notes.vercel.app/conditional-edges/) – Conditional edges: a router function that picks the next node, for a loop and for many paths
 - [Parallel Workflow](https://genai-notes.vercel.app/parallel-workflow/) – Why run independent checks together, fan-out and fan-in, and the three checks

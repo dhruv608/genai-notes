@@ -1,6 +1,6 @@
 # Memory
 
-> Unit 4 · Workflows with LangGraph · Lesson 11  
+> Unit 4 · Workflows with LangGraph · Lesson 10  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/memory/)
 
 ## The Problem: The Graph Forgets

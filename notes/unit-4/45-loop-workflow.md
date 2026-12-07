@@ -1,6 +1,6 @@
 # Loop Workflow
 
-> Unit 4 · Workflows with LangGraph · Lesson 10  
+> Unit 4 · Workflows with LangGraph · Lesson 9  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/loop-workflow/)
 
 ## The Problem: One Try Is Not Enough

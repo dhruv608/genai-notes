@@ -3,6 +3,16 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/what-is-state/",
+      "destination": "/langgraph-fundamentals/",
+      "permanent": true
+    },
+    {
+      "source": "/building-a-graph/",
+      "destination": "/langgraph-fundamentals/",
+      "permanent": true
+    },
+    {
       "source": "/limits-of-chains/",
       "destination": "/problems-langgraph-solves/",
       "permanent": true

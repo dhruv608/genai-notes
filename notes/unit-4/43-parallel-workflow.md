@@ -1,6 +1,6 @@
 # Parallel Workflow
 
-> Unit 4 · Workflows with LangGraph · Lesson 8  
+> Unit 4 · Workflows with LangGraph · Lesson 7  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/parallel-workflow/)
 
 ## The Problem: Slow, Independent Checks

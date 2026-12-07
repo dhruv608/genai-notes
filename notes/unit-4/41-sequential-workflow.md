@@ -1,6 +1,6 @@
 # Sequential Workflow
 
-> Unit 4 · Workflows with LangGraph · Lesson 6  
+> Unit 4 · Workflows with LangGraph · Lesson 5  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/sequential-workflow/)
 
 ## The Problem: One Big Prompt Does Too Much
