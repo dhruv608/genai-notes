@@ -15,12 +15,6 @@ Our goal now: download data from online websites, and turn it into Documents. La
 
 > **Definition.** **WebBaseLoader** downloads a web page and gives back its text as a **Document**, one Document for each address.
 
-| You look at | You see |
-|---|---|
-| `len(static_docs)` | 1 (one address gives one Document) |
-| `len(static_docs[0].page_content)` | 2075 characters |
-| `static_docs[0].metadata` | `source` (the address), `title` (`'Quotes to Scrape'`) and `language` (`'en'`) |
-
 > **It reads only the HTML the server sends.** Text that JavaScript adds later is missing. The Playwright loader fixes that.
 
 > **The whole page comes back,** so menu words such as `Home` and `Sign in` are in the text too. The metadata has the `source` (the address) and the `title`.
