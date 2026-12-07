@@ -50,7 +50,7 @@ class State(TypedDict):
 **Pydantic**
 
 ```bash
-pip install langgraph
+pip install langgraph pydantic
 ```
 
 ```python
