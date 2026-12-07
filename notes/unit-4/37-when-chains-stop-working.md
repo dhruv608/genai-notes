@@ -8,9 +8,3 @@
 So far every app we built went in one direction: prompt, model, parser. Real tasks are messier.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/when-chains-stop-working/).
-
-## Four Levels of AI Apps
-
-We have already climbed three steps. LangGraph is the fourth.
-
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/when-chains-stop-working/).
