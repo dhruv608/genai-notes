@@ -87,31 +87,15 @@ class State(MessagesState):
 
 *A ready-made state for chat. It already has a messages list, so we only add our own keys next to it.*
 
-## A Node Returns Only What It Changes
+## Nodes and Edges: The Steps and the Arrows
 
-A node is a normal Python function. It receives the **whole** state, but it returns only the keys it wants to change.
-
-```text
-def greet(state: State):
-    return {"greeting": "Hello " + state["name"]}
-
-def shout(state: State):
-    return {"loud": state["greeting"].upper() + "!"}
-```
-
-> **By default, what a node returns replaces the old value of that key.** This is fine for a single value. When a key must collect many values, we use a reducer. We learn it with parallel steps.
-
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/langgraph-fundamentals/).
-
-## Nodes and Edges: Someone Must Run the Steps in Order
-
-We have a state and two functions. Who decides which one runs first?
+We have the state. Now we need the steps and the arrows between them.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/langgraph-fundamentals/).
 
 ## Node: A Function With a Name
 
-A **node** is a normal Python function. It takes the state and returns the keys it changed. We add it to the graph with a name.
+A **node** is one step of the graph. It is a normal Python function. We add it to the graph with a name.
 
 ```text
 def greet(state: State):
@@ -125,6 +109,8 @@ graph = StateGraph(State)
 graph.add_node("greet", greet)
 graph.add_node("shout", shout)
 ```
+
+> **By default, what a node returns replaces the old value of that key.** This is fine for a single value. When a key must collect many values, we use a reducer. We learn it with parallel steps.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/langgraph-fundamentals/).
 
