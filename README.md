@@ -117,20 +117,20 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 - [When Chains Stop Working](https://genai-notes.vercel.app/when-chains-stop-working/) – Why a chain cannot go back, and why we need a graph
 - [Meet LangGraph](https://genai-notes.vercel.app/meet-langgraph/) – What LangGraph is: state, node and edge
 - [Shapes and Powers](https://genai-notes.vercel.app/shapes-and-powers/) – The six workflows we build in this unit: four shapes and two powers
-- [Chains vs Graphs](https://genai-notes.vercel.app/chains-vs-graphs/) – Linear chains vs cyclic graphs
+- [Chains vs Graphs](https://genai-notes.vercel.app/chains-vs-graphs/) – Why a chain cannot loop, and when to choose a chain or a graph
 - [What Is State?](https://genai-notes.vercel.app/what-is-state/) – Why steps share data, what the state is, and why a node returns only what it changes
-- [State Types & Reducers](https://genai-notes.vercel.app/state-types-reducers/) – The four ways to write the state, and reducers: overwrite or merge
+- [Overwrite or Merge](https://genai-notes.vercel.app/overwrite-or-merge/) – Overwrite or merge: reducers
 - [Building a Graph](https://genai-notes.vercel.app/building-a-graph/) – Why we describe the flow, then add_node, add_edge with START and END, and compile and invoke
 - [Conditional Edges](https://genai-notes.vercel.app/conditional-edges/) – Conditional edges: a router function that picks the next node, for a loop and for many paths
 - [The Pipeline Idea](https://genai-notes.vercel.app/the-pipeline-idea/) – Why one big prompt fails, the assembly-line idea, and the three nodes with their roles
-- [Build and Run](https://genai-notes.vercel.app/build-and-run/) – The full graph, running it, an example result, and why a pipeline beats one prompt
+- [Build and Run](https://genai-notes.vercel.app/build-and-run/) – The full graph, running it, and an example result
 - [Fan-Out and Fan-In](https://genai-notes.vercel.app/fan-out-and-fan-in/) – Why run independent checks together, fan-out and fan-in, and the three checks
-- [Merging with Reducers](https://genai-notes.vercel.app/merging-with-reducers/) – Three nodes writing one key, the merge reducer, running it, and other reducers
+- [Merging with Reducers](https://genai-notes.vercel.app/merging-with-reducers/) – Three nodes writing one key, the merge reducer, running it, and when to use parallel flow
 - [Write, Review, Rewrite](https://genai-notes.vercel.app/write-review-rewrite/) – Why one try is not enough, reflection, the writer and reviewer nodes, and the stop rule
 - [Run It, Then Add Tools](https://genai-notes.vercel.app/run-it-then-add-tools/) – Running the loop, adding a search tool, and two loops in one graph
-- [Memory](https://genai-notes.vercel.app/memory/) – Persisting state across turns
-- [Human-in-the-Loop](https://genai-notes.vercel.app/human-in-the-loop/) – Pausing for human approval
-- [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) – Adaptive routing between RAG paths
+- [Memory](https://genai-notes.vercel.app/memory/) – The checkpointer and thread_id, running the same and a new thread, and reading the saved state
+- [Human-in-the-Loop](https://genai-notes.vercel.app/human-in-the-loop/) – interrupt and Command, the approve or revise gate, and a run that pauses and resumes
+- [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) – Classify the question, route to one PDF or none, and one response node with two prompts
 
 ## Keys and safety
 

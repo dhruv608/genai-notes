@@ -48,13 +48,3 @@ workflow.add_edge("general", "response")
 ```
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-edges/).
-
-## Quick Revision
-
-The whole lesson on one page.
-
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-edges/).
-
-LangGraph docs
-
-[Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)

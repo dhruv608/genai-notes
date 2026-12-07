@@ -58,11 +58,6 @@ def should_use_tool(state:State):
 
 The new graph has a tool loop inside the review loop.
 
-| Loop | Goes between | It stops when… |
-|---|---|---|
-| **Tool loop** (inside) | writer and tools | the writer asks for no more tools: `should_use_tool` returns `"extract_draft"` |
-| **Review loop** (outside) | reviewer and writer | approved, or 3 attempts: `should_stop_looping` returns `END` |
-
 ```text
 graph = StateGraph(State)
 
@@ -86,18 +81,6 @@ graph.add_conditional_edges("reviewer",should_stop_looping)
 > **This graph is an agent.** The model decides by itself whether to use a tool, and a loop keeps running until the job is done. It is the ReAct loop from the Tool Calling lesson, now inside a graph with a reviewer.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/run-it-then-add-tools/).
-
-## Quick Revision
-
-The whole lesson on one page.
-
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/run-it-then-add-tools/).
-
-LangGraph docs
-
-[Workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents)
-
-[Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)
 
 Code
 

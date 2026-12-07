@@ -8,6 +8,11 @@
       "permanent": true
     },
     {
+      "source": "/state-types-reducers/",
+      "destination": "/overwrite-or-merge/",
+      "permanent": true
+    },
+    {
       "source": "/why-langgraph/",
       "destination": "/when-chains-stop-working/",
       "permanent": true

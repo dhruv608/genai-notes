@@ -13,14 +13,6 @@ We want a LinkedIn post that follows five editorial rules. In the LangGraph docs
 
 > **Definition.** **Reflection** means one step writes, another step reviews, and the review is used to rewrite. The loop repeats until the work is good enough.
 
-| State key | Who writes it | What it holds |
-|---|---|---|
-| `topic` | you, at the start | what the post is about |
-| `draft` | writer | the latest version of the post |
-| `attempt` | writer | how many drafts so far |
-| `reviewer_feedback` | reviewer | what to fix |
-| `is_approved` | reviewer | true or false |
-
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/write-review-rewrite/).
 
 ## The Writer and the Reviewer
@@ -58,12 +50,6 @@ def reviewer_node(state:State)->dict:
 ## The Stop Rule
 
 A loop must always know when to stop.
-
-| Situation | quality_gate returns | So the graph… |
-|---|---|---|
-| the reviewer approved | `END` | stops, with a good draft |
-| not approved, but `attempt` is 3 or more | `END` | stops anyway, with the best draft so far |
-| not approved, fewer than 3 attempts | `"writer"` | loops: the writer rewrites |
 
 ```text
 def quality_gate(state:State):

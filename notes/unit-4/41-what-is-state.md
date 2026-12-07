@@ -13,14 +13,7 @@ Our graph has many steps. A step in the middle often needs something that an ear
 
 > **Definition.** The **state** is the shared data of the graph. It is a dictionary with fixed keys. Every step can read all of it, and every step can write to it.
 
-Your sequential graph has four keys. Watch them fill up, step by step.
-
-| When | raw_input | edited_text | script_text | final_output |
-|---|---|---|---|---|
-| **Start** | **your text** | – | – | – |
-| **After the editor** | your text | **clean text** | – | – |
-| **After the scriptwriter** | your text | clean text | **video script** | – |
-| **After the translator** | your text | clean text | video script | **Hinglish text** |
+The sequential graph has four keys. Watch them fill up, step by step.
 
 ```text
 class pipelinestate(TypedDict):
@@ -30,7 +23,7 @@ class pipelinestate(TypedDict):
     final_output:str
 ```
 
-> **You start the graph with only one key.** In your code: `app.invoke({"raw_input": "..."})`. The other keys stay empty until a node fills them.
+> **The graph starts with only one key.** In the code: `app.invoke({"raw_input": "..."})`. The other keys stay empty until a node fills them.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/what-is-state/).
 
