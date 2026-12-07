@@ -3,9 +3,9 @@
 > Unit 4 · Workflows with LangGraph · Lesson 4  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/langgraph-fundamentals/)
 
-## The Problem: Steps Need to Share Data
+## Why We Need State
 
-Our graph has many steps. A step in the middle often needs something that an earlier step made.
+A graph is made of steps. One step often needs what the step before it made.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/langgraph-fundamentals/).
 
