@@ -11,7 +11,7 @@ So far every app we built went in one direction: prompt, model, parser. Real tas
 
 ## Real Jobs
 
-These are real apps you already use. Each one needs something a straight flow does not have.
+Here are five small apps you can build. Each one needs something a straight flow does not have.
 
 > **You will hear the word “agentic”.** It sounds big, but the idea is simple: several LLM calls, each with its own system prompt, joined together in a workflow. LangGraph is the tool that joins them.
 
