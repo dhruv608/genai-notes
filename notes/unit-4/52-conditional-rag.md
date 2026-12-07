@@ -1,6 +1,6 @@
 # Conditional RAG
 
-> Unit 4 · Agents with LangGraph · Lesson 20  
+> Unit 4 · Agents with LangGraph · Lesson 16  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/conditional-rag/)
 
 ## 1. Architectural Purpose & Mental Model

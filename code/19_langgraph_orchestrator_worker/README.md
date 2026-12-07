@@ -1,9 +1,5 @@
 # Langgraph Orchestrator Worker
 
-Lessons that use this code:
-
-- [Orchestrator-Worker](https://genai-notes.vercel.app/orchestrator-worker/)
-
 ## Files
 
 | File | What it is |

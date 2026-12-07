@@ -20,9 +20,9 @@ Every file here is the code taught in the lessons. Each folder has its own READM
 | [`15_langgraph_conditional_routing`](15_langgraph_conditional_routing/) | Langgraph Conditional Routing | [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) |
 | [`16_langgraph_iterative_loops`](16_langgraph_iterative_loops/) | Langgraph Iterative Loops | [Write, Review, Rewrite](https://genai-notes.vercel.app/write-review-rewrite/) |
 | [`17_langgraph_memory_human_in_loop`](17_langgraph_memory_human_in_loop/) | Langgraph Memory Human In Loop | [Memory](https://genai-notes.vercel.app/memory/), [Human-in-the-Loop](https://genai-notes.vercel.app/human-in-the-loop/), [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) |
-| [`18_langgraph_routing`](18_langgraph_routing/) | Langgraph Routing | [Routing](https://genai-notes.vercel.app/routing/) |
-| [`19_langgraph_orchestrator_worker`](19_langgraph_orchestrator_worker/) | Langgraph Orchestrator Worker | [Orchestrator-Worker](https://genai-notes.vercel.app/orchestrator-worker/) |
-| [`20_langgraph_agent_streaming`](20_langgraph_agent_streaming/) | Langgraph Agent Streaming | [Agents](https://genai-notes.vercel.app/agents/), [Streaming](https://genai-notes.vercel.app/streaming/) |
+| [`18_langgraph_routing`](18_langgraph_routing/) | Langgraph Routing |  |
+| [`19_langgraph_orchestrator_worker`](19_langgraph_orchestrator_worker/) | Langgraph Orchestrator Worker |  |
+| [`20_langgraph_agent_streaming`](20_langgraph_agent_streaming/) | Langgraph Agent Streaming |  |
 
 ## Before you run anything
 

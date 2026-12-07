@@ -1,10 +1,5 @@
 # Langgraph Agent Streaming
 
-Lessons that use this code:
-
-- [Agents](https://genai-notes.vercel.app/agents/)
-- [Streaming](https://genai-notes.vercel.app/streaming/)
-
 ## Files
 
 | File | What it is |

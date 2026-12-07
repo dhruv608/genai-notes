@@ -1,6 +1,6 @@
 # Memory
 
-> Unit 4 · Agents with LangGraph · Lesson 18  
+> Unit 4 · Agents with LangGraph · Lesson 14  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/memory/)
 
 ## 1. Architectural Purpose & Mental Model

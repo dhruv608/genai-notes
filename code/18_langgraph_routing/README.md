@@ -1,9 +1,5 @@
 # Langgraph Routing
 
-Lessons that use this code:
-
-- [Routing](https://genai-notes.vercel.app/routing/)
-
 ## Files
 
 | File | What it is |
