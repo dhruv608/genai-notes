@@ -8,7 +8,6 @@ Lessons that use this code:
 
 | File | What it is |
 |---|---|
-| `00_hello_graph.py` | Hello graph |
 | `01_states.py` | States |
 | `02_sequential.py` | Sequential |
 
@@ -19,7 +18,7 @@ python -m venv .venv
 .venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 copy .env.example .env     # macOS/Linux: cp .env.example .env
-python 00_hello_graph.py
+python 01_states.py
 ```
 
 ## Keys

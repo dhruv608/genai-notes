@@ -13,13 +13,14 @@ A graph is made of steps. One step often needs what the step before it made.
 
 > **Definition.** The **state** is the shared data of the graph. It is a dictionary with fixed keys. Every step can read all of it, and every step can write to it.
 
-Our small graph has three keys. Watch them fill up, step by step.
+Our pipeline has four keys. Watch them fill up, step by step.
 
 ```text
-class State(TypedDict):
-    name: str
-    greeting: str
-    loud: str
+class pipelinestate(TypedDict):
+    raw_input : str
+    edited_text : str
+    script_text :str
+    final_output:str
 ```
 
 > **Nothing is passed by hand.** Each step reads a key that an earlier step wrote. The state carries the work from step to step.
@@ -98,16 +99,28 @@ We have the state. Now we need the steps and the arrows between them.
 A **node** is one step of the graph. It is a normal Python function. We add it to the graph with a name.
 
 ```text
-def greet(state: State):
-    return {"greeting": "Hello " + state["name"]}
+def editor_node(state:pipelinestate):
+    """Stage 1 cleans up the grammer and removes types mistake and refine the tone"""
+    
+    prompt = (
+        f"""
+        You are an expert copyeditor. Clean up the following raw text. 
+        Fix any grammatical errors, spelling mistakes, and smooth out the transition flow 
+        while keeping the core message intact. Return only the edited text.\n\n"
+        Text:\n{state['raw_input']}
+        """
+    )
+    response = model.invoke(prompt)
+    
+    return {"edited_text":response.content.strip()}
+```
 
-def shout(state: State):
-    return {"loud": state["greeting"].upper() + "!"}
+```text
+graph = StateGraph(pipelinestate)
 
-graph = StateGraph(State)
-
-graph.add_node("greet", greet)
-graph.add_node("shout", shout)
+graph.add_node("editor", editor_node)
+graph.add_node("scriptwriter",scriptwriter_node)
+graph.add_node("translator",tranlator_node)
 ```
 
 > **By default, what a node returns replaces the old value of that key.** This is fine for a single value. When a key must collect many values, we use a reducer. We learn it with parallel steps.
@@ -119,9 +132,10 @@ graph.add_node("shout", shout)
 > **Definition.** An **edge** is an arrow from one node to the next. **START** and **END** are two special names: the graph begins at START and stops at END.
 
 ```text
-graph.add_edge(START, "greet")
-graph.add_edge("greet", "shout")
-graph.add_edge("shout", END)
+graph.add_edge(START,"editor")
+graph.add_edge("editor","scriptwriter")
+graph.add_edge("scriptwriter","translator")
+graph.add_edge("translator",END)
 ```
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/langgraph-fundamentals/).
@@ -133,18 +147,13 @@ The blueprint cannot run yet. We **compile** it, and then we **invoke** it.
 ```text
 app = graph.compile()
 
-result = app.invoke({"name": "Dhruv"})
-print(result)
-```
+result = app.invoke({
+    "raw_input" :"AI agents are the future of tech. They can think, plan, and act on their own. LangGraph helps you build these agents with proper control and memory."
+})
 
-```text
-{'name': 'Dhruv', 'greeting': 'Hello Dhruv', 'loud': 'HELLO DHRUV!'}
+print(result['final_output'])
 ```
 
 > **To see the graph:** print `app.get_graph().draw_mermaid()` and paste the text at mermaid.live. It draws the same picture as above.
-
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/langgraph-fundamentals/).
-
-Code
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/langgraph-fundamentals/).
