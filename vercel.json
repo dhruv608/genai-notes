@@ -3,6 +3,11 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/meet-langgraph/",
+      "destination": "/what-is-langgraph/",
+      "permanent": true
+    },
+    {
       "source": "/what-is-state/",
       "destination": "/langgraph-fundamentals/",
       "permanent": true
@@ -69,7 +74,7 @@
     },
     {
       "source": "/chains-vs-graphs/",
-      "destination": "/meet-langgraph/",
+      "destination": "/what-is-langgraph/",
       "permanent": true
     },
     {
