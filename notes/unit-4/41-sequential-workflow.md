@@ -40,7 +40,7 @@ def scriptwriter_node(state:pipelinestate):
 
 ## Putting the Graph Together
 
-You already know these lines from the LangGraph Fundamentals lesson. Here is the full pipeline.
+You know the parts from the LangGraph Fundamentals lesson: state, nodes and edges. Here is the full pipeline in code.
 
 ```text
 graph = StateGraph(pipelinestate)
