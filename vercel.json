@@ -9,7 +9,7 @@
     },
     {
       "source": "/state-types-reducers/",
-      "destination": "/overwrite-or-merge/",
+      "destination": "/reducers-combining-results/",
       "permanent": true
     },
     {
@@ -20,6 +20,21 @@
     {
       "source": "/what-is-agentic-ai/",
       "destination": "/when-chains-stop-working/",
+      "permanent": true
+    },
+    {
+      "source": "/fan-out-and-fan-in/",
+      "destination": "/running-steps-in-parallel/",
+      "permanent": true
+    },
+    {
+      "source": "/merging-with-reducers/",
+      "destination": "/reducers-combining-results/",
+      "permanent": true
+    },
+    {
+      "source": "/overwrite-or-merge/",
+      "destination": "/reducers-combining-results/",
       "permanent": true
     },
     {

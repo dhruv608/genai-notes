@@ -1,7 +1,7 @@
-# Fan-Out and Fan-In
+# Running Steps in Parallel
 
-> Unit 4 · Workflows with LangGraph · Lesson 10  
-> 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/fan-out-and-fan-in/)
+> Unit 4 · Workflows with LangGraph · Lesson 9  
+> 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/running-steps-in-parallel/)
 
 ## The Problem: Slow, Independent Checks
 
@@ -9,7 +9,7 @@ Before a video script goes out, we check it three ways. In the LangGraph docs, t
 
 > **Try it:** three nodes that each waited one second finished in about one second in total, not three.
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/fan-out-and-fan-in/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/running-steps-in-parallel/).
 
 ## Fan-Out and Fan-In: The Shape
 
@@ -25,7 +25,7 @@ builder.add_edge("copyright_node",END)
 builder.add_edge("culture_node",END)
 ```
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/fan-out-and-fan-in/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/running-steps-in-parallel/).
 
 ## The Three Checks
 
@@ -45,4 +45,4 @@ def toxicity_node(state :AnlayzerState) -> dict:
 
 > **Every node writes to the same key, `safety_scores`,** but with a different small dictionary inside. That is the problem for the next lesson tab.
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/fan-out-and-fan-in/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/running-steps-in-parallel/).

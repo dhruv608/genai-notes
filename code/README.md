@@ -16,7 +16,7 @@ Every file here is the code taught in the lessons. Each folder has its own READM
 | [`11_tools`](11_tools/) | Tools | [Why Tools?](https://genai-notes.vercel.app/why-tools/), [Crypto Price Project](https://genai-notes.vercel.app/crypto-price-project/) |
 | [`12_graph_rag`](12_graph_rag/) | Graph RAG |  |
 | [`13_langgraph_intro_sequential`](13_langgraph_intro_sequential/) | Langgraph Intro Sequential | [What Is State?](https://genai-notes.vercel.app/what-is-state/), [Building a Graph](https://genai-notes.vercel.app/building-a-graph/), [The Pipeline Idea](https://genai-notes.vercel.app/the-pipeline-idea/) |
-| [`14_langgraph_parallel_reducers`](14_langgraph_parallel_reducers/) | Langgraph Parallel Reducers | [Fan-Out and Fan-In](https://genai-notes.vercel.app/fan-out-and-fan-in/) |
+| [`14_langgraph_parallel_reducers`](14_langgraph_parallel_reducers/) | Langgraph Parallel Reducers | [Running Steps in Parallel](https://genai-notes.vercel.app/running-steps-in-parallel/) |
 | [`15_langgraph_conditional_routing`](15_langgraph_conditional_routing/) | Langgraph Conditional Routing | [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) |
 | [`16_langgraph_iterative_loops`](16_langgraph_iterative_loops/) | Langgraph Iterative Loops | [Write, Review, Rewrite](https://genai-notes.vercel.app/write-review-rewrite/) |
 | [`17_langgraph_memory_human_in_loop`](17_langgraph_memory_human_in_loop/) | Langgraph Memory Human In Loop | [Memory](https://genai-notes.vercel.app/memory/), [Human-in-the-Loop](https://genai-notes.vercel.app/human-in-the-loop/), [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) |

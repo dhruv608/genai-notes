@@ -13,7 +13,7 @@ Our graph has many steps. A step in the middle often needs something that an ear
 
 > **Definition.** The **state** is the shared data of the graph. It is a dictionary with fixed keys. Every step can read all of it, and every step can write to it.
 
-The sequential graph has four keys. Watch them fill up, step by step.
+Our small graph has three keys. Watch them fill up, step by step.
 
 ```text
 class State(TypedDict):
@@ -116,6 +116,8 @@ def greet(state: State):
 def shout(state: State):
     return {"loud": state["greeting"].upper() + "!"}
 ```
+
+> **By default, what a node returns replaces the old value of that key.** This is fine for a single value. When a key must collect many values, we use a reducer. We learn it with parallel steps.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/what-is-state/).
 
