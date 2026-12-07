@@ -1,6 +1,6 @@
 # When Chains Stop Working
 
-> Unit 4 · Agents with LangGraph · Lesson 1  
+> Unit 4 · Workflows with LangGraph · Lesson 1  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/when-chains-stop-working/)
 
 ## The Problem: Real Tasks Are Not Straight Lines

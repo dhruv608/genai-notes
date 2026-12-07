@@ -1,6 +1,6 @@
 # Build and Run
 
-> Unit 4 · Agents with LangGraph · Lesson 10  
+> Unit 4 · Workflows with LangGraph · Lesson 10  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/build-and-run/)
 
 ## Putting the Graph Together

@@ -21,7 +21,7 @@ Notes for **AI engineers** and anyone **learning to become one**. Use them to le
 | 🚀 | **Start Here: GenAI Basics** | 7 |
 | 🔗 | **Build with LangChain** | 18 |
 | 📚 | **Chat with Your Data (RAG)** | 11 |
-| 🕸️ | **Agents with LangGraph** | 17 |
+| 🕸️ | **Workflows with LangGraph** | 17 |
 
 ## Start here
 
@@ -112,7 +112,7 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 - [Build a RAG App](https://genai-notes.vercel.app/build-a-rag-app/) – The two parts of a RAG app, load and split, embed and store, first and next run, retrieve, augment and generate, and other models and stores
 - [Free RAG with Hugging Face](https://genai-notes.vercel.app/free-rag-with-hugging-face/) – Multi-turn chat that retrieves
 
-### Unit 4: Agents with LangGraph
+### Unit 4: Workflows with LangGraph
 
 - [When Chains Stop Working](https://genai-notes.vercel.app/when-chains-stop-working/) – Why a chain cannot go back, and six real jobs that need more than a chain
 - [What Is Agentic AI?](https://genai-notes.vercel.app/what-is-agentic-ai/) – What an agentic app is: LLM calls with their own system prompts, joined in a workflow
@@ -126,11 +126,11 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 - [Build and Run](https://genai-notes.vercel.app/build-and-run/) – The full graph, running it, and an example result
 - [Fan-Out and Fan-In](https://genai-notes.vercel.app/fan-out-and-fan-in/) – Why run independent checks together, fan-out and fan-in, and the three checks
 - [Merging with Reducers](https://genai-notes.vercel.app/merging-with-reducers/) – Three nodes writing one key, the merge reducer, running it, and when to use parallel flow
+- [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) – Classify the question, route to one PDF or none, and one response node with two prompts
 - [Write, Review, Rewrite](https://genai-notes.vercel.app/write-review-rewrite/) – Why one try is not enough, reflection, the writer and reviewer nodes, and the stop rule
 - [Run It, Then Add Tools](https://genai-notes.vercel.app/run-it-then-add-tools/) – Running the loop, adding a search tool, and two loops in one graph
 - [Memory](https://genai-notes.vercel.app/memory/) – The checkpointer and thread_id, running the same and a new thread, and reading the saved state
 - [Human-in-the-Loop](https://genai-notes.vercel.app/human-in-the-loop/) – interrupt and Command, the approve or revise gate, and a run that pauses and resumes
-- [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) – Classify the question, route to one PDF or none, and one response node with two prompts
 
 ## Keys and safety
 

@@ -1,6 +1,6 @@
 # Conditional RAG
 
-> Unit 4 · Agents with LangGraph · Lesson 17  
+> Unit 4 · Workflows with LangGraph · Lesson 13  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/conditional-rag/)
 
 ## The Problem: One Search Does Not Fit All
@@ -102,7 +102,7 @@ def response_node(state:State)->dict:
     return {"message":[("ai",ai_reply)]}
 ```
 
-> **One node, two prompts.** If the marker is there, it chats. Otherwise it answers from the retrieved context. `programme` is in the state, so the answer fits a BCA, BBA or B.Com student. `02_conditional_rag_memory.py` is the same graph with a checkpointer added, so the bot also remembers the chat.
+> **One node, two prompts.** If the marker is there, it chats. Otherwise it answers from the retrieved context. `programme` is in the state, so the answer fits a BCA, BBA or B.Com student. `02_conditional_rag_memory.py` is the same graph with a checkpointer added (see the Memory lesson), so the bot also remembers the chat.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-rag/).
 

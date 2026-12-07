@@ -1,6 +1,6 @@
 # What Is Agentic AI?
 
-> Unit 4 · Agents with LangGraph · Lesson 2  
+> Unit 4 · Workflows with LangGraph · Lesson 2  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/what-is-agentic-ai/)
 
 ## What Is Agentic AI?

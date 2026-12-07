@@ -1,6 +1,6 @@
 # Conditional Edges
 
-> Unit 4 · Agents with LangGraph · Lesson 8  
+> Unit 4 · Workflows with LangGraph · Lesson 8  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/conditional-edges/)
 
 ## The Problem: Not Every Path Is Straight

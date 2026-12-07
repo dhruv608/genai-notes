@@ -1,6 +1,6 @@
 # Building a Graph
 
-> Unit 4 · Agents with LangGraph · Lesson 7  
+> Unit 4 · Workflows with LangGraph · Lesson 7  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/building-a-graph/)
 
 ## The Problem: Someone Must Run the Steps in Order
