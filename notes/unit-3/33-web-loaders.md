@@ -65,6 +65,8 @@ from bs4 import BeautifulSoup
 
 > You do not write JavaScript: the website already has it.
 
+> **Which browser:** Playwright runs its own **Chromium**, not your Chrome. Chromium is the open-source browser that Chrome is built on. `playwright install` downloads it once, and the loader runs it in the background.
+
 > **It is costly:** the browser runs on your own computer, so it uses your computer's memory (RAM) and processor. Use it only when a simple loader misses the content.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/web-loaders/).
