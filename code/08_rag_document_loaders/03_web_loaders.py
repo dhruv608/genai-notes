@@ -27,3 +27,5 @@ dynamic_loader = PlaywrightURLLoader(
 dynamic_docs = dynamic_loader.load()
 
 print("3. PlaywrightURLLoader Docs Loaded:", len(dynamic_docs))
+
+# pip install langchain-community beautifulsoup4 playwright unstructured python-dotenv   (then run once: playwright install chromium)
