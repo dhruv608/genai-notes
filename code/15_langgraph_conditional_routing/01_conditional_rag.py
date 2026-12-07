@@ -27,7 +27,7 @@ def build_retriver(pdf_path : str):
 acedemic_retriever = build_retriver("data/academics_handbook.pdf")
 fee_retriever = build_retriver("data/fee_structure.pdf")
 
-model = init_chat_model("mistralai:open-mistral-nemo")
+model = init_chat_model("groq:openai/gpt-oss-20b")
 
 
 

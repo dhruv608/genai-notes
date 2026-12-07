@@ -11,7 +11,7 @@ from langgraph.graph.message import add_messages
 
 from langgraph.checkpoint.memory import MemorySaver
 
-model = init_chat_model("mistralai:open-mistral-nemo")
+model = init_chat_model("groq:openai/gpt-oss-20b")
 
 
 class ChatState(TypedDict):

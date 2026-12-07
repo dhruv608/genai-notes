@@ -15,10 +15,10 @@ search_tool = TavilySearch(max_results = 3)
 
 tools = [search_tool]
 
-writter_llm = init_chat_model("mistralai:open-mistral-nemo" ,temperature=0.7) 
+writter_llm = init_chat_model("groq:openai/gpt-oss-20b" ,temperature=0.7) 
 writter_llm_with_tools = writter_llm.bind_tools(tools)
 
-reviewer_llm = init_chat_model("mistralai:open-mistral-nemo" , temperature=0.2)
+reviewer_llm = init_chat_model("groq:openai/gpt-oss-20b" , temperature=0.2)
 
 class State(TypedDict):
     topic:str

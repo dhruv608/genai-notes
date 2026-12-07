@@ -1,6 +1,6 @@
 langchain
 langgraph
-langchain-mistralai
+langchain-groq
 langchain-tavily
 pydantic
 rich

@@ -11,7 +11,7 @@ from langchain_core.output_parsers import StrOutputParser
 from rich import print
 parser = StrOutputParser()
 
-model = init_chat_model("mistralai:open-mistral-nemo")
+model = init_chat_model("groq:openai/gpt-oss-20b")
 
 
 

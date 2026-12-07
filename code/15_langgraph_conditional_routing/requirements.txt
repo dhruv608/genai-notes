@@ -6,3 +6,5 @@ langchain-mistralai
 faiss-cpu
 pypdf
 python-dotenv
+
+langchain-groq

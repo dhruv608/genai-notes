@@ -28,4 +28,4 @@ Put your keys in a `.env` file next to the code. Never commit it.
 
 | Name | Get it here |
 |---|---|
-| `MISTRAL_API_KEY` | https://console.mistral.ai/api-keys |
+| `GROQ_API_KEY` | https://console.groq.com/keys |

@@ -18,7 +18,7 @@ from langgraph.checkpoint.memory import MemorySaver
 
 embeddings = MistralAIEmbeddings(model ="mistral-embed")
 parser = StrOutputParser()
-model = init_chat_model("mistralai:open-mistral-nemo")
+model = init_chat_model("groq:openai/gpt-oss-20b")
 
 
 def build_vectorstore(pdf_path:str):

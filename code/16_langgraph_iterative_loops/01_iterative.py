@@ -8,8 +8,8 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser , PydanticOutputParser
 from pydantic import BaseModel , Field
 from langgraph.graph import StateGraph , END , START
-writter_llm = init_chat_model("mistralai:open-mistral-nemo" ,temperature=0.7)
-reviewer_llm = init_chat_model("mistralai:open-mistral-nemo",temperature=0.3)
+writter_llm = init_chat_model("groq:openai/gpt-oss-20b" ,temperature=0.7)
+reviewer_llm = init_chat_model("groq:openai/gpt-oss-20b",temperature=0.3)
 from rich import print
 
 parser = StrOutputParser()

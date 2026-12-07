@@ -1,6 +1,6 @@
 langchain
 langgraph
-langchain-mistralai
+langchain-groq
 pydantic
 rich
 python-dotenv

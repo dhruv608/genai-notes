@@ -12,7 +12,7 @@ from langgraph.types import interrupt , Command
 
 load_dotenv()
 
-model = init_chat_model("mistralai:open-mistral-nemo", temperature=0.7)
+model = init_chat_model("groq:openai/gpt-oss-20b", temperature=0.7)
 
 parser = StrOutputParser()
 

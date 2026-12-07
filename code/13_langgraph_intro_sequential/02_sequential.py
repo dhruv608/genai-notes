@@ -17,7 +17,7 @@ class pipelinestate(TypedDict):
 from langchain.chat_models import init_chat_model
 
 
-model = init_chat_model("mistralai:open-mistral-nemo")
+model = init_chat_model("groq:openai/gpt-oss-20b")
 
 """Node = a normal Python function: takes the state, returns only the keys it changes"""
 def editor_node(state:pipelinestate):
