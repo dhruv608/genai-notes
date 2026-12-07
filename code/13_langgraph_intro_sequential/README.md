@@ -4,7 +4,7 @@ Lessons that use this code:
 
 - [What Is State?](https://genai-notes.vercel.app/what-is-state/)
 - [Building a Graph](https://genai-notes.vercel.app/building-a-graph/)
-- [The Pipeline Idea](https://genai-notes.vercel.app/the-pipeline-idea/)
+- [Sequential Workflow](https://genai-notes.vercel.app/sequential-workflow/)
 
 ## Files
 

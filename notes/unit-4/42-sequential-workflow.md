@@ -1,13 +1,13 @@
-# The Pipeline Idea
+# Sequential Workflow
 
 > Unit 4 · Workflows with LangGraph · Lesson 6  
-> 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/the-pipeline-idea/)
+> 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/sequential-workflow/)
 
 ## The Problem: One Big Prompt Does Too Much
 
 We want to turn a rough text into a Hinglish video script. In the LangGraph docs, this shape is called **prompt chaining**.
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/the-pipeline-idea/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).
 
 ## The Idea: An Assembly Line
 
@@ -15,7 +15,7 @@ We want to turn a rough text into a Hinglish video script. In the LangGraph docs
 
 > **Nothing is passed by hand.** Each node reads a key that an earlier node wrote. The state carries the work from step to step.
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/the-pipeline-idea/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).
 
 ## The Three Nodes
 
@@ -36,4 +36,4 @@ def scriptwriter_node(state:pipelinestate):
     return {"script_text": response.content.strip()}
 ```
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/the-pipeline-idea/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).

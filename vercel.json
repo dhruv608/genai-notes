@@ -3,6 +3,11 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/the-pipeline-idea/",
+      "destination": "/sequential-workflow/",
+      "permanent": true
+    },
+    {
       "source": "/shapes-and-powers/",
       "destination": "/types-of-workflows/",
       "permanent": true
