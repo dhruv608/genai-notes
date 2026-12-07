@@ -3,6 +3,11 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/when-chains-stop-working/",
+      "destination": "/limits-of-chains/",
+      "permanent": true
+    },
+    {
       "source": "/build-and-run/",
       "destination": "/sequential-workflow/",
       "permanent": true
@@ -54,7 +59,7 @@
     },
     {
       "source": "/what-is-agentic-ai/",
-      "destination": "/when-chains-stop-working/",
+      "destination": "/limits-of-chains/",
       "permanent": true
     },
     {
@@ -74,7 +79,7 @@
     },
     {
       "source": "/why-langgraph/",
-      "destination": "/when-chains-stop-working/",
+      "destination": "/limits-of-chains/",
       "permanent": true
     },
     {

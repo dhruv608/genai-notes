@@ -114,7 +114,7 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 
 ### Unit 4: Workflows with LangGraph
 
-- [When Chains Stop Working](https://genai-notes.vercel.app/when-chains-stop-working/) – Why a chain cannot go back, and six real jobs that need more than a chain
+- [Limits of Chains](https://genai-notes.vercel.app/limits-of-chains/) – Why a chain cannot go back, and six real jobs that need more than a chain
 - [Meet LangGraph](https://genai-notes.vercel.app/meet-langgraph/) – What LangGraph is: state, node and edge, and when to choose a chain or a graph
 - [Types of Workflows](https://genai-notes.vercel.app/types-of-workflows/) – The six workflows we build in this unit: four shapes and two powers
 - [What Is State?](https://genai-notes.vercel.app/what-is-state/)
