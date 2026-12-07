@@ -1,13 +1,13 @@
-# Limits of Chains
+# Problems LangGraph Solves
 
 > Unit 4 · Workflows with LangGraph · Lesson 1  
-> 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/limits-of-chains/)
+> 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/problems-langgraph-solves/)
 
 ## The Problem: Real Tasks Are Not Straight Lines
 
 So far every app we built went in one direction: prompt, model, parser. Real tasks are messier.
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/limits-of-chains/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/problems-langgraph-solves/).
 
 ## More Jobs a Chain Cannot Do
 
@@ -15,4 +15,4 @@ These are real jobs. Each one needs something a chain does not have.
 
 > **You will hear the word “agentic”.** It sounds big, but the idea is simple: several LLM calls, each with its own system prompt, joined together in a workflow. LangGraph is the tool that joins them.
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/limits-of-chains/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/problems-langgraph-solves/).

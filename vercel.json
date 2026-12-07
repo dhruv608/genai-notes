@@ -3,8 +3,13 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/limits-of-chains/",
+      "destination": "/problems-langgraph-solves/",
+      "permanent": true
+    },
+    {
       "source": "/when-chains-stop-working/",
-      "destination": "/limits-of-chains/",
+      "destination": "/problems-langgraph-solves/",
       "permanent": true
     },
     {
@@ -59,7 +64,7 @@
     },
     {
       "source": "/what-is-agentic-ai/",
-      "destination": "/limits-of-chains/",
+      "destination": "/problems-langgraph-solves/",
       "permanent": true
     },
     {
@@ -79,7 +84,7 @@
     },
     {
       "source": "/why-langgraph/",
-      "destination": "/limits-of-chains/",
+      "destination": "/problems-langgraph-solves/",
       "permanent": true
     },
     {
