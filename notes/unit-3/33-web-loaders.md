@@ -17,20 +17,6 @@ Our goal now: download data from online websites, and turn it into Documents. La
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/web-loaders/).
 
-## BeautifulSoup: HTML to Plain Text
-
-> **Definition.** **BeautifulSoup** converts an HTML page into plain text. A web page arrives as HTML, which is code full of tags. We need only the text, so the loader removes the tags with BeautifulSoup.
-
-```text
-from bs4 import BeautifulSoup
-```
-
-> You import it from `bs4`:
-
-> **WebBaseLoader uses it for you** inside. You write BeautifulSoup yourself only in the `extractor` of `RecursiveUrlLoader`.
-
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/web-loaders/).
-
 ## WebBaseLoader: One Page, or a List of Pages
 
 > **Definition.** **WebBaseLoader** downloads a web page and gives back its text as a **Document**, one Document for each address.
@@ -46,6 +32,20 @@ from bs4 import BeautifulSoup
 > **The whole page comes back,** so menu words such as `Home` and `Sign in` are in the text too. The metadata has the `source` (the address) and the `title`.
 
 > **A real page.** We loaded `https://quotes.toscrape.com/`, a practice website made for this.
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/web-loaders/).
+
+## BeautifulSoup: HTML to Plain Text
+
+> **Definition.** **BeautifulSoup** converts an HTML page into plain text. A web page arrives as HTML, which is code full of tags. We need only the text, so the loader removes the tags with BeautifulSoup.
+
+```text
+from bs4 import BeautifulSoup
+```
+
+> You import it from `bs4`:
+
+> **WebBaseLoader uses it for you** inside. You write BeautifulSoup yourself only in the `extractor` of `RecursiveUrlLoader`.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/web-loaders/).
 
