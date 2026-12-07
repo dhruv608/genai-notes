@@ -119,9 +119,9 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 - [Types of Workflows](https://genai-notes.vercel.app/types-of-workflows/) – The six workflows we build in this unit: four shapes and two powers
 - [What Is State?](https://genai-notes.vercel.app/what-is-state/)
 - [Building a Graph](https://genai-notes.vercel.app/building-a-graph/) – Why we describe the flow, then add_node, add_edge with START and END, and compile and invoke
-- [Conditional Edges](https://genai-notes.vercel.app/conditional-edges/) – Conditional edges: a router function that picks the next node, for a loop and for many paths
 - [The Pipeline Idea](https://genai-notes.vercel.app/the-pipeline-idea/) – Why one big prompt fails, the assembly-line idea, and the three nodes with their roles
 - [Build and Run](https://genai-notes.vercel.app/build-and-run/) – The full graph, running it, and an example result
+- [Conditional Edges](https://genai-notes.vercel.app/conditional-edges/) – Conditional edges: a router function that picks the next node, for a loop and for many paths
 - [Running Steps in Parallel](https://genai-notes.vercel.app/running-steps-in-parallel/) – Why run independent checks together, fan-out and fan-in, and the three checks
 - [Reducers: Combining Results](https://genai-notes.vercel.app/reducers-combining-results/) – Three nodes writing one key, the merge reducer, running it, and when to use parallel flow
 - [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) – Classify the question, route to one PDF or none, and one response node with two prompts

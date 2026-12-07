@@ -28,7 +28,7 @@ class State(TypedDict):
 
 ## Creating the State
 
-The state is a class that lists the keys. LangGraph accepts a few kinds of class. Pick a tab to see each one.
+The state is a class that lists the keys. LangGraph accepts a few kinds of class. They all hold the same keys, so pick one and move on. The list under the tabs says which one to use.
 
 **TypedDict**
 
