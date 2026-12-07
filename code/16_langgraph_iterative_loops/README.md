@@ -2,7 +2,7 @@
 
 Lessons that use this code:
 
-- [Write, Review, Rewrite](https://genai-notes.vercel.app/write-review-rewrite/)
+- [Loop Workflow](https://genai-notes.vercel.app/loop-workflow/)
 
 ## Files
 

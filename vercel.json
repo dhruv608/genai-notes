@@ -3,8 +3,33 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/build-and-run/",
+      "destination": "/sequential-workflow/",
+      "permanent": true
+    },
+    {
       "source": "/the-pipeline-idea/",
       "destination": "/sequential-workflow/",
+      "permanent": true
+    },
+    {
+      "source": "/running-steps-in-parallel/",
+      "destination": "/parallel-workflow/",
+      "permanent": true
+    },
+    {
+      "source": "/reducers-combining-results/",
+      "destination": "/parallel-workflow/",
+      "permanent": true
+    },
+    {
+      "source": "/write-review-rewrite/",
+      "destination": "/loop-workflow/",
+      "permanent": true
+    },
+    {
+      "source": "/run-it-then-add-tools/",
+      "destination": "/loop-workflow/",
       "permanent": true
     },
     {

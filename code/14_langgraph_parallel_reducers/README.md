@@ -2,7 +2,7 @@
 
 Lessons that use this code:
 
-- [Running Steps in Parallel](https://genai-notes.vercel.app/running-steps-in-parallel/)
+- [Parallel Workflow](https://genai-notes.vercel.app/parallel-workflow/)
 
 ## Files
 
