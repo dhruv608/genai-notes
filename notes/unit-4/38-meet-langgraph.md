@@ -7,7 +7,7 @@
 
 > **Definition.** **LangGraph** is a library for building AI apps as a **graph**: steps joined by arrows, with a shared notebook that every step can read and write.
 
-It has three building blocks.
+Here is a small example. A writer writes an answer. A checker reads it. If the answer is bad, the graph goes back to the writer. A chain cannot go back like this.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/meet-langgraph/).
 
