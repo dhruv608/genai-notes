@@ -116,7 +116,7 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 
 - [When Chains Stop Working](https://genai-notes.vercel.app/when-chains-stop-working/) – Why a chain cannot go back, and six real jobs that need more than a chain
 - [Meet LangGraph](https://genai-notes.vercel.app/meet-langgraph/) – What LangGraph is: state, node and edge, and when to choose a chain or a graph
-- [Shapes and Powers](https://genai-notes.vercel.app/shapes-and-powers/) – The six workflows we build in this unit: four shapes and two powers
+- [Types of Workflows](https://genai-notes.vercel.app/types-of-workflows/) – The six workflows we build in this unit: four shapes and two powers
 - [What Is State?](https://genai-notes.vercel.app/what-is-state/)
 - [Building a Graph](https://genai-notes.vercel.app/building-a-graph/) – Why we describe the flow, then add_node, add_edge with START and END, and compile and invoke
 - [Conditional Edges](https://genai-notes.vercel.app/conditional-edges/) – Conditional edges: a router function that picks the next node, for a loop and for many paths

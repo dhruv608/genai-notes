@@ -3,8 +3,13 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/shapes-and-powers/",
+      "destination": "/types-of-workflows/",
+      "permanent": true
+    },
+    {
       "source": "/six-workflows/",
-      "destination": "/shapes-and-powers/",
+      "destination": "/types-of-workflows/",
       "permanent": true
     },
     {
