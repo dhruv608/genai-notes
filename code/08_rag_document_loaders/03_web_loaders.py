@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 from langchain_community.document_loaders import WebBaseLoader, RecursiveUrlLoader, PlaywrightURLLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-static_loader = WebBaseLoader("https://ximverse.com")
+static_loader = WebBaseLoader("https://quotes.toscrape.com/")
 static_docs = static_loader.load()
 
 print("1. WebBaseLoader Docs Loaded:", len(static_docs))
