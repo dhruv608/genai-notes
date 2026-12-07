@@ -1,6 +1,6 @@
 # Fan-Out and Fan-In
 
-> Unit 4 · Workflows with LangGraph · Lesson 11  
+> Unit 4 · Workflows with LangGraph · Lesson 10  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/fan-out-and-fan-in/)
 
 ## The Problem: Slow, Independent Checks

@@ -21,7 +21,7 @@ Notes for **AI engineers** and anyone **learning to become one**. Use them to le
 | 🚀 | **Start Here: GenAI Basics** | 7 |
 | 🔗 | **Build with LangChain** | 18 |
 | 📚 | **Chat with Your Data (RAG)** | 11 |
-| 🕸️ | **Workflows with LangGraph** | 17 |
+| 🕸️ | **Workflows with LangGraph** | 16 |
 
 ## Start here
 
@@ -115,7 +115,6 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 ### Unit 4: Workflows with LangGraph
 
 - [When Chains Stop Working](https://genai-notes.vercel.app/when-chains-stop-working/) – Why a chain cannot go back, and six real jobs that need more than a chain
-- [What Is Agentic AI?](https://genai-notes.vercel.app/what-is-agentic-ai/) – What an agentic app is: LLM calls with their own system prompts, joined in a workflow
 - [Meet LangGraph](https://genai-notes.vercel.app/meet-langgraph/) – What LangGraph is: state, node and edge, and when to choose a chain or a graph
 - [Shapes and Powers](https://genai-notes.vercel.app/shapes-and-powers/) – The six workflows we build in this unit: four shapes and two powers
 - [What Is State?](https://genai-notes.vercel.app/what-is-state/) – Why steps share data, what the state is, and why a node returns only what it changes

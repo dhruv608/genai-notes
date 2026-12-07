@@ -18,6 +18,11 @@
       "permanent": true
     },
     {
+      "source": "/what-is-agentic-ai/",
+      "destination": "/when-chains-stop-working/",
+      "permanent": true
+    },
+    {
       "source": "/why-langgraph/",
       "destination": "/when-chains-stop-working/",
       "permanent": true

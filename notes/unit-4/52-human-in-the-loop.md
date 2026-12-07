@@ -1,6 +1,6 @@
 # Human-in-the-Loop
 
-> Unit 4 · Workflows with LangGraph · Lesson 17  
+> Unit 4 · Workflows with LangGraph · Lesson 16  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/human-in-the-loop/)
 
 ## The Problem: Some Steps Need a Person

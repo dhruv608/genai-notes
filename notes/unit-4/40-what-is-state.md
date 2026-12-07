@@ -1,6 +1,6 @@
 # What Is State?
 
-> Unit 4 · Workflows with LangGraph · Lesson 5  
+> Unit 4 · Workflows with LangGraph · Lesson 4  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/what-is-state/)
 
 ## The Problem: Steps Need to Share Data

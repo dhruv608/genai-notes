@@ -1,6 +1,6 @@
 # Merging with Reducers
 
-> Unit 4 · Workflows with LangGraph · Lesson 12  
+> Unit 4 · Workflows with LangGraph · Lesson 11  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/merging-with-reducers/)
 
 ## The Problem: Three Nodes, One Key

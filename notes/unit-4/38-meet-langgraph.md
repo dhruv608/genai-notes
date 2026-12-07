@@ -1,6 +1,6 @@
 # Meet LangGraph
 
-> Unit 4 · Workflows with LangGraph · Lesson 3  
+> Unit 4 · Workflows with LangGraph · Lesson 2  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/meet-langgraph/)
 
 ## What Is LangGraph?
