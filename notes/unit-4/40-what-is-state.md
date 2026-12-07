@@ -16,25 +16,109 @@ Our graph has many steps. A step in the middle often needs something that an ear
 The sequential graph has four keys. Watch them fill up, step by step.
 
 ```text
-class pipelinestate(TypedDict):
-    raw_input : str
-    edited_text : str
-    script_text :str
-    final_output:str
+class State(TypedDict):
+    name: str
+    greeting: str
+    loud: str
 ```
 
-> **The graph starts with only one key.** In the code: `app.invoke({"raw_input": "..."})`. The other keys stay empty until a node fills them.
+> **Nothing is passed by hand.** Each step reads a key that an earlier step wrote. The state carries the work from step to step.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/what-is-state/).
+
+## Creating the State
+
+The state is a class that lists the keys. LangGraph accepts a few kinds of class. Pick a tab to see each one.
+
+**TypedDict**
+
+```bash
+pip install langgraph
+```
+
+```python
+from typing import TypedDict
+
+class State(TypedDict):
+    topic:str
+    summary:str
+    score:str
+```
+
+*The simplest way: a class that lists the keys and their types. Most LangGraph code uses this one.*
+
+**Pydantic**
+
+```bash
+pip install langgraph pydantic
+```
+
+```python
+from pydantic import BaseModel , field_validator
+
+class State(BaseModel):
+    topic:str
+    score:int
+    summary:str=""
+
+    @field_validator("score")
+    @classmethod
+    def score_postive(cls ,v):
+        if v <0:
+            raise ValueError("score must be postive")
+        return v
+```
+
+*The same keys, but it checks the data. Here, a negative score raises an error.*
+
+**dataclass**
+
+```bash
+pip install langgraph
+```
+
+```python
+from dataclasses import dataclass , field
+
+@dataclass
+class State():
+    topic:str =""
+    score :int=0
+    messages :list = field(default_factory=list)
+```
+
+*A normal Python class with a default value for each key.*
+
+**MessagesState**
+
+```bash
+pip install langgraph
+```
+
+```python
+from langgraph.graph import MessagesState
+
+class State(MessagesState):
+    user_name:str
+    language:str
+```
+
+*A ready-made state for chat. It already has a messages list, so we only add our own keys next to it.*
 
 ## A Node Returns Only What It Changes
 
 A node is a normal Python function. It receives the **whole** state, but it returns only the keys it wants to change.
 
 ```text
-def editor_node(state:pipelinestate):
-    # ... build the prompt and call the model ...
-    return {"edited_text":response.content.strip()}
+def greet(state: State):
+    return {"greeting": "Hello " + state["name"]}
+
+def shout(state: State):
+    return {"loud": state["greeting"].upper() + "!"}
 ```
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/what-is-state/).
+
+Code
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/what-is-state/).

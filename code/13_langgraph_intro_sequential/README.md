@@ -3,12 +3,14 @@
 Lessons that use this code:
 
 - [What Is State?](https://genai-notes.vercel.app/what-is-state/)
+- [Building a Graph](https://genai-notes.vercel.app/building-a-graph/)
 - [The Pipeline Idea](https://genai-notes.vercel.app/the-pipeline-idea/)
 
 ## Files
 
 | File | What it is |
 |---|---|
+| `00_hello_graph.py` | Hello graph |
 | `01_states.py` | States |
 | `02_sequential.py` | Sequential |
 
@@ -19,7 +21,7 @@ python -m venv .venv
 .venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 copy .env.example .env     # macOS/Linux: cp .env.example .env
-python 01_states.py
+python 00_hello_graph.py
 ```
 
 ## Keys

@@ -15,7 +15,7 @@ Every file here is the code taught in the lessons. Each folder has its own READM
 | [`10_rag_embeddings_vectorstore`](10_rag_embeddings_vectorstore/) | RAG Embeddings Vectorstore | [Store and Search](https://genai-notes.vercel.app/store-and-search/), [Build a RAG App](https://genai-notes.vercel.app/build-a-rag-app/), [Free RAG with Hugging Face](https://genai-notes.vercel.app/free-rag-with-hugging-face/) |
 | [`11_tools`](11_tools/) | Tools | [Why Tools?](https://genai-notes.vercel.app/why-tools/), [Crypto Price Project](https://genai-notes.vercel.app/crypto-price-project/) |
 | [`12_graph_rag`](12_graph_rag/) | Graph RAG |  |
-| [`13_langgraph_intro_sequential`](13_langgraph_intro_sequential/) | Langgraph Intro Sequential | [What Is State?](https://genai-notes.vercel.app/what-is-state/), [The Pipeline Idea](https://genai-notes.vercel.app/the-pipeline-idea/) |
+| [`13_langgraph_intro_sequential`](13_langgraph_intro_sequential/) | Langgraph Intro Sequential | [What Is State?](https://genai-notes.vercel.app/what-is-state/), [Building a Graph](https://genai-notes.vercel.app/building-a-graph/), [The Pipeline Idea](https://genai-notes.vercel.app/the-pipeline-idea/) |
 | [`14_langgraph_parallel_reducers`](14_langgraph_parallel_reducers/) | Langgraph Parallel Reducers | [Fan-Out and Fan-In](https://genai-notes.vercel.app/fan-out-and-fan-in/) |
 | [`15_langgraph_conditional_routing`](15_langgraph_conditional_routing/) | Langgraph Conditional Routing | [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) |
 | [`16_langgraph_iterative_loops`](16_langgraph_iterative_loops/) | Langgraph Iterative Loops | [Write, Review, Rewrite](https://genai-notes.vercel.app/write-review-rewrite/) |
