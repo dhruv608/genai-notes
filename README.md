@@ -114,7 +114,7 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 
 ### Unit 4: Workflows with LangGraph
 
-- [Problems LangGraph Solves](https://genai-notes.vercel.app/problems-langgraph-solves/) – Why a straight flow cannot go back, and three real jobs that need a pause, a loop or parallel steps
+- [Problems LangGraph Solves](https://genai-notes.vercel.app/problems-langgraph-solves/) – Why a straight flow cannot go back, and six real apps that need routing, parallel steps, a loop, memory or a pause
 - [Meet LangGraph](https://genai-notes.vercel.app/meet-langgraph/) – What LangGraph is: state, node and edge, and when to choose a chain or a graph
 - [Types of Workflows](https://genai-notes.vercel.app/types-of-workflows/) – The six workflows we build in this unit: four shapes and two powers
 - [LangGraph Fundamentals](https://genai-notes.vercel.app/langgraph-fundamentals/)
