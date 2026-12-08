@@ -55,8 +55,6 @@ graph.add_edge("scriptwriter","translator")
 graph.add_edge("translator",END)
 ```
 
-> **Three nodes, one State.** `START` sends the work to the editor, then each node passes it to the next, and the translator ends at `END`. Each node reads keys from the State and writes its own key back.
-
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).
 
 ## 5. Run It and Read the Result
