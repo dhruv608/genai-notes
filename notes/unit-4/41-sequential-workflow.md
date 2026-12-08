@@ -21,7 +21,7 @@ Take one task: turn a rough text into a Hinglish video script. One big prompt ca
 
 Here is what we will build.
 
-> **The input is a rough text. The output is a Hinglish video script.** Three small jobs sit in between, and each one uses the result of the one before it.
+> **We give it a rough text and get back a Hinglish video script.** Three small jobs sit in between, and each one uses the result of the one before it.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).
 
