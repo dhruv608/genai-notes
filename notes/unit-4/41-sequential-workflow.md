@@ -3,23 +3,23 @@
 > Unit 4 · Workflows with LangGraph · Lesson 5  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/sequential-workflow/)
 
-## The Problem: One Big Prompt Does Too Much
+## 1. What Is a Sequential Workflow?
 
-We want to turn a rough text into a Hinglish video script. In the LangGraph docs, this shape is called **prompt chaining**.
+> **Definition.** A **sequential workflow** is a graph whose nodes run **one after another** in a **fixed order**. Each node reads what the node before it wrote.
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).
-
-## What Is a Sequential Workflow?
-
-> **Definition.** A **sequential workflow** is a graph whose nodes run one after another in a fixed order. Each node reads what the one before it wrote, and writes its own result into the state.
-
-> **Nothing is passed by hand.** Each node reads a key that an earlier node wrote. The state carries the work from step to step.
+> **Each step reads the result of the step before it.** Step B cannot start until A is done, and C needs B. That fixed order is what makes it sequential.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).
 
-## The Three Nodes
+## 2. Why Split the Work?
 
-Each node has one job and its own role in the prompt.
+Take one task: turn a rough text into a Hinglish video script. One big prompt can try to do it all, but small steps work better. In the LangGraph docs, this shape is called **prompt chaining**.
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).
+
+## 3. Our Example: Three Nodes
+
+The same idea, with real steps. Each node has one job and its own role in the prompt.
 
 ```text
 def scriptwriter_node(state:State):
@@ -38,7 +38,7 @@ def scriptwriter_node(state:State):
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).
 
-## Putting the Graph Together
+## 4. Putting the Graph Together
 
 You know the parts from the LangGraph Fundamentals lesson: state, nodes and edges. Here is the full pipeline in code.
 
@@ -59,7 +59,7 @@ graph.add_edge("translator",END)
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).
 
-## Run It and Read the Result
+## 5. Run It and Read the Result
 
 We invoke the graph with only the raw text.
 
