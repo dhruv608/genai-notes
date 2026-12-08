@@ -9,7 +9,7 @@ We want to turn a rough text into a Hinglish video script. In the LangGraph docs
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).
 
-## The Idea: An Assembly Line
+## What Is a Sequential Workflow?
 
 > **Definition.** A **sequential workflow** is a graph whose nodes run one after another in a fixed order. Each node reads what the one before it wrote, and writes its own result into the state.
 
