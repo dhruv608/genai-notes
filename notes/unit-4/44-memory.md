@@ -11,7 +11,7 @@ A chatbot must remember what was said before.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
 
-## 2. The Idea: A Checkpointer, a thread_id and a Reducer
+## 2. How Memory Works: Three Parts
 
 > **Definition.** A **checkpointer** saves the state of the graph. A **thread_id** is the name of one chat, like a chat in the ChatGPT sidebar.
 
@@ -77,7 +77,24 @@ for thread_id, question in chats:
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
 
-## 6. Look Inside the Saved State
+## 6. Every Step Is a Checkpoint
+
+The graph keeps a history, like Git.
+
+```text
+import sqlite3
+from langgraph.checkpoint.sqlite import SqliteSaver
+
+conn = sqlite3.connect("checkpoints.db", check_same_thread=False)
+memory = SqliteSaver(conn)   # was: MemorySaver()
+app = builder.compile(checkpointer=memory)
+```
+
+> **Two limits.** Progress is saved **after each step**, not inside a step. And `MemorySaver` keeps checkpoints in RAM: they survive an error while the program keeps running, but not a restart.
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
+
+## 7. Look Inside the Saved State
 
 We can read the saved state at any time.
 
