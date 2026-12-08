@@ -9,6 +9,7 @@ Lessons that use this code:
 | File | What it is |
 |---|---|
 | `00_reducer_basics.py` | Reducer basics |
+| `01_parallel.py` | Parallel |
 | `01_parallel_reducers.py` | Parallel reducers |
 
 ## Run it

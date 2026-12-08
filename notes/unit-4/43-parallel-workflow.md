@@ -9,6 +9,8 @@
 
 > **Fan-out:** one step leads to several steps. **Fan-in:** those steps come back together. The graph waits for the slowest one.
 
+> **You have seen this idea before.** In the LangChain Runnables lesson, `RunnableParallel` ran several chains at once on the same input. LangGraph does the same inside a graph, where all the branches share one state.
+
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/parallel-workflow/).
 
 ## 2. Our Example: Three Safety Checks
@@ -19,55 +21,31 @@ Here is what we will build.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/parallel-workflow/).
 
-## 3. Build It: The Three Nodes
+## 3. Build It: The State and the Three Nodes
 
-Each check is a node with its own prompt.
+Each check is a node with its own prompt, and its own key in the state.
+
+```text
+"""State: one key per check, so the parallel nodes never write the same key"""
+class AnlayzerState(TypedDict):
+    raw_text : str
+    toxicity : int
+    copyright_risk : int
+    cultural_insensitivity : int
+```
 
 ```text
 def toxicity_node(state :AnlayzerState) -> dict:
     chain = toxicity_prompt | model | parser
     score = chain.invoke({"raw_text":state["raw_text"]})
-    return {"safety_scores":{"toxicity":to_score(score)}}
+    return {"toxicity":to_score(score)}
 ```
 
-> **The other two nodes look the same.** Only the prompt and the key inside the small dictionary change. All three write to the same state key, `safety_scores`.
+> **The other two nodes look the same.** Only the prompt and the key change. Each node writes its **own key**, so the three nodes never write the same one.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/parallel-workflow/).
 
-## 4. The Catch: Three Nodes, One Key
-
-All three checks write their score into the same state key, at the same time.
-
-> **The error:** `InvalidUpdateError: Can receive only one value per step`
-
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/parallel-workflow/).
-
-## 5. The Fix: A Reducer
-
-A reducer tells LangGraph how to combine the updates instead of overwriting.
-
-```text
-def merge_score_dicts(existing : dict , newUpdate:dict) -> dict:
-    if existing is None:
-        return newUpdate
-    return {**existing, **newUpdate}
-
-class AnlayzerState(TypedDict):
-    raw_text : str
-    safety_scores :Annotated[dict[str,int],merge_score_dicts]
-```
-
-```text
-class AnlayzerState(TypedDict):
-    raw_text : str
-    safety_scores :Annotated[dict[str,int],merge_score_dicts]
-```
-
-> **Annotated[type, reducer]** in the State class says: this key uses our reducer. A ready-made one also exists: `Annotated[list, operator.add]` adds a new list to the old one.
-
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/parallel-workflow/).
-
-## 6. Build It: Connect the Branches
+## 4. Build It: Connect the Branches
 
 Then we connect the three nodes.
 
@@ -92,7 +70,7 @@ app = builder.compile()
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/parallel-workflow/).
 
-## 7. Run It and Read the Result
+## 5. Run It and Read the Result
 
 We invoke the graph and read the scores.
 
@@ -104,24 +82,20 @@ sample_script = """
     them is an absolute idiot. Let's dive into the code!
     """
     
-inital_state = {
-    "raw_text":sample_script,
-    "safety_scores":{}
-}
-res = app.invoke(inital_state)
-print(res['safety_scores'])
+res = app.invoke({"raw_text":sample_script})
+print("toxicity:", res["toxicity"])
+print("copyright_risk:", res["copyright_risk"])
+print("cultural_insensitivity:", res["cultural_insensitivity"])
 ```
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/parallel-workflow/).
 
-## 8. When to Use Parallel Flow
+## 6. When to Use Parallel Flow
 
 Pick parallel flow only when it fits the job.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/parallel-workflow/).
 
 Code
-
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/parallel-workflow/).
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/parallel-workflow/).
