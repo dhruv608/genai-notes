@@ -1,9 +1,10 @@
 langchain
 langgraph
-langchain-mistralai
+langchain-huggingface
+sentence-transformers
 langchain-community
 langchain-text-splitters
-faiss-cpu
+langchain-chroma
 pypdf
 python-dotenv
 

@@ -3,29 +3,36 @@ load_dotenv()
 
 from langchain.chat_models import init_chat_model
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_mistralai import MistralAIEmbeddings
+import os
+from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_community.vectorstores import FAISS
+from langchain_chroma import Chroma
 from langchain.chat_models import init_chat_model
 from typing import TypedDict , Annotated
 from langgraph.graph.message import add_messages
 from langchain_core.output_parsers import StrOutputParser
 from langgraph.graph import START , END , StateGraph
-embeddings = MistralAIEmbeddings(model ="mistral-embed")
+"""Embedding model: runs on your computer, no key, no limit"""
+embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 parser = StrOutputParser()
-"""One retriever per PDF: load -> split -> FAISS -> as_retriever (k=4)"""
-def build_retriver(pdf_path : str):
-    loader = PyPDFLoader(pdf_path)
-    docs = loader.load()
-    splitter = RecursiveCharacterTextSplitter(chunk_size = 500 , chunk_overlap=50)
-    chunks = splitter.split_documents(docs)
-     
-    vectorStore = FAISS.from_documents(chunks,embedding=embeddings)
+"""One retriever per PDF. First run: load -> split -> embed -> save in Chroma. Next runs: open the saved DB"""
+def build_retriver(pdf_path : str, name : str):
+    db_dir = f"chroma_db/{name}"
+    if not os.path.exists(db_dir):
+        loader = PyPDFLoader(pdf_path)
+        docs = loader.load()
+        splitter = RecursiveCharacterTextSplitter(chunk_size = 500 , chunk_overlap=50)
+        chunks = splitter.split_documents(docs)
+        vectorStore = Chroma.from_documents(chunks, embedding=embeddings,
+                                            persist_directory=db_dir, collection_name=name)
+    else:
+        vectorStore = Chroma(persist_directory=db_dir, embedding_function=embeddings,
+                             collection_name=name)
     return vectorStore.as_retriever(search_kwargs={"k":4})
 
-acedemic_retriever = build_retriver("data/academics_handbook.pdf")
-fee_retriever = build_retriver("data/fee_structure.pdf")
+acedemic_retriever = build_retriver("data/academics_handbook.pdf", "academics")
+fee_retriever = build_retriver("data/fee_structure.pdf", "fees")
 
 model = init_chat_model("groq:openai/gpt-oss-20b")
 

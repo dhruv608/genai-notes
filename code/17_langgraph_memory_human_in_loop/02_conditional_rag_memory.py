@@ -5,8 +5,9 @@ load_dotenv()
 
 from langchain.chat_models import init_chat_model
 from langchain_core.prompts import ChatPromptTemplate , MessagesPlaceholder 
-from langchain_mistralai import MistralAIEmbeddings
-from langchain_community.vectorstores import FAISS
+import os
+from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_chroma import Chroma
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.output_parsers import StrOutputParser
 from langgraph.graph.message import add_messages
@@ -16,24 +17,28 @@ from langchain_community.document_loaders import PyPDFLoader
 from langgraph.checkpoint.memory import MemorySaver
 
 
-embeddings = MistralAIEmbeddings(model ="mistral-embed")
+"""Embedding model: runs on your computer, no key, no limit"""
+embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 parser = StrOutputParser()
 model = init_chat_model("groq:openai/gpt-oss-20b")
 
 
-def build_vectorstore(pdf_path:str):
-    """loads PDF , splits into chunks , and returns the raw FAISS vectorstore"""
+def build_vectorstore(pdf_path:str, name:str):
+    """First run: load PDF, split, embed, save in Chroma. Next runs: open the saved DB"""
+    db_dir = f"chroma_db/{name}"
+    if not os.path.exists(db_dir):
+        loader=PyPDFLoader(pdf_path)
+        docs = loader.load()
 
-    loader=PyPDFLoader(pdf_path)
-    docs = loader.load()
+        splitter = RecursiveCharacterTextSplitter(chunk_size=500,chunk_overlap = 50)
+        chunks = splitter.split_documents(docs)
 
-    splitter = RecursiveCharacterTextSplitter(chunk_size=500,chunk_overlap = 50)
-    chunks = splitter.split_documents(docs)
+        return Chroma.from_documents(documents=chunks , embedding=embeddings,
+                                     persist_directory=db_dir, collection_name=name)
+    return Chroma(persist_directory=db_dir, embedding_function=embeddings, collection_name=name)
 
-    return FAISS.from_documents(documents=chunks , embedding=embeddings)
-
-academic_db = build_vectorstore("data/academics_handbook.pdf")
-fee_db = build_vectorstore("data/fee_structure.pdf")
+academic_db = build_vectorstore("data/academics_handbook.pdf", "academics")
+fee_db = build_vectorstore("data/fee_structure.pdf", "fees")
 
 
 classifier_prompt = ChatPromptTemplate.from_messages([

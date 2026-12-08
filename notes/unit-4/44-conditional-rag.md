@@ -3,23 +3,61 @@
 > Unit 4 · Workflows with LangGraph · Lesson 8  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/conditional-rag/)
 
-## The Problem: One Search Does Not Fit All
+## 1. The Project: One Bot, Two PDFs
 
-Different questions live in different documents.
-
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-rag/).
-
-## The Idea: Classify, Retrieve, Answer
-
-> **Definition.** **Conditional RAG** means a classifier picks the route first, and only that route searches its document.
-
-> **Only one retrieval node runs.** The classifier writes `query_type` into the state. A router function reads it. The chosen node fills `retrieved_context`, and one `response` node writes the answer.
+We build a college assistant that searches only the right document.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-rag/).
 
-## The Classifier Node
+## 2. What Is Conditional RAG?
 
-The first node reads the question and picks one of three labels.
+> **Definition.** **Conditional RAG** means a **classifier** picks the route first, and **only that route searches** its document.
+
+> **Same pattern as Conditional Edges.** The new part is that each branch now searches a PDF. **Only one retrieval node runs.** The classifier writes `query_type` into the state. A router function reads it. The chosen node fills `retrieved_context`, and one `response` node writes the answer.
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-rag/).
+
+## 3. Build It: One Retriever per PDF
+
+Each PDF becomes its own searchable store.
+
+```text
+"""Embedding model: runs on your computer, no key, no limit"""
+embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+parser = StrOutputParser()
+"""One retriever per PDF. First run: load -> split -> embed -> save in Chroma. Next runs: open the saved DB"""
+def build_retriver(pdf_path : str, name : str):
+    db_dir = f"chroma_db/{name}"
+    if not os.path.exists(db_dir):
+        loader = PyPDFLoader(pdf_path)
+        docs = loader.load()
+        splitter = RecursiveCharacterTextSplitter(chunk_size = 500 , chunk_overlap=50)
+        chunks = splitter.split_documents(docs)
+        vectorStore = Chroma.from_documents(chunks, embedding=embeddings,
+                                            persist_directory=db_dir, collection_name=name)
+    else:
+        vectorStore = Chroma(persist_directory=db_dir, embedding_function=embeddings,
+                             collection_name=name)
+    return vectorStore.as_retriever(search_kwargs={"k":4})
+
+acedemic_retriever = build_retriver("data/academics_handbook.pdf", "academics")
+fee_retriever = build_retriver("data/fee_structure.pdf", "fees")
+```
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-rag/).
+
+## 4. Build It: State and Classifier
+
+The state carries the data. The first node reads the question and picks one of three labels.
+
+```text
+class State(TypedDict):
+    programme :str
+    message :Annotated[list,add_messages]
+    query_type: str
+    retrieved_context : str
+    
+```
 
 ```text
 def classifier_node(state:State)->dict:
@@ -44,7 +82,7 @@ def classifier_node(state:State)->dict:
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-rag/).
 
-## The Router and the Retrieval Nodes
+## 5. Build It: Router and Retrieval Nodes
 
 A small function turns the label into the next node.
 
@@ -74,7 +112,7 @@ def general_node(state: State) -> dict:
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-rag/).
 
-## One Response Node, Two Prompts
+## 6. Build It: One Response Node
 
 All routes meet in one node that writes the answer.
 
@@ -103,6 +141,19 @@ def response_node(state:State)->dict:
 ```
 
 > **One node, two prompts.** If the marker is there, it chats. Otherwise it answers from the retrieved context. `programme` is in the state, so the answer fits a BCA, BBA or B.Com student. `02_conditional_rag_memory.py` is the same graph with a checkpointer added (see the Memory lesson), so the bot also remembers the chat.
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-rag/).
+
+## 7. Run It: Three Questions, Three Paths
+
+We ask three kinds of questions and watch which route each one takes.
+
+```text
+result = app.invoke({
+    "programme": student_programme,
+    "message": [("human", user_query)]
+})
+```
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-rag/).
 
