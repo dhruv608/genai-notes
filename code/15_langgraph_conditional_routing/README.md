@@ -1,9 +1,5 @@
 # Langgraph Conditional Routing
 
-Lessons that use this code:
-
-- [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/)
-
 ## Files
 
 | File | What it is |

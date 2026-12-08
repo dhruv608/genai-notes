@@ -17,7 +17,7 @@ Every file here is the code taught in the lessons. Each folder has its own READM
 | [`12_graph_rag`](12_graph_rag/) | Graph RAG |  |
 | [`13_langgraph_intro_sequential`](13_langgraph_intro_sequential/) | Langgraph Intro Sequential | [Sequential Workflow](https://genai-notes.vercel.app/sequential-workflow/) |
 | [`14_langgraph_parallel_reducers`](14_langgraph_parallel_reducers/) | Langgraph Parallel Reducers | [Parallel Workflow](https://genai-notes.vercel.app/parallel-workflow/) |
-| [`15_langgraph_conditional_routing`](15_langgraph_conditional_routing/) | Langgraph Conditional Routing | [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) |
+| [`15_langgraph_conditional_routing`](15_langgraph_conditional_routing/) | Langgraph Conditional Routing |  |
 | [`16_langgraph_iterative_loops`](16_langgraph_iterative_loops/) | Langgraph Iterative Loops | [Loop Workflow](https://genai-notes.vercel.app/loop-workflow/) |
 | [`17_langgraph_memory_human_in_loop`](17_langgraph_memory_human_in_loop/) | Langgraph Memory Human In Loop | [Memory](https://genai-notes.vercel.app/memory/), [Human-in-the-Loop](https://genai-notes.vercel.app/human-in-the-loop/), [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) |
 | [`18_langgraph_routing`](18_langgraph_routing/) | Langgraph Routing | [Conditional Edges](https://genai-notes.vercel.app/conditional-edges/) |

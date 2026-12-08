@@ -1,6 +1,6 @@
 # Memory
 
-> Unit 4 · Workflows with LangGraph · Lesson 10  
+> Unit 4 · Workflows with LangGraph · Lesson 8  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/memory/)
 
 ## The Problem: The Graph Forgets
@@ -12,6 +12,8 @@ A chatbot must remember what was said before.
 ## The Idea: A Checkpointer and a thread_id
 
 > **Definition.** A **checkpointer** saves the graph's state after every run. A **thread_id** tells it which conversation to load.
+
+> **add_messages is a reducer.** By default, what a node returns replaces the old value of a key. A reducer changes that. `add_messages` adds the new message to the list, so the history grows. We declare it as `messages: Annotated[list, add_messages]`.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
 
