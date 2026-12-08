@@ -13,9 +13,17 @@
 
 ## 2. How Does It Work?
 
-A conditional edge has three parts. Here they are, with the names from our example:
+After the router finishes, the graph needs to know where to go next. We tell it with one line:
 
-> **Follow one question.** The router writes `"hostel"` into `state["route"]`. Then `pick_branch` runs: `return state["route"]`. It returns `"hostel"`, so the hostel node runs next.
+```text
+graph.add_conditional_edges(
+    "router",                              # after this node finishes...
+    pick_branch,                           # ...run this function to choose
+    ["academics", "hostel", "chitchat"],   # it may pick any of these nodes
+)
+```
+
+> **pick_branch only reads the label and returns it.** The router already made the decision.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-edges/).
 
