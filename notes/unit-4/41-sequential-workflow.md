@@ -23,12 +23,14 @@ The same idea, with real steps. Each node has one job. Its prompt is a template 
 
 ```text
 def editor_node(state: State):
-    prompt = ChatPromptTemplate.from_template(
-        "You are an expert copyeditor.\n"
-        "Fix the grammar and spelling of the text below. Keep the meaning and the tone.\n"
-        "Return only the edited text.\n\n"
-        "Text:\n{text}"
-    )
+    prompt = ChatPromptTemplate.from_template("""
+You are an expert copyeditor.
+Fix the grammar and spelling of the text below. Keep the meaning and the tone.
+Return only the edited text.
+
+Text:
+{text}
+""")
     chain = prompt | model | StrOutputParser()
     text = chain.invoke({"text": state["raw_input"]})
     return {"edited_text": text}

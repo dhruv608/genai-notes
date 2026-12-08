@@ -24,38 +24,44 @@ model = init_chat_model("groq:openai/gpt-oss-20b")
 """Node = a normal Python function: takes the state, returns only the keys it changes"""
 def editor_node(state:State):
     """Stage 1: cleans up grammar and spelling"""
-    prompt = ChatPromptTemplate.from_template(
-        "You are an expert copyeditor.\n"
-        "Fix the grammar and spelling of the text below. Keep the meaning and the tone.\n"
-        "Return only the edited text.\n\n"
-        "Text:\n{text}"
-    )
+    prompt = ChatPromptTemplate.from_template("""
+You are an expert copyeditor.
+Fix the grammar and spelling of the text below. Keep the meaning and the tone.
+Return only the edited text.
+
+Text:
+{text}
+""")
     chain = prompt | model | StrOutputParser()
     text = chain.invoke({"text": state["raw_input"]})
     return {"edited_text": text}
 
 def scriptwriter_node(state:State):
     """Stage 2: turns the clean text into a short video script"""
-    prompt = ChatPromptTemplate.from_template(
-        "You are a YouTube scriptwriter.\n"
-        "Turn the text below into a short, punchy video script that sounds like a person speaking.\n"
-        "Start with a strong hook and keep it under 80 words.\n"
-        "Return only the script.\n\n"
-        "Text:\n{text}"
-    )
+    prompt = ChatPromptTemplate.from_template("""
+You are a YouTube scriptwriter.
+Turn the text below into a short, punchy video script that sounds like a person speaking.
+Start with a strong hook and keep it under 80 words.
+Return only the script.
+
+Text:
+{text}
+""")
     chain = prompt | model | StrOutputParser()
     text = chain.invoke({"text": state["edited_text"]})
     return {"script_text": text}
 
 def tranlator_node(state:State):
     """Stage 3: translates the script into natural Hinglish"""
-    prompt = ChatPromptTemplate.from_template(
-        "You are an Indian tech educator who speaks natural Hinglish.\n"
-        "Rewrite the script below in Hinglish, mixing Hindi and English the way people really talk.\n"
-        "Do not translate word by word. Keep the energy high.\n"
-        "Return only the Hinglish script.\n\n"
-        "Script:\n{text}"
-    )
+    prompt = ChatPromptTemplate.from_template("""
+You are an Indian tech educator who speaks natural Hinglish.
+Rewrite the script below in Hinglish, mixing Hindi and English the way people really talk.
+Do not translate word by word. Keep the energy high.
+Return only the Hinglish script.
+
+Script:
+{text}
+""")
     chain = prompt | model | StrOutputParser()
     text = chain.invoke({"text": state["script_text"]})
     return {"final_output": text}
