@@ -1,7 +1,7 @@
-# Memory
+# Memory and Checkpoints
 
 > Unit 4 · Workflows with LangGraph · Lesson 8  
-> 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/memory/)
+> 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/memory-and-checkpoints/)
 
 ## 1. The Problem: The Graph Forgets
 
@@ -9,7 +9,7 @@ A chatbot must remember what was said before.
 
 > **Where this matters.** A support chat that remembers the order number, or a tutor that remembers what you already learned.
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-and-checkpoints/).
 
 ## 2. How Memory Works: Three Parts
 
@@ -19,7 +19,7 @@ A chatbot must remember what was said before.
 
 > **One rule, add and never replace.** It keeps the history growing inside a run, and across calls too: the loaded [Q1, A1] plus your new Q2 becomes [Q1, A1, Q2].
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-and-checkpoints/).
 
 ## 3. Build It: The Chatbot Graph
 
@@ -40,7 +40,7 @@ builder.add_edge(START ,"bot")
 builder.add_edge("bot",END)
 ```
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-and-checkpoints/).
 
 ## 4. Add Memory: Two Lines
 
@@ -55,7 +55,7 @@ app = builder.compile(checkpointer=memory)
 
 > **The nodes and edges do not change.** Only how we compile and call the graph changes.
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-and-checkpoints/).
 
 ## 5. Run It: Same Thread, New Thread
 
@@ -75,7 +75,7 @@ for thread_id, question in chats:
     print(thread_id, "| AI:", res["messages"][-1].content)
 ```
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-and-checkpoints/).
 
 ## 6. Every Step Is a Checkpoint
 
@@ -83,7 +83,7 @@ The graph keeps a history, like Git.
 
 > **Two limits.** Progress is saved **after each step**, not inside a step. And `MemorySaver` keeps checkpoints in RAM: they survive an error while the program keeps running, but not a restart. The next section shows savers that do survive a restart.
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-and-checkpoints/).
 
 ## 7. Savers: RAM or a Real Database
 
@@ -138,7 +138,7 @@ with PostgresSaver.from_conn_string(DB_URI) as memory:
     # run your chats here, inside the with block
 ```
 
-*You need: a real Postgres database and its URL. Create a free project on neon.tech, click Connect, copy the direct connection string (no -pooler in the host), and save it in .env as DATABASE_URL. Call setup() once and LangGraph creates the tables. Keep your code inside the with block.*
+*You need: a real Postgres database and its URL. Create a free project on neon.tech, click Connect, copy the direct connection string (no -pooler in the host), and save it in .env as DATABASE_URL. Call setup() once and LangGraph creates the tables. The with block opens the connection and closes it for you, so keep your code inside it.*
 
 **MongoDBSaver (Atlas)**
 
@@ -171,7 +171,7 @@ print("saved messages:", len(saved.values["messages"]))
 
 > **Next:** our college assistant gets these same two lines, so it remembers the chat.
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-and-checkpoints/).
 
 LangGraph docs
 
@@ -181,4 +181,4 @@ LangGraph docs
 
 Code
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-and-checkpoints/).
