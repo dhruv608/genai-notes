@@ -22,7 +22,7 @@ We want to turn a rough text into a Hinglish video script. In the LangGraph docs
 Each node has one job and its own role in the prompt.
 
 ```text
-def scriptwriter_node(state:pipelinestate):
+def scriptwriter_node(state:State):
     """Stage 2: Formats the clean text into an engaging video script style."""
 
     prompt = (
@@ -43,7 +43,7 @@ def scriptwriter_node(state:pipelinestate):
 You know the parts from the LangGraph Fundamentals lesson: state, nodes and edges. Here is the full pipeline in code.
 
 ```text
-graph = StateGraph(pipelinestate)
+graph = StateGraph(State)
 
 graph.add_node("editor", editor_node)
 graph.add_node("scriptwriter",scriptwriter_node)
@@ -55,7 +55,7 @@ graph.add_edge("scriptwriter","translator")
 graph.add_edge("translator",END)
 ```
 
-> **Three nodes, four edges.** `START` to the editor, then each node to the next, and the translator to `END`. The order of the edges is the order of the work.
+> **Three nodes, one State.** The arrows set the order: editor, then scriptwriter, then translator. Each node reads keys from the State and writes its own key back. `START` and `END` only mark where the graph begins and stops.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).
 

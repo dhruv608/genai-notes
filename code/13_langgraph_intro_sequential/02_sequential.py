@@ -7,7 +7,7 @@ load_dotenv()
 from typing import TypedDict
 from rich import print
 """State: the shared data that every node reads and updates"""
-class pipelinestate(TypedDict):
+class State(TypedDict):
     raw_input : str
     edited_text : str
     script_text :str
@@ -20,7 +20,7 @@ from langchain.chat_models import init_chat_model
 model = init_chat_model("groq:openai/gpt-oss-20b")
 
 """Node = a normal Python function: takes the state, returns only the keys it changes"""
-def editor_node(state:pipelinestate):
+def editor_node(state:State):
     """Stage 1 cleans up the grammer and removes types mistake and refine the tone"""
     
     prompt = (
@@ -35,7 +35,7 @@ def editor_node(state:pipelinestate):
     
     return {"edited_text":response.content.strip()}
 
-def scriptwriter_node(state:pipelinestate):
+def scriptwriter_node(state:State):
     """Stage 2: Formats the clean text into an engaging video script style."""
     
     prompt = (
@@ -49,7 +49,7 @@ def scriptwriter_node(state:pipelinestate):
     return {"script_text": response.content.strip()}
         
         
-def tranlator_node(state:pipelinestate):
+def tranlator_node(state:State):
     """Stage 3: Translates the script into natural flowing Hinglish."""
         
     prompt = (
@@ -71,7 +71,7 @@ from langgraph.graph import StateGraph ,START , END
 
 
 """Build the graph: add nodes (steps), then edges (the order)"""
-graph = StateGraph(pipelinestate)
+graph = StateGraph(State)
 
 graph.add_node("editor", editor_node)
 graph.add_node("scriptwriter",scriptwriter_node)
