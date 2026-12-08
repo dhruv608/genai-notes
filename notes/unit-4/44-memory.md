@@ -13,9 +13,11 @@ A chatbot must remember what was said before.
 
 ## 2. The Idea: A Checkpointer, a thread_id and a Reducer
 
-> **Definition.** A **checkpointer** is a storage where LangGraph saves the state. A **thread_id** is the name of one conversation in it.
+> **Definition.** A **checkpointer** saves the state of the graph. A **thread_id** is the name of one chat, like a chat in the ChatGPT sidebar.
 
-> **add_messages is a reducer.** You pass only the **new** message. By default, a node’s return replaces the old value, and the loaded history would be lost. `add_messages` adds the new message to the loaded list instead.
+> **One chat or many?** With one chat, `thread_id` is just a fixed name. It matters when an app has many users, or when the user clicks “New chat”. A new `thread_id` is a new, empty chat.
+
+> **One rule, add and never replace.** It keeps the history growing inside a run, and across calls too: the loaded [Q1, A1] plus your new Q2 becomes [Q1, A1, Q2].
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
 
