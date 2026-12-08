@@ -50,22 +50,15 @@ app = builder.compile(checkpointer=memory)
 ```
 
 ```text
-"""Each pair is (thread_id, question). The same thread_id = the same chat"""
-chats = [
-    ("dhruv_chat_1", "My name is Dhruv"),
-    ("dhruv_chat_1", "What is my name?"),
-    ("other_chat", "What is my name?"),
-]
+"""Every chat has its own unique id"""
+config = {"configurable": {"thread_id": "dhruv_chat_1"}}
 
-for thread_id, question in chats:
-    config = {"configurable": {"thread_id": thread_id}}
-    res = app.invoke({"messages": [("human", question)]}, config=config)
-    print(thread_id, "| AI:", res["messages"][-1].content)
+app.invoke({"messages": [("human", "My name is Dhruv")]}, config=config)
+res = app.invoke({"messages": [("human", "What is my name?")]}, config=config)
+print("AI:", res["messages"][-1].content)
 ```
 
 ```text
-"""get_state: read the saved state of one thread"""
-config = {"configurable": {"thread_id": "dhruv_chat_1"}}
 saved = app.get_state(config)
 print("saved messages:", len(saved.values["messages"]))
 ```
