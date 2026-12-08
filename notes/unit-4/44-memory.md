@@ -3,55 +3,89 @@
 > Unit 4 · Workflows with LangGraph · Lesson 8  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/memory/)
 
-## The Problem: The Graph Forgets
+## 1. The Problem: The Graph Forgets
 
 A chatbot must remember what was said before.
 
+> **Where this matters.** A support chat that remembers the order number, or a tutor that remembers what you already learned.
+
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
 
-## The Idea: A Checkpointer and a thread_id
+## 2. The Idea: A Checkpointer, a thread_id and a Reducer
 
 > **Definition.** A **checkpointer** saves the graph's state after every run. A **thread_id** tells it which conversation to load.
 
-> **add_messages is a reducer.** By default, what a node returns replaces the old value of a key. A reducer changes that. `add_messages` adds the new message to the list, so the history grows. We declare it as `messages: Annotated[list, add_messages]`.
-
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
 
-## Two Lines Add Memory
+## 3. Build It: The Chatbot Graph
 
-The graph stays the same. We only change how it is compiled and called.
+First the chatbot, with no memory yet.
 
 ```text
 class ChatState(TypedDict):
     messages:Annotated[list , add_messages]
 
-memory = MemorySaver()
-app = builder.compile(checkpointer=memory)
+def chatbot_node(state:ChatState):
+    response = model.invoke(state["messages"])
+    return {"messages":[response]}
 
-config = {"configurable": {"thread_id": "dhruv_chat_1"}}
+builder = StateGraph(ChatState)
+
+builder.add_node("bot",chatbot_node)
+builder.add_edge(START ,"bot")
+builder.add_edge("bot",END)
 ```
-
-> **Two lines add memory:** `compile(checkpointer=memory)`, and a `config` with a `thread_id` in every `invoke`. The nodes and edges do not change.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
 
-## Run It: Same Thread, New Thread
+## 4. Add Memory: Two Lines
+
+The graph stays the same. We only change how it is compiled and called.
+
+```text
+"""Checkpointer: saves the state after every run, so the next run continues from it"""
+memory = MemorySaver()
+
+app = builder.compile(checkpointer=memory)
+
+"""thread_id = one conversation. A new thread_id = a fresh chat with no memory"""
+config = {"configurable": {"thread_id": "dhruv_chat_1"}}
+```
+
+> **The nodes and edges do not change.** Only how we compile and call the graph changes.
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
+
+## 5. Run It: Same Thread, New Thread
 
 We call the graph three times: twice in one thread, once in another.
 
 ```text
-dhruv_chat_1 | I can see 1 message(s). Last one: 'My name is Dhruv'
-dhruv_chat_1 | I can see 3 message(s). Last one: 'What is my name?'
-other_chat   | I can see 1 message(s). Last one: 'Hello'
-```
+res1 = app.invoke({"messages": [("human", "My name is Dhruv")]}, config=config)
+print("AI:", res1["messages"][-1].content)
 
-> **Same thread: the memory grows.** The second run sees 3 messages: the first question, its answer and the new question. **New thread: it starts again at 1.** This run used a tiny stand-in model that only counts the messages it can see. A real model uses the same messages to answer “Dhruv”.
+res2 = app.invoke({"messages": [("human", "What is my name?")]}, config=config)
+print("AI:", res2["messages"][-1].content)
+
+"""A new thread_id = a fresh chat: the bot does not know the name"""
+config2 = {"configurable": {"thread_id": "other_chat"}}
+res3 = app.invoke({"messages": [("human", "What is my name?")]}, config=config2)
+print("AI:", res3["messages"][-1].content)
+```
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
 
-## Look Inside the Saved State
+## 6. Look Inside the Saved State
 
 We can read the saved state at any time.
+
+```text
+"""get_state: read the saved state of one thread"""
+saved = app.get_state(config)
+print("saved messages:", len(saved.values["messages"]))
+```
+
+> **Next:** our college assistant gets these same two lines, so it remembers the chat.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
 

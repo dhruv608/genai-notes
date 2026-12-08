@@ -43,5 +43,11 @@ print("AI:", res1["messages"][-1].content)
 res2 = app.invoke({"messages": [("human", "What is my name?")]}, config=config)
 print("AI:", res2["messages"][-1].content)
 
+"""A new thread_id = a fresh chat: the bot does not know the name"""
+config2 = {"configurable": {"thread_id": "other_chat"}}
+res3 = app.invoke({"messages": [("human", "What is my name?")]}, config=config2)
+print("AI:", res3["messages"][-1].content)
 
-
+"""get_state: read the saved state of one thread"""
+saved = app.get_state(config)
+print("saved messages:", len(saved.values["messages"]))
