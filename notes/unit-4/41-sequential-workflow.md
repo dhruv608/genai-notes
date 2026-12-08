@@ -72,9 +72,7 @@ result = app.invoke({
 print(result['final_output'])
 ```
 
-> **invoke returns the whole final state.** It holds all four keys, so you can print any middle step, such as `result['edited_text']`, to see what a node did. `print(result['final_output'])` shows only the last one.
-
-> **Use a sequential workflow when the steps always run in the same order,** for example clean up, rewrite, then format. If a step may need a retry, or the path depends on the result, you need a loop or a conditional edge instead.
+> **Use it when the steps always run in the same order.** If a step may need a retry, or the path depends on the result, use a loop or a conditional edge instead.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).
 
