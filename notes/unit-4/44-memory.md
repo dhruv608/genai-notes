@@ -81,6 +81,12 @@ for thread_id, question in chats:
 
 The graph keeps a history, like Git.
 
+| Saver | Stored in | Survives restart? | Use for |
+|---|---|---|---|
+| `MemorySaver` | RAM | No | Learning, demos |
+| `SqliteSaver` | One `.db` file | Yes | Small real apps |
+| `PostgresSaver` | Postgres server (e.g. Neon) | Yes | Real products, many users |
+
 ```text
 import sqlite3
 from langgraph.checkpoint.sqlite import SqliteSaver
