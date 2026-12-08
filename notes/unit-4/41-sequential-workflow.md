@@ -55,7 +55,7 @@ graph.add_edge("scriptwriter","translator")
 graph.add_edge("translator",END)
 ```
 
-> **Three nodes, one State.** The arrows set the order: editor, then scriptwriter, then translator. Each node reads keys from the State and writes its own key back. `START` and `END` only mark where the graph begins and stops.
+> **Three nodes, one State.** `START` sends the work to the editor, then each node passes it to the next, and the translator ends at `END`. Each node reads keys from the State and writes its own key back.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).
 
