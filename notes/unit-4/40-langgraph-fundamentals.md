@@ -11,7 +11,7 @@ Think of a small restaurant. One order passes through two people. This is a tiny
 
 ## Creating the State
 
-The state is a class that lists the keys and their types. LangGraph accepts a few kinds of class. They all hold the same keys, so pick one and move on. The list under the tabs says which one to use.
+The state is the shared data of the graph. We describe it with a small class. LangGraph accepts a few kinds of class, and the tabs below show each one. The list under the tabs says which one to use.
 
 **TypedDict**
 
