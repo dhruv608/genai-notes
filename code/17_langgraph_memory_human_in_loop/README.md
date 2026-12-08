@@ -13,6 +13,10 @@ Lessons that use this code:
 | `01_chatbot_memory.py` | Chatbot memory |
 | `02_conditional_rag_memory.py` | Conditional rag memory |
 | `03_human_in_loop.py` | Human in loop |
+| `04_saver_memory.py` | Saver memory |
+| `05_saver_sqlite.py` | Saver sqlite |
+| `06_saver_postgres.py` | Saver postgres |
+| `07_saver_mongodb.py` | Saver mongodb |
 | `data/academics_handbook.pdf` | Sample data used by the code |
 | `data/fee_structure.pdf` | Sample data used by the code |
 
