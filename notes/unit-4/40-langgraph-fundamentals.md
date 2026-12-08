@@ -19,9 +19,9 @@ The state is a class that lists the keys and their types. LangGraph accepts a fe
 from typing import TypedDict
 
 class State(TypedDict):
-    topic:str
-    summary:str
-    score:str
+    dish: str
+    status: str
+    bill: int
 ```
 
 *The simplest way: a class that lists the keys and their types. Most LangGraph code uses this one.*
@@ -29,22 +29,22 @@ class State(TypedDict):
 **Pydantic**
 
 ```python
-from pydantic import BaseModel , field_validator
+from pydantic import BaseModel, field_validator
 
 class State(BaseModel):
-    topic:str
-    score:int
-    summary:str=""
+    dish: str
+    status: str = ""
+    bill: int
 
-    @field_validator("score")
+    @field_validator("bill")
     @classmethod
-    def score_postive(cls ,v):
-        if v <0:
-            raise ValueError("score must be postive")
+    def bill_positive(cls, v):
+        if v < 0:
+            raise ValueError("bill must be positive")
         return v
 ```
 
-*The same keys, but it checks the data. Here, a negative score raises an error.*
+*The same keys, but it checks the data. Here, a negative bill raises an error.*
 
 **MessagesState**
 
@@ -52,8 +52,8 @@ class State(BaseModel):
 from langgraph.graph import MessagesState
 
 class State(MessagesState):
-    user_name:str
-    language:str
+    table_no: int
+    language: str
 ```
 
 *A ready-made state for chat. It already has a messages list, so we only add our own keys next to it.*
