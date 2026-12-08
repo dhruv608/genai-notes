@@ -56,7 +56,7 @@ def router_node(state: RouterState):
     return {"route": decision.route}
 ```
 
-> **Why one label?** `with_structured_output(Route)` forces the model to answer with one of the three words. A free answer such as "I think this is about hostels" would break the next step.
+> **Why one label?** The conditional edge needs an exact node name. A free answer such as "I think this is about hostels" would break the next step.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-edges/).
 
