@@ -47,13 +47,10 @@ builder.add_edge("bot",END)
 The graph stays the same. We only change how it is compiled and called.
 
 ```text
-"""Checkpointer: saves the state after every run, so the next run continues from it"""
+"""Checkpointer: saves a copy of the state after every step, so the next run continues from it"""
 memory = MemorySaver()
 
 app = builder.compile(checkpointer=memory)
-
-"""thread_id = one conversation. A new thread_id = a fresh chat with no memory"""
-config = {"configurable": {"thread_id": "dhruv_chat_1"}}
 ```
 
 > **The nodes and edges do not change.** Only how we compile and call the graph changes.
@@ -65,16 +62,17 @@ config = {"configurable": {"thread_id": "dhruv_chat_1"}}
 We call the graph three times: twice in one thread, once in another.
 
 ```text
-res1 = app.invoke({"messages": [("human", "My name is Dhruv")]}, config=config)
-print("AI:", res1["messages"][-1].content)
+"""Each pair is (thread_id, question). The same thread_id = the same chat"""
+chats = [
+    ("dhruv_chat_1", "My name is Dhruv"),
+    ("dhruv_chat_1", "What is my name?"),
+    ("other_chat", "What is my name?"),
+]
 
-res2 = app.invoke({"messages": [("human", "What is my name?")]}, config=config)
-print("AI:", res2["messages"][-1].content)
-
-"""A new thread_id = a fresh chat: the bot does not know the name"""
-config2 = {"configurable": {"thread_id": "other_chat"}}
-res3 = app.invoke({"messages": [("human", "What is my name?")]}, config=config2)
-print("AI:", res3["messages"][-1].content)
+for thread_id, question in chats:
+    config = {"configurable": {"thread_id": thread_id}}
+    res = app.invoke({"messages": [("human", question)]}, config=config)
+    print(thread_id, "| AI:", res["messages"][-1].content)
 ```
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
@@ -85,6 +83,7 @@ We can read the saved state at any time.
 
 ```text
 """get_state: read the saved state of one thread"""
+config = {"configurable": {"thread_id": "dhruv_chat_1"}}
 saved = app.get_state(config)
 print("saved messages:", len(saved.values["messages"]))
 ```
