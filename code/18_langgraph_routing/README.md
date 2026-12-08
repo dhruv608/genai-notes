@@ -1,5 +1,9 @@
 # Langgraph Routing
 
+Lessons that use this code:
+
+- [Conditional Edges](https://genai-notes.vercel.app/conditional-edges/)
+
 ## Files
 
 | File | What it is |

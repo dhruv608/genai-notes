@@ -3,48 +3,121 @@
 > Unit 4 · Workflows with LangGraph · Lesson 6  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/conditional-edges/)
 
-## The Problem: Not Every Path Is Straight
+## 1. What Is a Conditional Edge?
 
-Sometimes the next step depends on what happened.
+> **Definition.** A **conditional edge** lets the graph **choose the next node** by reading the **state**. A normal edge always goes to the same node.
+
+> **A normal edge is fixed. A conditional edge decides.** After Step A, a small function looks at the state and says which node runs next.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-edges/).
 
-## Conditional Edges: A Router Function
+## 2. How Does It Work?
 
-A normal edge always goes to the same place. A conditional edge asks a function where to go.
+A conditional edge has three parts: the node that just finished, a function that picks the next node, and the list of nodes it may pick.
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-edges/).
+
+## 3. Our Example: A Student Question Router
+
+Students ask very different things, and each kind needs its own helper. In the LangGraph docs, this shape is called **routing**.
+
+> **Only one branch runs.** The router reads the question and picks a label. The conditional edge sends the question to that branch, and the other two never start.
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-edges/).
+
+## 4. Build It: State and Router
+
+First the State and the router node.
 
 ```text
-def quality_gate(state:State):
-    if state["is_approved"]:
-        return END
-    elif state["attempt"] >=3:
-        return END
-    else:
-        return "writer"
+class RouterState(TypedDict):
+    question: str
+    route: str
+    answer: str
 
-graph.add_conditional_edges("reviewer",quality_gate)
+class Route(BaseModel):
+    route: Literal["academics", "hostel", "chitchat"]
+
+router_model = model.with_structured_output(Route)
+```
+
+```text
+def router_node(state: RouterState):
+    """Read the question and pick a branch"""
+    decision = router_model.invoke(
+        "Classify this student question. "
+        "academics = courses, grades, credits, CGPA. "
+        "hostel = hostel, mess, rooms, fees. "
+        "chitchat = greetings and small talk.\n\n"
+        f"Question: {state['question']}"
+    )
+    return {"route": decision.route}
+```
+
+> **Why one label?** `with_structured_output(Route)` forces the model to answer with one of the three words. A free answer such as "I think this is about hostels" would break the next step.
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-edges/).
+
+## 5. Build It: Branches and the Conditional Edge
+
+Then the three branches, and the conditional edge that connects them.
+
+```text
+def academics_node(state: RouterState):
+    reply = model.invoke(f"You are an academic advisor. Answer in 2 sentences.\n\n{state['question']}")
+    return {"answer": reply.content.strip()}
+
+def hostel_node(state: RouterState):
+    reply = model.invoke(f"You are a hostel warden. Answer in 2 sentences.\n\n{state['question']}")
+    return {"answer": reply.content.strip()}
+
+def chitchat_node(state: RouterState):
+    reply = model.invoke(f"Reply in one friendly sentence.\n\n{state['question']}")
+    return {"answer": reply.content.strip()}
+```
+
+```text
+def pick_branch(state: RouterState) -> str:
+    return state["route"]
+
+graph = StateGraph(RouterState)
+graph.add_node("router", router_node)
+graph.add_node("academics", academics_node)
+graph.add_node("hostel", hostel_node)
+graph.add_node("chitchat", chitchat_node)
+
+graph.add_edge(START, "router")
+graph.add_conditional_edges("router", pick_branch, ["academics", "hostel", "chitchat"])
+graph.add_edge("academics", END)
+graph.add_edge("hostel", END)
+graph.add_edge("chitchat", END)
+app = graph.compile()
+```
+
+> **The list ["academics", "hostel", "chitchat"]** names every node the function may return. LangGraph needs it to draw and check the graph.
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-edges/).
+
+## 6. Run It and Read the Result
+
+We invoke the graph with three questions.
+
+```text
+for question in ["How is CGPA calculated?", "What time does the mess open?", "Hello, how are you?"]:
+    result = app.invoke({"question": question})
+    print(f"Q: {question}")
+    print(f"route: {result['route']}")
+    print(f"A: {result['answer']}\n")
 ```
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-edges/).
 
-## One Source, Many Paths
+LangGraph docs
 
-The same call can choose between more than two paths.
+[Graph API: conditional edges](https://docs.langchain.com/oss/python/langgraph/graph-api)
 
-```text
-def route_query(state:State) -> str:
-    """Traffic officer: routes to academic_rag, fee_rag, or general."""
-    if state["query_type"] == "academic":
-        return "academic_rag"
-    elif state["query_type"] == "fee":
-        return "fee_rag"
-    else:
-        return "general"
+[Workflows and agents: routing](https://docs.langchain.com/oss/python/langgraph/workflows-agents)
 
-workflow.add_conditional_edges("classifier", route_query)
-workflow.add_edge("academic_rag", "response")
-workflow.add_edge("fee_rag", "response")
-workflow.add_edge("general", "response")
-```
+Code
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-edges/).
