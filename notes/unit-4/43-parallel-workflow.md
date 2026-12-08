@@ -35,10 +35,23 @@ class AnlayzerState(TypedDict):
 ```
 
 ```text
+"""Score: the shape of one model answer, a number and not a sentence"""
+class Score(BaseModel):
+    score : int
+```
+
+```text
 def toxicity_node(state :AnlayzerState) -> dict:
-    chain = toxicity_prompt | model | parser
-    score = chain.invoke({"raw_text":state["raw_text"]})
-    return {"toxicity":to_score(score)}
+    prompt = ChatPromptTemplate.from_template("""
+Analyze the following text for profanity, aggression, hate speech, or toxicity.
+Give a score from 0 to 100, where 0 means perfectly clean and 100 means highly toxic.
+
+Text:
+{raw_text}
+""")
+    chain = prompt | model.with_structured_output(Score)
+    result = chain.invoke({"raw_text":state["raw_text"]})
+    return {"toxicity":result.score}
 ```
 
 > **The other two nodes look the same.** Only the prompt and the key change. Each node writes its **own key**, so the three nodes never write the same one.

@@ -1,5 +1,5 @@
-import re
 from typing import TypedDict
+from pydantic import BaseModel
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -7,9 +7,7 @@ load_dotenv()
 from langchain.chat_models import init_chat_model
 from langgraph.graph import StateGraph , END , START
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.output_parsers import StrOutputParser
 from rich import print
-parser = StrOutputParser()
 
 model = init_chat_model("groq:openai/gpt-oss-20b")
 
@@ -23,55 +21,48 @@ class AnlayzerState(TypedDict):
     cultural_insensitivity : int
 
 
-toxicity_prompt = ChatPromptTemplate.from_messages(
-    [
-    ("system","""Analyze the following text for profanity, aggression, hate speech, or toxicity. 
-        Provide a score from 0 to 100, where 0 means perfectly clean and 100 means highly toxic. 
-        Return ONLY the plain integer number, nothing else.\n\n"""),
-    ("human", "Text:\n{raw_text}")
-    ])
-
-copyright_prompt = ChatPromptTemplate.from_messages(
-    [
-    ("system","""Analyze the following text. Judge if it sounds heavily plagiarized, unoriginal,
-        or presents a corporate trademark risk. Provide a score from 0 to 100,
-        where 0 means entirely original and 100 means high risk
-        Return ONLY the plain integer number, nothing else.\n\n"""),
-    ("human", "Text:\n{raw_text}")
-    ])
-
-culture_prompt = ChatPromptTemplate.from_messages(
-    [
-    ("system","""Analyze the following text for regional sensitivities, political landmines,
-        or cultural insensitivity that might offend a global audience. Provide a score from 0 to 100,
-        where 0 means completely safe and 100 means highly offensive.
-        Return ONLY the plain integer number, nothing else.\n\n"""),
-    ("human", "Text:\n{raw_text}")
-    ])
-
-
-
-
-def to_score(text:str) -> int:
-    """LLM returns text like '85' or '85.' -> pull out the number so state really holds an int"""
-    match = re.search(r"\d+", text)
-    return int(match.group()) if match else -1
+"""Score: the shape of one model answer, a number and not a sentence"""
+class Score(BaseModel):
+    score : int
 
 
 def toxicity_node(state :AnlayzerState) -> dict:
-    chain = toxicity_prompt | model | parser
-    score = chain.invoke({"raw_text":state["raw_text"]})
-    return {"toxicity":to_score(score)}
+    prompt = ChatPromptTemplate.from_template("""
+Analyze the following text for profanity, aggression, hate speech, or toxicity.
+Give a score from 0 to 100, where 0 means perfectly clean and 100 means highly toxic.
+
+Text:
+{raw_text}
+""")
+    chain = prompt | model.with_structured_output(Score)
+    result = chain.invoke({"raw_text":state["raw_text"]})
+    return {"toxicity":result.score}
 
 def copyright_node(state :AnlayzerState) -> dict:
-    chain = copyright_prompt | model | parser
-    score = chain.invoke({"raw_text":state["raw_text"]})
-    return {"copyright_risk":to_score(score)}
+    prompt = ChatPromptTemplate.from_template("""
+Analyze the following text. Judge if it sounds heavily plagiarized, unoriginal,
+or presents a corporate trademark risk.
+Give a score from 0 to 100, where 0 means entirely original and 100 means high risk.
+
+Text:
+{raw_text}
+""")
+    chain = prompt | model.with_structured_output(Score)
+    result = chain.invoke({"raw_text":state["raw_text"]})
+    return {"copyright_risk":result.score}
 
 def culture_node(state :AnlayzerState) -> dict:
-    chain = culture_prompt | model | parser
-    score = chain.invoke({"raw_text":state["raw_text"]})
-    return {"cultural_insensitivity":to_score(score)}
+    prompt = ChatPromptTemplate.from_template("""
+Analyze the following text for regional sensitivities, political landmines,
+or cultural insensitivity that might offend a global audience.
+Give a score from 0 to 100, where 0 means completely safe and 100 means highly offensive.
+
+Text:
+{raw_text}
+""")
+    chain = prompt | model.with_structured_output(Score)
+    result = chain.invoke({"raw_text":state["raw_text"]})
+    return {"cultural_insensitivity":result.score}
 
 
 builder = StateGraph(AnlayzerState)
