@@ -15,56 +15,47 @@ class State(TypedDict):
 
 
 from langchain.chat_models import init_chat_model
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
 
 
 model = init_chat_model("groq:openai/gpt-oss-20b")
 
+editor_prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are an expert copyeditor. Clean up the raw text. Fix any grammatical errors and spelling mistakes, and smooth out the flow while keeping the core message intact. Return only the edited text."),
+    ("human", "{text}"),
+])
+
+scriptwriter_prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are a charismatic YouTube content creator. Turn the text into a highly engaging, punchy, conversational video script hook. Make it sound like a real person speaking passionately. Return only the script content."),
+    ("human", "{text}"),
+])
+
+translator_prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are an expert content localizer for the Indian market. Convert the script into natural, flowing 'Hinglish'. Do not translate sentence by sentence or repeat information. Alternate comfortably between Hindi and English, like an intellectual tech educator on a live stream. Keep the energy high! Return only the final Hinglish text."),
+    ("human", "{text}"),
+])
+
+editor_chain = editor_prompt | model | StrOutputParser()
+scriptwriter_chain = scriptwriter_prompt | model | StrOutputParser()
+translator_chain = translator_prompt | model | StrOutputParser()
+
+
 """Node = a normal Python function: takes the state, returns only the keys it changes"""
 def editor_node(state:State):
-    """Stage 1 cleans up the grammer and removes types mistake and refine the tone"""
-    
-    prompt = (
-        f"""
-        You are an expert copyeditor. Clean up the following raw text. 
-        Fix any grammatical errors, spelling mistakes, and smooth out the transition flow 
-        while keeping the core message intact. Return only the edited text.\n\n"
-        Text:\n{state['raw_input']}
-        """
-    )
-    response = model.invoke(prompt)
-    
-    return {"edited_text":response.content.strip()}
+    """Stage 1: cleans up grammar and spelling"""
+    text = editor_chain.invoke({"text": state["raw_input"]})
+    return {"edited_text": text}
 
 def scriptwriter_node(state:State):
-    """Stage 2: Formats the clean text into an engaging video script style."""
-    
-    prompt = (
-        "You are a charismatic YouTube content creator. Take this edited text and transform "
-        "it into a highly engaging, punchy, conversational video script hook. Make it sound "
-        "like a real person speaking passionately. Return only the script content.\n\n"
-        f"Edited Text:\n{state['edited_text']}"
-    )
-    
-    response = model.invoke(prompt)
-    return {"script_text": response.content.strip()}
-        
-        
+    """Stage 2: turns the clean text into an engaging video script"""
+    text = scriptwriter_chain.invoke({"text": state["edited_text"]})
+    return {"script_text": text}
+
 def tranlator_node(state:State):
-    """Stage 3: Translates the script into natural flowing Hinglish."""
-        
-    prompt = (
-        "You are an expert content localizer for the Indian market. Take the following script "
-        "and convert it into natural, flowing 'Hinglish'. Do not simply translate it sentence-by-sentence "
-        "or repeat information. Alternating comfortably between Hindi and English phrases just like "
-        "an intellectual tech educator would speak naturally on a live stream. Keep the energy high! "
-        "Return only the final Hinglish text.\n\n"
-        f"Script:\n{state['script_text']}"
-    )
-    
-    response = model.invoke(prompt)
-    return {"final_output": response.content.strip()}
-
-
+    """Stage 3: translates the script into natural Hinglish"""
+    text = translator_chain.invoke({"text": state["script_text"]})
+    return {"final_output": text}
 
 
 from langgraph.graph import StateGraph ,START , END

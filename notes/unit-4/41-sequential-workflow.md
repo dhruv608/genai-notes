@@ -19,21 +19,19 @@ Take one task: turn a rough text into a Hinglish video script. One big prompt ca
 
 ## 3. Our Example: Three Nodes
 
-The same idea, with real steps. Each node has one job and its own role in the prompt.
+The same idea, with real steps. Each node has one job. Its prompt is written once as a template, with the role in the system message.
 
 ```text
-def scriptwriter_node(state:State):
-    """Stage 2: Formats the clean text into an engaging video script style."""
+editor_prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are an expert copyeditor. Clean up the raw text. Fix any grammatical errors and spelling mistakes, and smooth out the flow while keeping the core message intact. Return only the edited text."),
+    ("human", "{text}"),
+])
 
-    prompt = (
-        "You are a charismatic YouTube content creator. Take this edited text and transform "
-        "it into a highly engaging, punchy, conversational video script hook. Make it sound "
-        "like a real person speaking passionately. Return only the script content.\n\n"
-        f"Edited Text:\n{state['edited_text']}"
-    )
+editor_chain = editor_prompt | model | StrOutputParser()
 
-    response = model.invoke(prompt)
-    return {"script_text": response.content.strip()}
+def editor_node(state: State):
+    text = editor_chain.invoke({"text": state["raw_input"]})
+    return {"edited_text": text}
 ```
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).
