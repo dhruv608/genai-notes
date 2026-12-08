@@ -5,7 +5,7 @@
 
 ## 1. What Is a Conditional Edge?
 
-> **Definition.** A **conditional edge** lets the graph **choose the next node** by reading the **state**. A normal edge always goes to the same node.
+> **Definition.** A **conditional edge** lets the graph **choose the next node** by reading the **state**. A normal edge always goes to the same node. This is also called **routing**: the graph routes each input to the right node.
 
 > **A normal edge is fixed. A conditional edge decides.** After Step A, a small function looks at the state and says which node runs next.
 
@@ -13,9 +13,9 @@
 
 ## 2. How Does It Work?
 
-A conditional edge has three parts: the node that just finished, a function that picks the next node, and the list of nodes it may pick.
+A conditional edge has three parts. Here they are, with the names from our example:
 
-> **The function can be tiny, or it can decide for itself.** In our example it is one line: `return state["route"]`, because the router node already picked the label. It can also hold the logic: for example, return `"pass"` if a score is 50 or more, and `"retry"` if not. Either way, it returns the **name of the next node**.
+> **Follow one question.** The router writes `"hostel"` into `state["route"]`. Then `pick_branch` runs: `return state["route"]`. It returns `"hostel"`, so the hostel node runs next.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-edges/).
 
