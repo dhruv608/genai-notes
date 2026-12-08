@@ -84,7 +84,7 @@ We invoke the graph with only the raw text.
 ```text
 app = graph.compile()
 result = app.invoke({
-    "raw_input" :"AI agents are the future of tech. They can think, plan, and act on their own. LangGraph helps you build these agents with proper control and memory."
+    "raw_input" :"ai agents is the futur of tech. they can thnk, plan and act by there own. langgraph help u build this agents with proper controll and memmory"
 })
 
 print(result['final_output'])
