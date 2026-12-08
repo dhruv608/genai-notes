@@ -13,7 +13,9 @@ A chatbot must remember what was said before.
 
 ## 2. The Idea: A Checkpointer, a thread_id and a Reducer
 
-> **Definition.** A **checkpointer** saves the graph's state after every run. A **thread_id** tells it which conversation to load.
+> **Definition.** A **checkpointer** is a storage where LangGraph saves the state. A **thread_id** is the name of one conversation in it.
+
+> **add_messages is a reducer.** You pass only the **new** message. By default, a node’s return replaces the old value, and the loaded history would be lost. `add_messages` adds the new message to the loaded list instead.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory/).
 
