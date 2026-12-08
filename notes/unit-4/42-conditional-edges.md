@@ -11,9 +11,17 @@
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-edges/).
 
-## 2. How Does It Work?
+## 2. Our Example: A Student Question Router
 
-After the router finishes, the graph needs to know where to go next. We tell it with one line:
+Students ask very different things, and each kind needs its own helper. We build a router that sends each question to the right one.
+
+> **Only one branch runs.** The router reads the question and picks a label. The conditional edge sends the question to that branch, and the other two never start.
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-edges/).
+
+## 3. How Does It Work?
+
+In our example, after the router finishes, the graph must pick academics, hostel or chitchat. We tell it with one line:
 
 ```text
 graph.add_conditional_edges(
@@ -24,14 +32,6 @@ graph.add_conditional_edges(
 ```
 
 > **pick_branch only reads the label and returns it.** The router already made the decision.
-
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-edges/).
-
-## 3. Our Example: A Student Question Router
-
-Students ask very different things, and each kind needs its own helper. In the LangGraph docs, this shape is called **routing**.
-
-> **Only one branch runs.** The router reads the question and picks a label. The conditional edge sends the question to that branch, and the other two never start.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-edges/).
 
@@ -70,7 +70,7 @@ def router_node(state: RouterState):
 
 ## 5. Build It: Branches and the Conditional Edge
 
-Then the three branches, and the conditional edge that connects them.
+Then the three branches, and the conditional edge that connects them. Here each branch is the same model with a different role. In real apps each branch has its own data or tools, and the next lessons add that.
 
 ```text
 def academics_node(state: RouterState):
