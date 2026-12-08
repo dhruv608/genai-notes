@@ -81,30 +81,15 @@ for thread_id, question in chats:
 
 The graph keeps a history, like Git.
 
-> **Two limits.** Progress is saved **after each step**, not inside a step. And `MemorySaver` keeps checkpoints in RAM: they survive an error while the program keeps running, but not a restart. The next section shows savers that do survive a restart.
+> **One limit.** Progress is saved **after each step**, not inside a step. If one step is very long, a failure inside it starts that step again.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-and-checkpoints/).
 
 ## 7. Savers: RAM or a Real Database
 
-MemorySaver lives in RAM. For a real app, use a saver that writes to a database.
+Section 4 used MemorySaver, which forgets when the program stops. For a real app, swap it for a saver that writes to a database.
 
-**MemorySaver**
-
-```bash
-pip install nothing to install, it is built in
-```
-
-```python
-from langgraph.checkpoint.memory import MemorySaver
-
-memory = MemorySaver()
-app = builder.compile(checkpointer=memory)
-```
-
-*You need: nothing. The checkpoints live in RAM, so they are gone when the program stops.*
-
-**SqliteSaver**
+**SqliteSaver (a file)**
 
 ```bash
 pip install pip install langgraph-checkpoint-sqlite
@@ -119,7 +104,7 @@ memory = SqliteSaver(conn)
 app = builder.compile(checkpointer=memory)
 ```
 
-*You need: nothing. SQLite creates the checkpoints.db file and its tables for you. After a restart, use the same thread_id and the chat continues.*
+*You need: nothing. SQLite creates the checkpoints.db file and its tables for you. Best for small apps on one machine.*
 
 **PostgresSaver (Neon)**
 
@@ -138,7 +123,7 @@ with PostgresSaver.from_conn_string(DB_URI) as memory:
     # run your chats here, inside the with block
 ```
 
-*You need: a real Postgres database and its URL. Create a free project on neon.tech, click Connect, copy the direct connection string (no -pooler in the host), and save it in .env as DATABASE_URL. Call setup() once and LangGraph creates the tables. The with block opens the connection and closes it for you, so keep your code inside it.*
+*You need: a real Postgres database and its URL. Create a free project on neon.tech, click Connect, copy the direct connection string (no -pooler in the host), and save it in .env as DATABASE_URL. Call setup() once and LangGraph creates the tables. The with block opens the connection and closes it for you, so keep your code inside it. Best for real products with many users.*
 
 **MongoDBSaver (Atlas)**
 
@@ -156,11 +141,11 @@ with MongoDBSaver.from_conn_string(MONGODB_URI) as memory:
     # run your chats here, inside the with block
 ```
 
-*You need: a MongoDB database and its URL. Create a free cluster on MongoDB Atlas, click Connect, copy the connection string, and save it in .env as MONGODB_URI. No setup() call: LangGraph creates the database (checkpointing_db), the collections and the indexes. Keep your code inside the with block.*
+*You need: a MongoDB database and its URL. Create a free cluster on MongoDB Atlas, click Connect, copy the connection string, and save it in .env as MONGODB_URI. No setup() call: LangGraph creates the database (checkpointing_db), the collections and the indexes. Keep your code inside the with block. Best if you already use MongoDB.*
 
 ## 8. Look Inside the Saved State
 
-We can read the saved state at any time.
+We can read the saved chat at any time.
 
 ```text
 """get_state: read the saved state of one thread"""
@@ -169,7 +154,7 @@ saved = app.get_state(config)
 print("saved messages:", len(saved.values["messages"]))
 ```
 
-> **Next:** our college assistant gets these same two lines, so it remembers the chat.
+> **Next:** our college assistant gets the same two lines, so it remembers the chat.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-and-checkpoints/).
 
