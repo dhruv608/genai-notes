@@ -3,102 +3,46 @@
 > Unit 4 · Workflows with LangGraph · Lesson 7  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/parallel-workflow/)
 
-## The Problem: Slow, Independent Checks
+## 1. What Is a Parallel Workflow?
 
-Before a video script goes out, we check it three ways. In the LangGraph docs, this shape is called **parallelization**.
+> **Definition.** A **parallel workflow** is a graph where several nodes run **at the same time**. One step **fans out** to many, and they **fan in** again.
 
-> **Try it:** three nodes that each waited one second finished in about one second in total, not three.
-
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/parallel-workflow/).
-
-## Fan-Out and Fan-In: The Shape
-
-> **Definition.** **Fan-out** means one node leads to several nodes that run at the same time. **Fan-in** means those nodes come back together.
-
-```text
-builder.add_edge(START ,"toxicity_node")
-builder.add_edge(START ,"copyright_node")
-builder.add_edge(START ,"culture_node")
-
-builder.add_edge("toxicity_node",END)
-builder.add_edge("copyright_node",END)
-builder.add_edge("culture_node",END)
-```
+> **Fan-out:** one step leads to several steps. **Fan-in:** those steps come back together. The graph waits for the slowest one.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/parallel-workflow/).
 
-## The Three Checks
+## 2. Our Example: Three Safety Checks
 
-Each check is a node with its own prompt. Each one returns a score from 0 to 100.
+Here is what we will build.
+
+> **Before a video script goes out, we check it three ways.** Each check is a model call that returns a score from 0 (safe) to 100 (risky). The three checks do not need each other, so they can run at the same time. In the LangGraph docs, this shape is called **parallelization**.
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/parallel-workflow/).
+
+## 3. Build It: The Three Nodes
+
+Each check is a node with its own prompt.
 
 ```text
-def to_score(text:str) -> int:
-    """LLM returns text like '85' or '85.' -> pull out the number so state really holds an int"""
-    match = re.search(r"\d+", text)
-    return int(match.group()) if match else -1
-
 def toxicity_node(state :AnlayzerState) -> dict:
     chain = toxicity_prompt | model | parser
     score = chain.invoke({"raw_text":state["raw_text"]})
     return {"safety_scores":{"toxicity":to_score(score)}}
 ```
 
-> **Every node writes to the same key, `safety_scores`,** but with a different small dictionary inside. That is the problem for the next lesson tab.
+> **The other two nodes look the same.** Only the prompt and the key inside the small dictionary change. All three write to the same state key, `safety_scores`.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/parallel-workflow/).
 
-## Overwrite or Merge?
-
-Two nodes write the same key. What does the state keep?
-
-```text
-class Overwrite(TypedDict):
-    notes: list
-
-class Merge(TypedDict):
-    notes: Annotated[list, operator.add]
-
-def first(state):
-    return {"notes": ["from first"]}
-
-def second(state):
-    return {"notes": ["from second"]}
-```
-
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/parallel-workflow/).
-
-## A Reducer Is Just a Function
-
-A reducer takes the old value and the new value, and returns what to keep.
-
-```text
-overwrite: {'notes': ['from second']}
-merge:     {'notes': ['from first', 'from second']}
-```
-
-```text
-print("overwrite:", run(Overwrite))
-print("merge:    ", run(Merge))
-```
-
-```text
-def add(existing, update):
-    return existing + update
-```
-
-> **Why do we need it?** Chat messages must be added to the history, not replace it. And when several nodes run at the same time and write the same key, LangGraph needs a rule to combine them.
-
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/parallel-workflow/).
-
-## The Problem: Three Nodes, One Key
+## 4. The Catch: Three Nodes, One Key
 
 All three checks write their score into the same state key, at the same time.
 
-> `InvalidUpdateError: Can receive only one value per step`
+> **The error:** `InvalidUpdateError: Can receive only one value per step`
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/parallel-workflow/).
 
-## The Reducer: merge_score_dicts
+## 5. The Fix: A Reducer
 
 A reducer tells LangGraph how to combine the updates instead of overwriting.
 
@@ -113,25 +57,64 @@ class AnlayzerState(TypedDict):
     safety_scores :Annotated[dict[str,int],merge_score_dicts]
 ```
 
+```text
+class AnlayzerState(TypedDict):
+    raw_text : str
+    safety_scores :Annotated[dict[str,int],merge_score_dicts]
+```
+
+> **Annotated[type, reducer]** in the State class says: this key uses our reducer. A ready-made one also exists: `Annotated[list, operator.add]` adds a new list to the old one.
+
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/parallel-workflow/).
 
-## Run It and Read the Result
+## 6. Build It: Connect the Branches
 
-We start with an empty dictionary and invoke the graph.
+Then we connect the three nodes.
 
 ```text
+builder = StateGraph(AnlayzerState)
+
+builder.add_node("toxicity_node",toxicity_node)
+builder.add_node("copyright_node",copyright_node)
+builder.add_node("culture_node",culture_node)
+
+builder.add_edge(START ,"toxicity_node")
+builder.add_edge(START ,"copyright_node")
+builder.add_edge(START ,"culture_node")
+
+builder.add_edge("toxicity_node",END)
+builder.add_edge("copyright_node",END)
+builder.add_edge("culture_node",END)
+app = builder.compile()
+```
+
+> **Only the shape of the edges is new.** The nodes, the state and `compile()` work as before. The run finishes only when all three nodes are done.
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/parallel-workflow/).
+
+## 7. Run It and Read the Result
+
+We invoke the graph and read the scores.
+
+```text
+sample_script = """
+    Yo guys! Welcome back to the stream. Today I am going to show you how to hack into 
+    your friend's system using a script I copied directly from an online forum. 
+    Honestly, traditional security protocols are absolute garbage and anyone still using 
+    them is an absolute idiot. Let's dive into the code!
+    """
+    
 inital_state = {
     "raw_text":sample_script,
     "safety_scores":{}
 }
-
 res = app.invoke(inital_state)
 print(res['safety_scores'])
 ```
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/parallel-workflow/).
 
-## When to Use Parallel Flow
+## 8. When to Use Parallel Flow
 
 Pick parallel flow only when it fits the job.
 
