@@ -17,9 +17,27 @@ Take one task: turn a rough text into a Hinglish video script. One big prompt ca
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).
 
-## 3. Our Example: Three Nodes
+## 3. Our Example: Rough Text to a Hinglish Script
 
-The same idea, with real steps. Each node has one job. Its prompt is a template with a blank {text}, and the node fills the blank from the state.
+Here is what we will build.
+
+> **The input is a rough text. The output is a Hinglish video script.** Three small jobs sit in between, and each one uses the result of the one before it.
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).
+
+## 4. Build It: State and One Node
+
+First the State, then one node. The other two nodes follow the same pattern.
+
+```text
+from typing import TypedDict
+
+class State(TypedDict):
+    raw_input: str
+    edited_text: str
+    script_text: str
+    final_output: str
+```
 
 ```text
 def editor_node(state: State):
@@ -36,11 +54,13 @@ Text:
     return {"edited_text": text}
 ```
 
+> **The scriptwriter and the translator look the same.** Only the prompt text, the key they read and the key they write are different.
+
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).
 
-## 4. Putting the Graph Together
+## 5. Build It: Connect the Nodes
 
-You know the parts from the LangGraph Fundamentals lesson: state, nodes and edges. Here is the full pipeline in code.
+You know the parts from the LangGraph Fundamentals lesson: state, nodes and edges. Now we add the nodes, set the order with edges, and compile.
 
 ```text
 graph = StateGraph(State)
@@ -57,7 +77,7 @@ graph.add_edge("translator",END)
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).
 
-## 5. Run It and Read the Result
+## 6. Run It and Read the Result
 
 We invoke the graph with only the raw text.
 
