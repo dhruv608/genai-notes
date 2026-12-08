@@ -21,40 +21,43 @@ from langchain_core.output_parsers import StrOutputParser
 
 model = init_chat_model("groq:openai/gpt-oss-20b")
 
-editor_prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are an expert copyeditor. Clean up the raw text. Fix any grammatical errors and spelling mistakes, and smooth out the flow while keeping the core message intact. Return only the edited text."),
-    ("human", "{text}"),
-])
-
-scriptwriter_prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a charismatic YouTube content creator. Turn the text into a highly engaging, punchy, conversational video script hook. Make it sound like a real person speaking passionately. Return only the script content."),
-    ("human", "{text}"),
-])
-
-translator_prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are an expert content localizer for the Indian market. Convert the script into natural, flowing 'Hinglish'. Do not translate sentence by sentence or repeat information. Alternate comfortably between Hindi and English, like an intellectual tech educator on a live stream. Keep the energy high! Return only the final Hinglish text."),
-    ("human", "{text}"),
-])
-
-editor_chain = editor_prompt | model | StrOutputParser()
-scriptwriter_chain = scriptwriter_prompt | model | StrOutputParser()
-translator_chain = translator_prompt | model | StrOutputParser()
-
-
 """Node = a normal Python function: takes the state, returns only the keys it changes"""
 def editor_node(state:State):
     """Stage 1: cleans up grammar and spelling"""
-    text = editor_chain.invoke({"text": state["raw_input"]})
+    prompt = ChatPromptTemplate.from_template(
+        "You are an expert copyeditor.\n"
+        "Fix the grammar and spelling of the text below. Keep the meaning and the tone.\n"
+        "Return only the edited text.\n\n"
+        "Text:\n{text}"
+    )
+    chain = prompt | model | StrOutputParser()
+    text = chain.invoke({"text": state["raw_input"]})
     return {"edited_text": text}
 
 def scriptwriter_node(state:State):
-    """Stage 2: turns the clean text into an engaging video script"""
-    text = scriptwriter_chain.invoke({"text": state["edited_text"]})
+    """Stage 2: turns the clean text into a short video script"""
+    prompt = ChatPromptTemplate.from_template(
+        "You are a YouTube scriptwriter.\n"
+        "Turn the text below into a short, punchy video script that sounds like a person speaking.\n"
+        "Start with a strong hook and keep it under 80 words.\n"
+        "Return only the script.\n\n"
+        "Text:\n{text}"
+    )
+    chain = prompt | model | StrOutputParser()
+    text = chain.invoke({"text": state["edited_text"]})
     return {"script_text": text}
 
 def tranlator_node(state:State):
     """Stage 3: translates the script into natural Hinglish"""
-    text = translator_chain.invoke({"text": state["script_text"]})
+    prompt = ChatPromptTemplate.from_template(
+        "You are an Indian tech educator who speaks natural Hinglish.\n"
+        "Rewrite the script below in Hinglish, mixing Hindi and English the way people really talk.\n"
+        "Do not translate word by word. Keep the energy high.\n"
+        "Return only the Hinglish script.\n\n"
+        "Script:\n{text}"
+    )
+    chain = prompt | model | StrOutputParser()
+    text = chain.invoke({"text": state["script_text"]})
     return {"final_output": text}
 
 

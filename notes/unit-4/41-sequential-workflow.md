@@ -19,18 +19,18 @@ Take one task: turn a rough text into a Hinglish video script. One big prompt ca
 
 ## 3. Our Example: Three Nodes
 
-The same idea, with real steps. Each node has one job. Its prompt is written once as a template, with the role in the system message.
+The same idea, with real steps. Each node has one job. Its prompt is a template with a blank {text}, and the node fills the blank from the state.
 
 ```text
-editor_prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are an expert copyeditor. Clean up the raw text. Fix any grammatical errors and spelling mistakes, and smooth out the flow while keeping the core message intact. Return only the edited text."),
-    ("human", "{text}"),
-])
-
-editor_chain = editor_prompt | model | StrOutputParser()
-
 def editor_node(state: State):
-    text = editor_chain.invoke({"text": state["raw_input"]})
+    prompt = ChatPromptTemplate.from_template(
+        "You are an expert copyeditor.\n"
+        "Fix the grammar and spelling of the text below. Keep the meaning and the tone.\n"
+        "Return only the edited text.\n\n"
+        "Text:\n{text}"
+    )
+    chain = prompt | model | StrOutputParser()
+    text = chain.invoke({"text": state["raw_input"]})
     return {"edited_text": text}
 ```
 
