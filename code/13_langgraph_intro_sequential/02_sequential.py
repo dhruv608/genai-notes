@@ -24,7 +24,8 @@ def editor_node(state:State):
     """Stage 1: cleans up grammar and spelling"""
     prompt = ChatPromptTemplate.from_template("""
 You are an expert copyeditor.
-Fix the grammar and spelling of the text below. Keep the meaning and the tone.
+Fix the grammar and spelling of the Hinglish text below. Keep it in Hinglish, do not translate.
+Keep the meaning and the tone.
 Return only the edited text.
 
 Text:
@@ -39,7 +40,8 @@ def scriptwriter_node(state:State):
     prompt = ChatPromptTemplate.from_template("""
 You are a YouTube scriptwriter.
 Turn the text below into a short, punchy video script that sounds like a person speaking.
-Start with a strong hook and keep it under 80 words.
+Keep it in Hinglish.
+Start with a strong hook, then give the key points, and end with a short closing line.
 Return only the script.
 
 Text:
@@ -50,12 +52,12 @@ Text:
     return {"script_text": text}
 
 def tranlator_node(state:State):
-    """Stage 3: translates the script into natural Hinglish"""
+    """Stage 3: translates the Hinglish script into natural English"""
     prompt = ChatPromptTemplate.from_template("""
-You are an Indian tech educator who speaks natural Hinglish.
-Rewrite the script below in Hinglish, mixing Hindi and English the way people really talk.
+You are a professional translator.
+Translate the Hinglish script below into natural, simple English.
 Do not translate word by word. Keep the energy high.
-Return only the Hinglish script.
+Return only the English script.
 
 Script:
 {text}
@@ -87,7 +89,7 @@ app = graph.compile()
 
 
 result = app.invoke({
-    "raw_input" :"ai agents is the futur of tech. they can thnk, plan and act by there own. langgraph help u build this agents with proper controll and memmory"
+    "raw_input" :"subha jldi uthke walk pe jao, mind fresh rehta hai aur body bhi strong. pani khub piyo, ghar ka khana kao aur 8 ghnte soo, healty rehna hai to bas itna kaafi hai"
 })
 
 print(result['final_output'])

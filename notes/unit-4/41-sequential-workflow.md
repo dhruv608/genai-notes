@@ -13,15 +13,15 @@
 
 ## 2. Why Split the Work?
 
-Take one task: turn a rough text into a Hinglish video script. One big prompt can try to do it all, but small steps work better. In the LangGraph docs, this shape is called **prompt chaining**.
+Take one task: turn a rough Hinglish note into an English video script. One big prompt can try to do it all, but small steps work better. In the LangGraph docs, this shape is called **prompt chaining**.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).
 
-## 3. Our Example: Rough Text to a Hinglish Script
+## 3. Our Example: Rough Hinglish Note to an English Script
 
 Here is what we will build.
 
-> **We give it a rough text and get back a Hinglish video script.** Three small jobs sit in between, and each one uses the result of the one before it.
+> **We give it a rough Hinglish note and get back an English video script.** Three small jobs sit in between, and each one uses the result of the one before it.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/sequential-workflow/).
 
@@ -43,7 +43,8 @@ class State(TypedDict):
 def editor_node(state: State):
     prompt = ChatPromptTemplate.from_template("""
 You are an expert copyeditor.
-Fix the grammar and spelling of the text below. Keep the meaning and the tone.
+Fix the grammar and spelling of the Hinglish text below. Keep it in Hinglish, do not translate.
+Keep the meaning and the tone.
 Return only the edited text.
 
 Text:
@@ -84,7 +85,7 @@ We invoke the graph with only the raw text.
 ```text
 app = graph.compile()
 result = app.invoke({
-    "raw_input" :"ai agents is the futur of tech. they can thnk, plan and act by there own. langgraph help u build this agents with proper controll and memmory"
+    "raw_input" :"subha jldi uthke walk pe jao, mind fresh rehta hai aur body bhi strong. pani khub piyo, ghar ka khana kao aur 8 ghnte soo, healty rehna hai to bas itna kaafi hai"
 })
 
 print(result['final_output'])
