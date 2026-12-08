@@ -15,6 +15,8 @@
 
 A conditional edge has three parts: the node that just finished, a function that picks the next node, and the list of nodes it may pick.
 
+> **The function can be tiny, or it can decide for itself.** In our example it is one line: `return state["route"]`, because the router node already picked the label. It can also hold the logic: for example, return `"pass"` if a score is 50 or more, and `"retry"` if not. Either way, it returns the **name of the next node**.
+
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-edges/).
 
 ## 3. Our Example: A Student Question Router
@@ -109,6 +111,16 @@ for question in ["How is CGPA calculated?", "What time does the mess open?", "He
     print(f"route: {result['route']}")
     print(f"A: {result['answer']}\n")
 ```
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-edges/).
+
+## 7. Other Ways to Build a Router
+
+The router in our example is a model. It does not have to be. The conditional edge only needs a function that returns the next node name.
+
+> **Rule of thumb:** if the rule is obvious (a score, a count), use Python. If meaning matters (the topic of a question), use a model.
+
+> **Agents route differently.** The model asks for a tool, and the graph checks whether it did. You will see this in the Agents lesson.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-edges/).
 
