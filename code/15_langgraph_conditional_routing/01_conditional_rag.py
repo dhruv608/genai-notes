@@ -9,7 +9,8 @@ from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_chroma import Chroma
 from langchain.chat_models import init_chat_model
-from typing import TypedDict , Annotated
+from typing import TypedDict , Annotated , Literal
+from pydantic import BaseModel
 from langgraph.graph.message import add_messages
 from langchain_core.output_parsers import StrOutputParser
 from langgraph.graph import START , END , StateGraph
@@ -40,15 +41,12 @@ model = init_chat_model("groq:openai/gpt-oss-20b")
 
     
 
-classifier_prompt = ChatPromptTemplate.from_messages([
-    ("system", """You are a smart college front-desk classifier. 
-Classify the following student query into EXACTLY ONE of these categories:
-- 'academic': for attendance, exams, grading, credits, promotion, course structure, degree requirements.
-- 'fee': for tuition, payment, refund, late charges, scholarships, or money-related topics.
-- 'general': for greetings, casual chit-chat, or general questions not related to college rules/fees.
-Return ONLY the single word in lowercase: 'academic', 'fee', or 'general'."""),
-    ("human", "Query:\n{query}")
-])
+"""The classifier asks the model for ONE label. Structured output keeps it clean"""
+class Route(BaseModel):
+    query_type : Literal["academic", "fee", "general"]
+
+classifier_model = model.with_structured_output(Route)
+
 
 rag_response_prompt = ChatPromptTemplate.from_messages([
     ("system", """You are a helpful college assistant assisting a {programme} student.
@@ -73,21 +71,18 @@ class State(TypedDict):
     retrieved_context : str
     
 def classifier_node(state:State)->dict:
-    """Classifies user query using ChatPromptTemplate & LLM."""
+    """Classifies the latest user message into one of three labels."""
     last_user_message = state["message"][-1].content
-    
-    chain = classifier_prompt | model | parser
-    
-    category = chain.invoke({"query":last_user_message}).strip().lower()
-    
-    if "academic" in category:
-        detected = "academic"
-    elif "fee" in category:
-        detected = "fee"
-    else:
-        detected="general"
-    
-    return {"query_type":detected}
+
+    decision = classifier_model.invoke(
+        "Classify this student query. "
+        "academic = attendance, exams, grading, credits, degree rules. "
+        "fee = tuition, payment, refund, late charges, scholarships. "
+        "general = greetings and casual chat.\n\n"
+        f"Query: {last_user_message}"
+    )
+
+    return {"query_type":decision.query_type}
 
 def academic_rag_node(state:State)->dict:
     """Retrieves relevant chunks from the Academics Handbook."""

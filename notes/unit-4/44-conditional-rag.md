@@ -60,25 +60,30 @@ class State(TypedDict):
 ```
 
 ```text
-def classifier_node(state:State)->dict:
-    """Classifies user query using ChatPromptTemplate & LLM."""
-    last_user_message = state["message"][-1].content
+"""The classifier asks the model for ONE label. Structured output keeps it clean"""
+class Route(BaseModel):
+    query_type : Literal["academic", "fee", "general"]
 
-    chain = classifier_prompt | model | parser
-
-    category = chain.invoke({"query":last_user_message}).strip().lower()
-
-    if "academic" in category:
-        detected = "academic"
-    elif "fee" in category:
-        detected = "fee"
-    else:
-        detected="general"
-
-    return {"query_type":detected}
+classifier_model = model.with_structured_output(Route)
 ```
 
-> **The model returns one word.** The code turns any reply into one of three clean labels, so the router never gets a surprise.
+```text
+def classifier_node(state:State)->dict:
+    """Classifies the latest user message into one of three labels."""
+    last_user_message = state["message"][-1].content
+
+    decision = classifier_model.invoke(
+        "Classify this student query. "
+        "academic = attendance, exams, grading, credits, degree rules. "
+        "fee = tuition, payment, refund, late charges, scholarships. "
+        "general = greetings and casual chat.\n\n"
+        f"Query: {last_user_message}"
+    )
+
+    return {"query_type":decision.query_type}
+```
+
+> **The model returns one of three labels.** The router never gets a surprise, and no cleanup code is needed.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/conditional-rag/).
 

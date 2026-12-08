@@ -12,7 +12,8 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.output_parsers import StrOutputParser
 from langgraph.graph.message import add_messages
 from langgraph.graph import START , END , StateGraph
-from typing import Annotated , TypedDict
+from typing import Annotated , TypedDict , Literal
+from pydantic import BaseModel
 from langchain_community.document_loaders import PyPDFLoader
 from langgraph.checkpoint.memory import MemorySaver
 
@@ -41,14 +42,12 @@ academic_db = build_vectorstore("data/academics_handbook.pdf", "academics")
 fee_db = build_vectorstore("data/fee_structure.pdf", "fees")
 
 
-classifier_prompt = ChatPromptTemplate.from_messages([
-   ("system",""" Classify the student message into EXACTLY ONE category:
-- 'academic': attendance, exams, grading, credits, syllabus, degree rules.
-- 'fee': tuition, payment, refund, late fees, scholarships.
-- 'general': greetings, introductions, casual chat, or personal questions.
-Return ONLY one word in lowercase: academic, fee, or general. """),
-    ("human","{query}")
-])
+"""The classifier asks the model for ONE label. Structured output keeps it clean"""
+class Route(BaseModel):
+    query_type : Literal["academic", "fee", "general"]
+
+classifier_model = model.with_structured_output(Route)
+
 
 rag_response_prompt = ChatPromptTemplate.from_messages([
     ("system", """You are a helpful college assistant assisting a {programme} student.
@@ -73,20 +72,19 @@ class State(TypedDict):
     retrieved_context:str
 
 
-def classifier_node(state:State) -> dict:
-    """Classifies the latest user message."""
-    last_message = state["messages"][-1].content
-    chain =  classifier_prompt | model | parser
+def classifier_node(state:State)->dict:
+    """Classifies the latest user message into one of three labels."""
+    last_user_message = state["messages"][-1].content
 
-    category = chain.invoke({"query":last_message}).strip().lower()
+    decision = classifier_model.invoke(
+        "Classify this student query. "
+        "academic = attendance, exams, grading, credits, degree rules. "
+        "fee = tuition, payment, refund, late charges, scholarships. "
+        "general = greetings and casual chat.\n\n"
+        f"Query: {last_user_message}"
+    )
 
-    if "academic" in category:
-        detected = "academic"
-    elif "fee" in category:
-        detected = "fee"
-    else:
-        detected = "general"
-    return {"query_type":detected}
+    return {"query_type":decision.query_type}
 
 def academic_rag_node(state:State) -> dict:
     """Direct similarity search on academic database."""
