@@ -10,8 +10,6 @@ from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.types import interrupt , Command
 
-load_dotenv()
-
 model = init_chat_model("groq:openai/gpt-oss-20b", temperature=0.7)
 
 parser = StrOutputParser()
@@ -79,15 +77,15 @@ app = workflow.compile(checkpointer=memory)
 
 
 topic = input("\nEnter LinkedIn Topic: ").strip()
-config= {"configurable":{"thread_id":"session_001"}}
+config = {"configurable":{"thread_id":"session_001"}}
 
-    # Step 1: Initial Run (Runs writer -> pauses at human_review)
+"""Step 1: first run. The writer runs, then the graph pauses at human_review"""
 initial_state = {
-        "topic": topic,
-        "draft": "",
-        "human_feedback": "",
-        "is_approved": False
-    }
+    "topic": topic,
+    "draft": "",
+    "human_feedback": "",
+    "is_approved": False
+}
 
 result = app.invoke(initial_state , config=config)
 
@@ -96,7 +94,7 @@ while True:
     state_snapshot = app.get_state(config)
 
     if not state_snapshot.next:
-        break;
+        break
     current_draft = state_snapshot.values.get("draft")
     print(f"[AI GENERATED DRAFT]:\n\n{current_draft}")
 

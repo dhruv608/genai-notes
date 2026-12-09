@@ -37,6 +37,8 @@ def human_node(state:State)->dict:
 
 > **A checkpointer is required.** The pause is saved in the state, so the graph needs `MemorySaver` and a `thread_id`, the same as in the Memory lesson. `interrupt` returns whatever the person sends with `Command(resume=...)`.
 
+> **Careful: the node runs again.** When the graph resumes, the paused node starts again from its first line. So anything before `interrupt()` in that node runs twice. Put actions like sending an email or posting after the pause, or in a later node.
+
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/human-in-the-loop/).
 
 ## 4. The Gate: Approve or Revise
@@ -63,6 +65,19 @@ workflow.add_conditional_edges("human_review",human_decision_gate)
 ## 5. Run It: Pause, Feedback, Approve
 
 We run the graph, answer twice, and watch where it stops.
+
+```text
+while True:
+    state_snapshot = app.get_state(config)
+
+    if not state_snapshot.next:
+        break
+    current_draft = state_snapshot.values.get("draft")
+    print(f"[AI GENERATED DRAFT]:\n\n{current_draft}")
+
+    feedback = input("\nType 'approve' to publish, OR type your feedback/changes:\n> ").strip()
+    result = app.invoke(Command(resume=feedback),config=config)
+```
 
 ```text
 Enter LinkedIn Topic: Why sleep matters for students
