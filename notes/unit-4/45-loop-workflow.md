@@ -22,28 +22,16 @@ One try is rarely enough, so we add a review step.
 Each node has one job, and its own temperature.
 
 ```text
+writer_chain = writer_prompt | writer_llm | StrOutputParser()
+reviewer_chain = reviewer_prompt | reviewer_llm.with_structured_output(ReviewerFeedback)
+
 def writer_node(state:State)->dict:
-    """Write the post, or rewrite it if there is feedback"""
-    attempt = state.get("attempt",0) +1
-    chain = writer_prompt | writer_llm | parser
-    response =  chain.invoke({
-                        "topic":state["topic"],
-                        "draft":state["draft"] ,
-                        "feedback":state["reviewer_feedback"]})
-
-    return {"draft":response,"attempt":attempt}
-
-class ReviewerFeedback(BaseModel):
-    is_approved : bool = Field(description="Whether the draft is approved or not")
-    feedback:str=Field(description="Feedback of draft to improve")
-
-structured_reviewer = reviewer_llm.with_structured_output(ReviewerFeedback)
+    draft = writer_chain.invoke(state)
+    return {"draft":draft,"attempt":state["attempt"] + 1}
 
 def reviewer_node(state:State)->dict:
-    chain = reviewer_prompt | structured_reviewer
-    response = chain.invoke({"draft":state["draft"],"topic":state["topic"]})
-
-    return {"reviewer_feedback":response.feedback,"is_approved":response.is_approved }
+    review = reviewer_chain.invoke(state)
+    return {"reviewer_feedback":review.feedback,"is_approved":review.is_approved}
 ```
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/loop-workflow/).
