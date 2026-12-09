@@ -23,7 +23,7 @@ Each node has one job, and its own temperature.
 
 ```text
 def writer_node(state:State)->dict:
-    """Write the post on give topic and also improve if any feedback is there?"""
+    """Write the post, or rewrite it if there is feedback"""
     attempt = state.get("attempt",0) +1
     chain = writer_prompt | writer_llm | parser
     response =  chain.invoke({
@@ -36,13 +36,12 @@ def writer_node(state:State)->dict:
 class ReviewerFeedback(BaseModel):
     is_approved : bool = Field(description="Whether the draft is approved or not")
     feedback:str=Field(description="Feedback of draft to improve")
+
 structured_reviewer = reviewer_llm.with_structured_output(ReviewerFeedback)
 
 def reviewer_node(state:State)->dict:
-    draft = state["draft"]
-    topic = state["topic"]
     chain = reviewer_prompt | structured_reviewer
-    response = chain.invoke({"draft":draft,"topic":topic})
+    response = chain.invoke({"draft":state["draft"],"topic":state["topic"]})
 
     return {"reviewer_feedback":response.feedback,"is_approved":response.is_approved }
 ```
@@ -55,12 +54,9 @@ A loop must always know when to stop.
 
 ```text
 def quality_gate(state:State):
-    if state["is_approved"]:
+    if state["is_approved"] or state["attempt"] >= 3:
         return END
-    elif state["attempt"] >=3:
-        return END
-    else:
-        return "writer"
+    return "writer"
 ```
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/loop-workflow/).
@@ -76,9 +72,7 @@ graph.add_node("writer",writer_node)
 graph.add_node("reviewer",reviewer_node)
 
 graph.add_edge(START , "writer")
-
 graph.add_edge("writer","reviewer")
-
 graph.add_conditional_edges("reviewer",quality_gate)
 
 app = graph.compile()
@@ -96,50 +90,6 @@ res = app.invoke(initial_state)
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/loop-workflow/).
 
-## 6. Add Tools: A Loop Inside the Loop
-
-The writer can now search the web, so one loop sits inside the other.
-
-```text
-search_tool = TavilySearch(max_results = 3)
-tools = [search_tool]
-writer_llm_with_tools = writer_llm.bind_tools(tools)
-tool_node = ToolNode(tools)
-
-def should_use_tool(state:State):
-    last_message = state['messages'][-1]
-
-    if getattr(last_message,'tool_calls',None):
-        return "tools"
-    return "extract_draft"
-```
-
-```text
-graph = StateGraph(State)
-
-graph.add_node("writer",writer_node)
-graph.add_node("tools",tool_node)
-graph.add_node("extract_draft",extract_draft_node)
-graph.add_node("reviewer",reviewer_node)
-
-graph.add_edge(START ,"writer")
-
-graph.add_conditional_edges("writer",should_use_tool)
-
-# ReAct loop: tool results go back to the writer, which then writes the post (or searches again)
-graph.add_edge("tools","writer")
-
-graph.add_edge("extract_draft","reviewer")
-
-graph.add_conditional_edges("reviewer",should_stop_looping)
-```
-
-> **This graph is an agent.** The model decides by itself whether to use a tool, and a loop keeps running until the job is done. It is the ReAct loop from the Tool Calling lesson, now inside a graph with a reviewer.
-
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/loop-workflow/).
-
 Code
-
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/loop-workflow/).
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/loop-workflow/).
