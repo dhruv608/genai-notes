@@ -14,9 +14,9 @@ Some actions are risky: posting, paying, deleting.
 > **Definition.** **Human-in-the-loop** means the graph stops at a chosen node, waits for a person, and continues with their answer.
 
 ```text
-human_input = interrupt({"message": "please review the draft below", "draft": state["draft"]})   # pause
+human_input = interrupt(state["draft"])                        # pause: the draft goes out, the node waits
 
-app.invoke(Command(resume=feedback), config=config)   # play: the answer goes back in
+res = app.invoke(Command(resume=feedback), config=config)      # play: the answer goes back in
 ```
 
 > **A checkpointer is required.** The pause is saved in the state, so the graph needs `MemorySaver` and a `thread_id`, the same as in the Memory lesson. `interrupt` returns whatever the person sends with `Command(resume=...)`.
@@ -45,13 +45,12 @@ def human_decision_gate(state:State)->str:
 We run the graph, answer twice, and watch where it stops.
 
 ```text
-state_snapshot = app.get_state(config)
-if not state_snapshot.next:      # nothing is waiting: the graph is finished
-    break
-...
-feedback = input("Type 'approve' to publish, OR type your feedback/changes:
-> ")
-app.invoke(Command(resume=feedback), config=config)
+res = app.invoke(initial_state, config=config)      # writes a draft, then pauses
+
+while not res["is_approved"]:                       # not approved yet
+    print(res["draft"])
+    feedback = input("Type 'approve' to publish, OR type your feedback/changes:\n> ")
+    res = app.invoke(Command(resume=feedback), config=config)
 ```
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/human-in-the-loop/).

@@ -37,17 +37,11 @@ def writer_node(state:State)->dict:
 
 """interrupt() pauses the graph here and waits for a human"""
 def human_node(state:State)->dict:
-    human_input= interrupt({
-        "message":"please review the draft below",
-        "draft":state["draft"]
-    })
-    is_approved = human_input.strip().lower() == "approve"
-
+    human_input = interrupt(state["draft"])
     return {
         "human_feedback":human_input,
-        "is_approved":is_approved
+        "is_approved":human_input.strip().lower() == "approve"
     }
-
 
 
 def human_decision_gate(state:State)->str:
@@ -72,25 +66,15 @@ app = workflow.compile(checkpointer=memory)
 topic = input("\nEnter LinkedIn Topic: ").strip()
 config = {"configurable":{"thread_id":"session_001"}}
 
-"""Step 1: first run. The writer runs, then the graph pauses at human_review"""
-initial_state = {
-    "topic": topic,
-    "draft": "",
-    "human_feedback": "",
-    "is_approved": False
-}
+initial_state = {"topic": topic, "draft": "", "human_feedback": "", "is_approved": False}
 
-app.invoke(initial_state , config=config)
+"""First run: the writer writes, then the graph pauses at human_review"""
+res = app.invoke(initial_state , config=config)
 
-"""Command(resume=...) sends the human answer back and the graph continues"""
-while True:
-    state_snapshot = app.get_state(config)
-
-    if not state_snapshot.next:
-        break
-    current_draft = state_snapshot.values.get("draft")
-    print(f"[AI GENERATED DRAFT]:\n\n{current_draft}")
-
+"""Ask the person until they approve. Command(resume=...) sends the answer back"""
+while not res["is_approved"]:
+    print("[AI GENERATED DRAFT]:\n\n" + res["draft"])
     feedback = input("\nType 'approve' to publish, OR type your feedback/changes:\n> ").strip()
-    app.invoke(Command(resume=feedback),config=config)
-    
+    res = app.invoke(Command(resume=feedback), config=config)
+
+print("\nPublished:\n", res["draft"])
