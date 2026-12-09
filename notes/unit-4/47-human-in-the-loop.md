@@ -3,19 +3,19 @@
 > Unit 4 · Workflows with LangGraph · Lesson 11  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/human-in-the-loop/)
 
-## The Problem: Some Steps Need a Person
+## 1. The Problem: Some Steps Need a Person
 
-Some actions are risky: posting, paying, deleting. A person should check first.
+Some actions are risky: posting, paying, deleting.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/human-in-the-loop/).
 
-## The Idea: Pause, Ask, Resume
+## 2. The Idea: Pause, Ask, Resume
 
 > **Definition.** **Human-in-the-loop** means the graph stops at a chosen node, waits for a person, and continues with their answer.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/human-in-the-loop/).
 
-## interrupt and Command
+## 3. interrupt and Command
 
 Two things do the work: one stops the graph, one restarts it.
 
@@ -39,7 +39,7 @@ def human_node(state:State)->dict:
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/human-in-the-loop/).
 
-## The Gate: Approve or Revise
+## 4. The Gate: Approve or Revise
 
 After the review, a conditional edge decides what happens next.
 
@@ -54,31 +54,39 @@ def human_decision_gate(state:State)->str:
 workflow.add_edge(START,"writer")
 workflow.add_edge("writer","human_review")
 workflow.add_conditional_edges("human_review",human_decision_gate)
-workflow.add_conditional_edges("human_review",human_decision_gate)
 ```
 
 > **The gate is a conditional edge.** Approved: `END`. Not approved: back to `writer`, which sees the feedback in the state.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/human-in-the-loop/).
 
-## Run It: Pause, Feedback, Approve
+## 5. Run It: Pause, Feedback, Approve
 
 We run the graph, answer twice, and watch where it stops.
 
 ```text
-run 1 -> paused at: ('human_review',)
-         sent out: {'message': 'please review the draft below', 'draft': 'Draft about AI agents'}
+Enter LinkedIn Topic: Why sleep matters for students
+[AI GENERATED DRAFT]:
 
-resume with "make it shorter"
-         paused again at: ('human_review',)
-         new draft: Draft about AI agents (changed: make it shorter)
+Think you can cram the night before a test and still ace it? Think again.
+...
+So before you pull another all-night session, ask yourself: How many hours
+of sleep do you get before an exam, and how does it affect your performance?
 
-resume with "approve"
-         paused at: ()   (finished)
-         is_approved: True
+Type 'approve' to publish, OR type your feedback/changes:
+> make it shorter
+
+ Human requested changes: 'make it shorter'. Sending back to AI Writer...
+[AI GENERATED DRAFT]:
+
+Think you can cram the night before a test and still ace it? Think again.
+...
+So before another all-night session, ask: How many hours of sleep do you
+get before an exam, and how does it affect your performance?
+
+Type 'approve' to publish, OR type your feedback/changes:
+> approve
 ```
-
-> **Each answer moves the graph one step.** Feedback sends it back to the writer, so the draft changes and the graph pauses again. `approve` ends it: nothing is left to run. This run used a stand-in writer, so the draft text is simple.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/human-in-the-loop/).
 
