@@ -36,10 +36,9 @@ app = builder.compile(checkpointer=memory)
 """Every chat has its own unique id"""
 config = {"configurable": {"thread_id": "dhruv_chat_1"}}
 
-app.invoke({"messages": [("human", "My name is Dhruv")]}, config=config)
-res = app.invoke({"messages": [("human", "What is my name?")]}, config=config)
-print("AI:", res["messages"][-1].content)
-
-"""get_state: read the saved state of this chat"""
-saved = app.get_state(config)
-print("saved messages:", len(saved.values["messages"]))
+while True:
+    question = input("You: ")
+    if question == "exit":
+        break
+    res = app.invoke({"messages": [("human", question)]}, config=config)   # only the new message
+    print("AI:", res["messages"][-1].content)

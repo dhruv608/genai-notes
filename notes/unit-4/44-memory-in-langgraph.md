@@ -13,22 +13,34 @@ A chatbot must remember what was said before.
 
 ## 2. Memory Is Just a List
 
-No graph yet. Just a list and a loop.
+A chat is a list of messages, so we can keep the list ourselves, with no saver.
 
 ```text
-history = []                          # everything said so far: our own memory
+class ChatState(TypedDict):
+    messages: list                    # a plain list, no Annotated
 
+def chatbot_node(state: ChatState):
+    response = model.invoke(state["messages"])
+    return {"messages": state["messages"] + [response]}   # we add the reply ourselves
+
+builder = StateGraph(ChatState)
+builder.add_node("bot", chatbot_node)
+builder.add_edge(START, "bot")
+builder.add_edge("bot", END)
+app = builder.compile()               # no MemorySaver
+
+history = []                          # everything said so far: our own memory
 while True:
     question = input("You: ")
     if question == "exit":
         break
     history.append(("human", question))
-    response = model.invoke(history)  # the model sees the whole list
-    history.append(response)          # we add the reply to the list
-    print("AI:", response.content)
+    res = app.invoke({"messages": history})
+    history = res["messages"]         # the graph hands the list back. We keep it
+    print("AI:", history[-1].content)
 ```
 
-> **Memory is just a list.** Nothing is saved anywhere. When the program stops, the list is gone. A graph can do this work for us, and save the list too. That is next.
+> **Memory is just a list.** The State is the whiteboard for one run, and `history` is our notebook. When the program stops, the notebook is gone too. Next, LangGraph does this work for us.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-in-langgraph/).
 
@@ -39,7 +51,7 @@ while True:
 | The job | By hand | LangGraph |
 |---|---|---|
 | Keep the old messages between calls | the `history` variable | `MemorySaver` |
-| Add the new message to the list | `history.append(reply)` | `Annotated[list, add_messages]` |
+| Add the new message to the list | `state["messages"] + [reply]` | `Annotated[list, add_messages]` |
 | Know which chat it is | one list for each chat | `thread_id` |
 
 ```text
@@ -68,22 +80,17 @@ app = builder.compile(checkpointer=memory)
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-in-langgraph/).
 
-## 4. Run It and Read the Saved Chat
+## 4. Run It
 
-We call the graph twice in the same chat.
-
-```text
-"""Every chat has its own unique id"""
-config = {"configurable": {"thread_id": "dhruv_chat_1"}}
-
-app.invoke({"messages": [("human", "My name is Dhruv")]}, config=config)
-res = app.invoke({"messages": [("human", "What is my name?")]}, config=config)
-print("AI:", res["messages"][-1].content)
-```
+We chat in a loop, in the same thread.
 
 ```text
-saved = app.get_state(config)
-print("saved messages:", len(saved.values["messages"]))
+while True:
+    question = input("You: ")
+    if question == "exit":
+        break
+    res = app.invoke({"messages": [("human", question)]}, config=config)   # only the new message
+    print("AI:", res["messages"][-1].content)
 ```
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-in-langgraph/).
