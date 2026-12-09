@@ -60,7 +60,7 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 | [`14_langgraph_parallel_reducers`](code/14_langgraph_parallel_reducers/) | Langgraph Parallel Reducers | [Parallel Workflow](https://genai-notes.vercel.app/parallel-workflow/) |
 | [`15_langgraph_conditional_routing`](code/15_langgraph_conditional_routing/) | Langgraph Conditional Routing |  |
 | [`16_langgraph_iterative_loops`](code/16_langgraph_iterative_loops/) | Langgraph Iterative Loops | [Loop Workflow](https://genai-notes.vercel.app/loop-workflow/) |
-| [`17_langgraph_memory_human_in_loop`](code/17_langgraph_memory_human_in_loop/) | Langgraph Memory Human In Loop | [Memory with Savers](https://genai-notes.vercel.app/memory-with-savers/), [Human-in-the-Loop](https://genai-notes.vercel.app/human-in-the-loop/) … |
+| [`17_langgraph_memory_human_in_loop`](code/17_langgraph_memory_human_in_loop/) | Langgraph Memory Human In Loop | [Memory in LangGraph](https://genai-notes.vercel.app/memory-in-langgraph/), [Human-in-the-Loop](https://genai-notes.vercel.app/human-in-the-loop/) … |
 | [`18_langgraph_routing`](code/18_langgraph_routing/) | Langgraph Routing | [Conditional Edges](https://genai-notes.vercel.app/conditional-edges/) |
 | [`19_langgraph_orchestrator_worker`](code/19_langgraph_orchestrator_worker/) | Langgraph Orchestrator Worker |  |
 | [`20_langgraph_agent_streaming`](code/20_langgraph_agent_streaming/) | Langgraph Agent Streaming |  |
@@ -121,7 +121,7 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 - [Sequential Workflow](https://genai-notes.vercel.app/sequential-workflow/) – Why one big prompt fails, the assembly-line idea, and the three nodes with their roles
 - [Conditional Edges](https://genai-notes.vercel.app/conditional-edges/) – A conditional edge picks the next node by reading the state: a router for student questions, with add_conditional_edges
 - [Parallel Workflow](https://genai-notes.vercel.app/parallel-workflow/) – Why run independent checks together, splitting and joining, and the three checks
-- [Memory with Savers](https://genai-notes.vercel.app/memory-with-savers/) – The checkpointer and thread_id, running the same and a new thread, and reading the saved state
+- [Memory in LangGraph](https://genai-notes.vercel.app/memory-in-langgraph/) – The checkpointer and thread_id, running the same and a new thread, and reading the saved state
 - [Loop Workflow](https://genai-notes.vercel.app/loop-workflow/) – Why one try is not enough, reflection, the writer and reviewer nodes, and the stop rule
 - [Human-in-the-Loop](https://genai-notes.vercel.app/human-in-the-loop/) – interrupt and Command, the approve or revise gate, and a run that pauses and resumes
 - [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) – Classify the question, route to one PDF or none, and one response node with two prompts

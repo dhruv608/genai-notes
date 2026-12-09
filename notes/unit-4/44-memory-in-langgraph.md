@@ -1,7 +1,7 @@
-# Memory with Savers
+# Memory in LangGraph
 
 > Unit 4 · Workflows with LangGraph · Lesson 8  
-> 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/memory-with-savers/)
+> 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/memory-in-langgraph/)
 
 ## 1. The Problem: The Graph Forgets
 
@@ -9,37 +9,28 @@ A chatbot must remember what was said before.
 
 > **Where this matters.** A support chat that remembers the order number, or a tutor that remembers what you already learned.
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-with-savers/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-in-langgraph/).
 
 ## 2. Memory Is Just a List
 
-A chat is a list of messages, so we can keep the list ourselves.
+No graph yet. Just a list and a loop.
 
 ```text
-class ChatState(TypedDict):
-    messages: list                    # a plain list
+history = []                          # everything said so far: our own memory
 
-def chatbot_node(state: ChatState):
-    response = model.invoke(state["messages"])
-    return {"messages": state["messages"] + [response]}   # we add the reply ourselves
-
-builder = StateGraph(ChatState)
-builder.add_node("bot", chatbot_node)
-builder.add_edge(START, "bot")
-builder.add_edge("bot", END)
-app = builder.compile()               # no MemorySaver
-
-history = []                          # our own memory
-for question in ["My name is Dhruv", "What is my name?"]:
+while True:
+    question = input("You: ")
+    if question == "exit":
+        break
     history.append(("human", question))
-    res = app.invoke({"messages": history})
-    history = res["messages"]         # keep the new list for the next call
-    print("AI:", history[-1].content)
+    response = model.invoke(history)  # the model sees the whole list
+    history.append(response)          # we add the reply to the list
+    print("AI:", response.content)
 ```
 
-> **Memory is just a list.** This works for one chat in one program. For many chats, saved data and checkpoints, we let LangGraph do the work.
+> **Memory is just a list.** Nothing is saved anywhere. When the program stops, the list is gone. A graph can do this work for us, and save the list too. That is next.
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-with-savers/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-in-langgraph/).
 
 ## 3. Let LangGraph Do It
 
@@ -48,7 +39,7 @@ for question in ["My name is Dhruv", "What is my name?"]:
 | The job | By hand | LangGraph |
 |---|---|---|
 | Keep the old messages between calls | the `history` variable | `MemorySaver` |
-| Add the new message to the list | `state["messages"] + [reply]` | `Annotated[list, add_messages]` |
+| Add the new message to the list | `history.append(reply)` | `Annotated[list, add_messages]` |
 | Know which chat it is | one list for each chat | `thread_id` |
 
 ```text
@@ -73,9 +64,9 @@ memory = MemorySaver()
 app = builder.compile(checkpointer=memory)
 ```
 
-> **What is `Annotated`?** `Annotated[list, add_messages]` is still a list. The second part is a note for LangGraph: when a node returns new messages, **add** them to the old list, do not replace it.
+> **What is `Annotated`?** It lets you write extra information next to a type. Python ignores it, LangGraph reads it.`list`: `messages` is a list.`add_messages`: extra information, **how to update it**. When a node returns new messages, **add** them to the old list, do not replace it.
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-with-savers/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-in-langgraph/).
 
 ## 4. Run It and Read the Saved Chat
 
@@ -95,7 +86,7 @@ saved = app.get_state(config)
 print("saved messages:", len(saved.values["messages"]))
 ```
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-with-savers/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-in-langgraph/).
 
 ## 5. Every Step Is a Checkpoint
 
@@ -103,7 +94,7 @@ The graph keeps a history, like Git.
 
 > **One limit.** Progress is saved **after each step**, not inside a step. If one step is very long, a failure inside it starts that step again.
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-with-savers/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-in-langgraph/).
 
 ## 6. Real Savers: Swap One Line
 
@@ -171,6 +162,6 @@ LangGraph docs
 
 Code
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-with-savers/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-in-langgraph/).
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-with-savers/).
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-in-langgraph/).

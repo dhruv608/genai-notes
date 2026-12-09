@@ -2,7 +2,7 @@
 
 Lessons that use this code:
 
-- [Memory with Savers](https://genai-notes.vercel.app/memory-with-savers/)
+- [Memory in LangGraph](https://genai-notes.vercel.app/memory-in-langgraph/)
 - [Human-in-the-Loop](https://genai-notes.vercel.app/human-in-the-loop/)
 - [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/)
 
