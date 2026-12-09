@@ -13,31 +13,14 @@ A chatbot must remember what was said before.
 
 ## 2. Memory Is Just a List
 
-A chat is a list of messages, so we can keep the list ourselves, with no saver.
+No saver yet. We keep the memory ourselves.
 
 ```text
-class ChatState(TypedDict):
-    messages: list                    # a plain list, no Annotated
+return {"messages": state["messages"] + [response]}   # the node: old list + the reply
 
-def chatbot_node(state: ChatState):
-    response = model.invoke(state["messages"])
-    return {"messages": state["messages"] + [response]}   # we add the reply ourselves
-
-builder = StateGraph(ChatState)
-builder.add_node("bot", chatbot_node)
-builder.add_edge(START, "bot")
-builder.add_edge("bot", END)
-app = builder.compile()               # no MemorySaver
-
-history = []                          # everything said so far: our own memory
-while True:
-    question = input("You: ")
-    if question == "exit":
-        break
-    history.append(("human", question))
-    res = app.invoke({"messages": history})
-    history = res["messages"]         # the graph hands the list back. We keep it
-    print("AI:", history[-1].content)
+history.append(("human", question))
+res = app.invoke({"messages": history})   # send the whole list
+history = res["messages"]                 # keep the new list
 ```
 
 > **Memory is just a list.** The State is the whiteboard for one run, and `history` is our notebook. When the program stops, the notebook is gone too. Next, LangGraph does this work for us.
@@ -56,23 +39,15 @@ while True:
 
 ```text
 class ChatState(TypedDict):
-    messages:Annotated[list , add_messages]
+    messages: Annotated[list, add_messages]
 
-def chatbot_node(state:ChatState):
-    response = model.invoke(state["messages"])
-    return {"messages":[response]}
-
-builder = StateGraph(ChatState)
-
-builder.add_node("bot",chatbot_node)
-builder.add_edge(START ,"bot")
-builder.add_edge("bot",END)
+def chatbot_node(state):
+    ...
+    return {"messages": [response]}   # only the reply
 ```
 
 ```text
-"""Checkpointer: saves a copy of the state after every step, so the next run continues from it"""
 memory = MemorySaver()
-
 app = builder.compile(checkpointer=memory)
 ```
 
@@ -85,12 +60,9 @@ app = builder.compile(checkpointer=memory)
 We chat in a loop, in the same thread.
 
 ```text
-while True:
-    question = input("You: ")
-    if question == "exit":
-        break
-    res = app.invoke({"messages": [("human", question)]}, config=config)   # only the new message
-    print("AI:", res["messages"][-1].content)
+config = {"configurable": {"thread_id": "dhruv_chat_1"}}
+
+res = app.invoke({"messages": [("human", question)]}, config=config)
 ```
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-in-langgraph/).
@@ -105,7 +77,7 @@ The graph keeps a history, like Git.
 
 ## 6. Real Savers: Swap One Line
 
-Section 3 used MemorySaver, which forgets when the program stops. For a real app, swap it for one of these.
+For a real app, swap MemorySaver for one of these.
 
 **SqliteSaver (a file)**
 
@@ -122,9 +94,9 @@ memory = SqliteSaver(conn)
 app = builder.compile(checkpointer=memory)
 ```
 
-*You need: nothing. SQLite creates checkpoints.db and its tables for you.*
+*You give: a file name.LangGraph creates: the file checkpoints.db and its tables (checkpoints, writes) the first time it is used.*
 
-**PostgresSaver (Neon)**
+**PostgresSaver (a database)**
 
 ```bash
 pip install pip install langgraph-checkpoint-postgres "psycopg[binary,pool]"
@@ -141,9 +113,9 @@ with PostgresSaver.from_conn_string(DB_URI) as memory:
     # run your chats here, inside the with block
 ```
 
-*You need: a Postgres URL. Create a free project on neon.tech, click Connect, copy the direct string (no -pooler), and save it in .env as DATABASE_URL. Call setup() once and LangGraph creates the tables. Keep your code inside the with block.*
+*You give: a database URL. Create a free Postgres database, copy the direct connection string (not a pooled one) and save it in .env as DATABASE_URL.LangGraph creates: the tables checkpoints, checkpoint_blobs, checkpoint_writes and checkpoint_migrations, when you call setup() once. Keep your code inside the with block.*
 
-**MongoDBSaver (Atlas)**
+**MongoDBSaver (a database)**
 
 ```bash
 pip install pip install langgraph-checkpoint-mongodb
@@ -159,7 +131,7 @@ with MongoDBSaver.from_conn_string(MONGODB_URI) as memory:
     # run your chats here, inside the with block
 ```
 
-*You need: a MongoDB URL. Create a free cluster on MongoDB Atlas, click Connect, copy the string, and save it in .env as MONGODB_URI. LangGraph creates the database and collections. Keep your code inside the with block.*
+*You give: a database URL. Create a free MongoDB database, copy its connection string and save it in .env as MONGODB_URI.LangGraph creates: the database checkpointing_db with the collections checkpoints and checkpoint_writes, and their indexes, when the saver starts. There is no setup(). Keep your code inside the with block.*
 
 LangGraph docs
 
