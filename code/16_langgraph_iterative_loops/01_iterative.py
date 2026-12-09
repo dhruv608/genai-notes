@@ -5,10 +5,10 @@ load_dotenv()
 from langchain.chat_models import init_chat_model
 from typing import TypedDict
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.output_parsers import StrOutputParser , PydanticOutputParser
+from langchain_core.output_parsers import StrOutputParser
 from pydantic import BaseModel , Field
 from langgraph.graph import StateGraph , END , START
-writter_llm = init_chat_model("groq:openai/gpt-oss-20b" ,temperature=0.7)
+writer_llm = init_chat_model("groq:openai/gpt-oss-20b" ,temperature=0.7)
 reviewer_llm = init_chat_model("groq:openai/gpt-oss-20b",temperature=0.3)
 from rich import print
 
@@ -30,7 +30,7 @@ Editorial Rules:
 5. Ending: Conclude with a thought-provoking question to encourage comments.
 6. Strict constraint: DO NOT use any hashtags."""
 
-writter_prompt = ChatPromptTemplate.from_messages([
+writer_prompt = ChatPromptTemplate.from_messages([
     ("system",WRITER_SYSTEM_PROMPT),
     ("human","""
         Topic:{topic}
@@ -46,7 +46,7 @@ writter_prompt = ChatPromptTemplate.from_messages([
 def writer_node(state:State)->dict:
     """Write the post on give topic and also improve if any feedback is there?"""
     attempt = state.get("attempt",0) +1
-    chain = writter_prompt | writter_llm | parser
+    chain = writer_prompt | writer_llm | parser
     response =  chain.invoke({
                         "topic":state["topic"],
                         "draft":state["draft"] ,
@@ -71,12 +71,12 @@ reviewer_prompt = ChatPromptTemplate.from_messages([
     ("human", "Evaluate this draft:\n\n{draft} of this {topic}")
 ])
 
-class ReviewerFeedBack(BaseModel):
-    is_approved : bool = Field(description="Weather Draft is approved or not")
+class ReviewerFeedback(BaseModel):
+    is_approved : bool = Field(description="Whether the draft is approved or not")
     feedback:str=Field(description="Feedback of draft to improve")
 
-# with_structured_output uses the provider's native JSON mode -> always returns a ReviewerFeedBack object
-structured_reviewer = reviewer_llm.with_structured_output(ReviewerFeedBack)
+# with_structured_output uses the provider's native JSON mode -> always returns a ReviewerFeedback object
+structured_reviewer = reviewer_llm.with_structured_output(ReviewerFeedback)
 
 def reviewer_node(state:State)->dict:
     draft = state["draft"]

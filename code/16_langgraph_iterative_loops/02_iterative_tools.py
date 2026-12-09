@@ -15,8 +15,8 @@ search_tool = TavilySearch(max_results = 3)
 
 tools = [search_tool]
 
-writter_llm = init_chat_model("groq:openai/gpt-oss-20b" ,temperature=0.7) 
-writter_llm_with_tools = writter_llm.bind_tools(tools)
+writer_llm = init_chat_model("groq:openai/gpt-oss-20b" ,temperature=0.7) 
+writer_llm_with_tools = writer_llm.bind_tools(tools)
 
 reviewer_llm = init_chat_model("groq:openai/gpt-oss-20b" , temperature=0.2)
 
@@ -49,7 +49,7 @@ def writer_node(state:State) -> dict:
 
     # Coming back from the tools node: same attempt, LLM now reads the search results (ToolMessages)
     if history and isinstance(history[-1], ToolMessage):
-        response = writter_llm_with_tools.invoke([SystemMessage(content=WRITER_SYSTEM_PROMPT)] + history)
+        response = writer_llm_with_tools.invoke([SystemMessage(content=WRITER_SYSTEM_PROMPT)] + history)
         return {"messages":[response]}
 
     attempt = state.get("attempt",0)+1
@@ -69,7 +69,7 @@ def writer_node(state:State) -> dict:
             f"Do not repeat the same mistake."
         )
     human_message = HumanMessage(content=user_message)
-    response = writter_llm_with_tools.invoke(
+    response = writer_llm_with_tools.invoke(
         [SystemMessage(content=WRITER_SYSTEM_PROMPT)] + history + [human_message]
     )
 

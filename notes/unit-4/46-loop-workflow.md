@@ -25,7 +25,7 @@ Each node has one job, and its own temperature.
 def writer_node(state:State)->dict:
     """Write the post on give topic and also improve if any feedback is there?"""
     attempt = state.get("attempt",0) +1
-    chain = writter_prompt | writter_llm | parser
+    chain = writer_prompt | writer_llm | parser
     response =  chain.invoke({
                         "topic":state["topic"],
                         "draft":state["draft"] ,
@@ -33,10 +33,10 @@ def writer_node(state:State)->dict:
 
     return {"draft":response,"attempt":attempt}
 
-class ReviewerFeedBack(BaseModel):
-    is_approved : bool = Field(description="Weather Draft is approved or not")
+class ReviewerFeedback(BaseModel):
+    is_approved : bool = Field(description="Whether the draft is approved or not")
     feedback:str=Field(description="Feedback of draft to improve")
-structured_reviewer = reviewer_llm.with_structured_output(ReviewerFeedBack)
+structured_reviewer = reviewer_llm.with_structured_output(ReviewerFeedback)
 
 def reviewer_node(state:State)->dict:
     draft = state["draft"]
@@ -103,7 +103,7 @@ The writer can now search the web, so one loop sits inside the other.
 ```text
 search_tool = TavilySearch(max_results = 3)
 tools = [search_tool]
-writter_llm_with_tools = writter_llm.bind_tools(tools)
+writer_llm_with_tools = writer_llm.bind_tools(tools)
 tool_node = ToolNode(tools)
 
 def should_use_tool(state:State):
