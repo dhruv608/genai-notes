@@ -122,9 +122,9 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 - [Conditional Edges](https://genai-notes.vercel.app/conditional-edges/) – A conditional edge picks the next node by reading the state: a router for student questions, with add_conditional_edges
 - [Parallel Workflow](https://genai-notes.vercel.app/parallel-workflow/) – Why run independent checks together, splitting and joining, and the three checks
 - [Memory with Savers](https://genai-notes.vercel.app/memory-with-savers/) – The checkpointer and thread_id, running the same and a new thread, and reading the saved state
-- [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) – Classify the question, route to one PDF or none, and one response node with two prompts
 - [Loop Workflow](https://genai-notes.vercel.app/loop-workflow/) – Why one try is not enough, reflection, the writer and reviewer nodes, and the stop rule
 - [Human-in-the-Loop](https://genai-notes.vercel.app/human-in-the-loop/) – interrupt and Command, the approve or revise gate, and a run that pauses and resumes
+- [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) – Classify the question, route to one PDF or none, and one response node with two prompts
 
 ## Keys and safety
 

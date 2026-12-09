@@ -1,6 +1,6 @@
 # Conditional RAG
 
-> Unit 4 · Workflows with LangGraph · Lesson 9  
+> Unit 4 · Workflows with LangGraph · Lesson 11  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/conditional-rag/)
 
 ## 1. The Project: One Bot, Two PDFs
