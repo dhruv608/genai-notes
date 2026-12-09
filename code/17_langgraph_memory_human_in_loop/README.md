@@ -10,6 +10,7 @@ Lessons that use this code:
 
 | File | What it is |
 |---|---|
+| `00_manual_memory.py` | Manual memory |
 | `01_chatbot_memory.py` | Chatbot memory |
 | `02_conditional_rag_memory.py` | Conditional rag memory |
 | `03_human_in_loop.py` | Human in loop |
@@ -23,7 +24,7 @@ python -m venv .venv
 .venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 copy .env.example .env     # macOS/Linux: cp .env.example .env
-python 01_chatbot_memory.py
+python 00_manual_memory.py
 ```
 
 ## Keys

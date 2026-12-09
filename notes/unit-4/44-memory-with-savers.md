@@ -11,15 +11,45 @@ A chatbot must remember what was said before.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-with-savers/).
 
-## 2. What Is a Saver?
+## 2. Memory Is Just a List
 
-> **Definition.** A **saver** (also called a **checkpointer**) saves the state of the graph. A **thread_id** is the name of one chat, like a chat in the ChatGPT sidebar.
+A chat is a list of messages, so we can keep the list ourselves.
+
+```text
+class ChatState(TypedDict):
+    messages: list                    # a plain list
+
+def chatbot_node(state: ChatState):
+    response = model.invoke(state["messages"])
+    return {"messages": state["messages"] + [response]}   # we add the reply ourselves
+
+builder = StateGraph(ChatState)
+builder.add_node("bot", chatbot_node)
+builder.add_edge(START, "bot")
+builder.add_edge("bot", END)
+app = builder.compile()               # no MemorySaver
+
+history = []                          # our own memory
+for question in ["My name is Dhruv", "What is my name?"]:
+    history.append(("human", question))
+    res = app.invoke({"messages": history})
+    history = res["messages"]         # keep the new list for the next call
+    print("AI:", history[-1].content)
+```
+
+> **Memory is just a list.** This works for one chat in one program. For many chats, saved data and checkpoints, we let LangGraph do the work.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-with-savers/).
 
-## 3. Build It: The Chatbot Graph
+## 3. Let LangGraph Do It
 
-First the chatbot, with no memory yet.
+> **Definition.** A **saver** (also called a **checkpointer**) saves the state of the graph. A **thread_id** is the name of one chat, like a chat in the ChatGPT sidebar.
+
+| The job | By hand | LangGraph |
+|---|---|---|
+| Keep the old messages between calls | the `history` variable | `MemorySaver` |
+| Add the new message to the list | `state["messages"] + [reply]` | `Annotated[list, add_messages]` |
+| Know which chat it is | one list for each chat | `thread_id` |
 
 ```text
 class ChatState(TypedDict):
@@ -36,18 +66,20 @@ builder.add_edge(START ,"bot")
 builder.add_edge("bot",END)
 ```
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-with-savers/).
-
-## 4. Add Memory and Run It
-
-Two lines add memory. Then we run the chat.
-
 ```text
 """Checkpointer: saves a copy of the state after every step, so the next run continues from it"""
 memory = MemorySaver()
 
 app = builder.compile(checkpointer=memory)
 ```
+
+> **What is `Annotated`?** `Annotated[list, add_messages]` is still a list. The second part is a note for LangGraph: when a node returns new messages, **add** them to the old list, do not replace it.
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-with-savers/).
+
+## 4. Run It and Read the Saved Chat
+
+We call the graph twice in the same chat.
 
 ```text
 """Every chat has its own unique id"""
@@ -75,7 +107,7 @@ The graph keeps a history, like Git.
 
 ## 6. Real Savers: Swap One Line
 
-Section 4 used MemorySaver, which forgets when the program stops. For a real app, swap it for one of these.
+Section 3 used MemorySaver, which forgets when the program stops. For a real app, swap it for one of these.
 
 **SqliteSaver (a file)**
 
@@ -138,5 +170,7 @@ LangGraph docs
 [Add memory](https://docs.langchain.com/oss/python/langgraph/add-memory)
 
 Code
+
+> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-with-savers/).
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/memory-with-savers/).
