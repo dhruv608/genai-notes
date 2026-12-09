@@ -12,8 +12,6 @@ from langgraph.types import interrupt , Command
 
 model = init_chat_model("groq:openai/gpt-oss-20b", temperature=0.7)
 
-parser = StrOutputParser()
-
 
 class State(TypedDict):
     topic:str
@@ -21,23 +19,21 @@ class State(TypedDict):
     human_feedback:str
     is_approved:bool
 
-writer_prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a LinkedIn copywriter. Write a post under 150 words with a strong first line and a question at the end. No hashtags."),
-    ("human", """Topic: {topic}
-Previous draft: {draft}
-Feedback: {feedback}
+writer_prompt = ChatPromptTemplate.from_template("""
+You are a LinkedIn copywriter. Write a post under 150 words on this topic: {topic}
+It needs a strong first line and a question at the end. No hashtags.
 
-If there is no feedback, write a fresh post. Otherwise rewrite the draft to follow the feedback.""")
-])
+Previous draft: {draft}
+Feedback: {human_feedback}
+
+If there is no feedback, write a fresh post. Otherwise rewrite the draft to follow the feedback.
+""")
+
+"""A chain is a prompt, then a model, then a parser. We build it once"""
+writer_chain = writer_prompt | model | StrOutputParser()
 
 def writer_node(state:State)->dict:
-    chain = writer_prompt | model | parser
-    new_draft = chain.invoke({
-        "topic":state["topic"],
-        "draft":state["draft"],
-        "feedback":state["human_feedback"]
-    })
-    return {"draft":new_draft}
+    return {"draft":writer_chain.invoke(state)}
 
 """interrupt() pauses the graph here and waits for a human"""
 def human_node(state:State)->dict:
