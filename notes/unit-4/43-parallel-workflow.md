@@ -5,9 +5,9 @@
 
 ## 1. What Is a Parallel Workflow?
 
-> **Definition.** A **parallel workflow** is a graph where several nodes run **at the same time**. One step **fans out** to many, and they **fan in** again.
+> **Definition.** A **parallel workflow** is a graph where several nodes run **at the same time**. One step **splits** into many, and they **come back together** again.
 
-> **Fan-out:** one step leads to several steps. **Fan-in:** those steps come back together. The graph waits for the slowest one.
+> **Split:** one step leads to several steps. **Join:** those steps come back together. The graph waits for the slowest one. Other books call this *fan-out* and *fan-in*.
 
 > **You have seen this idea before.** In the LangChain Runnables lesson, `RunnableParallel` ran several chains at once on the same input. LangGraph does the same inside a graph, where all the branches share one state.
 
