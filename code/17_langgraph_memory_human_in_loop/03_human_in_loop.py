@@ -22,13 +22,12 @@ class State(TypedDict):
     is_approved:bool
 
 writer_prompt = ChatPromptTemplate.from_messages([
-    ("system", """You are an expert LinkedIn copywriter. Write a high-engagement post.
-Rules: Strong hook in line 1, short paragraphs, under 150 words, ends with a question, no hashtags."""),
+    ("system", "You are a LinkedIn copywriter. Write a post under 150 words with a strong first line and a question at the end. No hashtags."),
     ("human", """Topic: {topic}
-Previous Draft: {draft}
-Human Feedback to incorporate: {feedback}
-If no feedback is provided, write a great initial post. 
-If human feedback is provided, revise the draft precisely as requested by the human!""")
+Previous draft: {draft}
+Feedback: {feedback}
+
+If there is no feedback, write a fresh post. Otherwise rewrite the draft to follow the feedback.""")
 ])
 
 def writer_node(state:State)->dict:
@@ -46,7 +45,7 @@ def human_node(state:State)->dict:
         "message":"please review the draft below",
         "draft":state["draft"]
     })
-    is_approved=human_input.strip().lower() in ["approve","approved","yes","y","ok"]
+    is_approved = human_input.strip().lower() == "approve"
 
     return {
         "human_feedback":human_input,
@@ -58,9 +57,7 @@ def human_node(state:State)->dict:
 def human_decision_gate(state:State)->str:
     if state["is_approved"]:
         return END
-    else:
-        print(f"\n Human requested changes: '{state['human_feedback']}'. Sending back to AI Writer...")
-        return "writer"
+    return "writer"
 
 workflow = StateGraph(State)
 
@@ -87,7 +84,7 @@ initial_state = {
     "is_approved": False
 }
 
-result = app.invoke(initial_state , config=config)
+app.invoke(initial_state , config=config)
 
 """Command(resume=...) sends the human answer back and the graph continues"""
 while True:
@@ -99,5 +96,5 @@ while True:
     print(f"[AI GENERATED DRAFT]:\n\n{current_draft}")
 
     feedback = input("\nType 'approve' to publish, OR type your feedback/changes:\n> ").strip()
-    result = app.invoke(Command(resume=feedback),config=config)
+    app.invoke(Command(resume=feedback),config=config)
     

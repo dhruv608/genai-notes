@@ -20,19 +20,18 @@ Some actions are risky: posting, paying, deleting.
 Two things do the work: one stops the graph, one restarts it.
 
 ```text
+"""interrupt() pauses the graph here and waits for a human"""
 def human_node(state:State)->dict:
     human_input= interrupt({
         "message":"please review the draft below",
         "draft":state["draft"]
     })
-    is_approved=human_input.strip().lower() in ["approve","approved","yes","y","ok"]
+    is_approved = human_input.strip().lower() == "approve"
 
     return {
         "human_feedback":human_input,
         "is_approved":is_approved
     }
-
-    result = app.invoke(Command(resume=feedback),config=config)
 ```
 
 > **A checkpointer is required.** The pause is saved in the state, so the graph needs `MemorySaver` and a `thread_id`, the same as in the Memory lesson. `interrupt` returns whatever the person sends with `Command(resume=...)`.
@@ -49,13 +48,7 @@ After the review, a conditional edge decides what happens next.
 def human_decision_gate(state:State)->str:
     if state["is_approved"]:
         return END
-    else:
-        print(f"\n Human requested changes: '{state['human_feedback']}'. Sending back to AI Writer...")
-        return "writer"
-
-workflow.add_edge(START,"writer")
-workflow.add_edge("writer","human_review")
-workflow.add_conditional_edges("human_review",human_decision_gate)
+    return "writer"
 ```
 
 > **The gate is a conditional edge.** Approved: `END`. Not approved: back to `writer`, which sees the feedback in the state.
@@ -67,16 +60,13 @@ workflow.add_conditional_edges("human_review",human_decision_gate)
 We run the graph, answer twice, and watch where it stops.
 
 ```text
-while True:
-    state_snapshot = app.get_state(config)
-
-    if not state_snapshot.next:
-        break
-    current_draft = state_snapshot.values.get("draft")
-    print(f"[AI GENERATED DRAFT]:\n\n{current_draft}")
-
-    feedback = input("\nType 'approve' to publish, OR type your feedback/changes:\n> ").strip()
-    result = app.invoke(Command(resume=feedback),config=config)
+state_snapshot = app.get_state(config)
+if not state_snapshot.next:      # nothing is waiting: the graph is finished
+    break
+...
+feedback = input("Type 'approve' to publish, OR type your feedback/changes:
+> ")
+app.invoke(Command(resume=feedback), config=config)
 ```
 
 ```text
@@ -91,7 +81,6 @@ of sleep do you get before an exam, and how does it affect your performance?
 Type 'approve' to publish, OR type your feedback/changes:
 > make it shorter
 
- Human requested changes: 'make it shorter'. Sending back to AI Writer...
 [AI GENERATED DRAFT]:
 
 Think you can cram the night before a test and still ace it? Think again.
