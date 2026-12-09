@@ -54,30 +54,6 @@ feedback = input("Type 'approve' to publish, OR type your feedback/changes:
 app.invoke(Command(resume=feedback), config=config)
 ```
 
-```text
-Enter LinkedIn Topic: Why sleep matters for students
-[AI GENERATED DRAFT]:
-
-Imagine acing your exams while feeling energized, not exhausted. The truth? Sleep is the secret sauce
-behind every top‑performing student. During those 7‑8 hours, the brain consolidates memory, sharpens
-focus, and repairs the mental fatigue that cramming creates. ...
-So next time you consider pulling an all‑night, remember: your brain is a rechargeable battery, and sleep
-is the charger. How will you prioritize rest to maximize your learning?
-
-Type 'approve' to publish, OR type your feedback/changes:
-> make it shorter
-[AI GENERATED DRAFT]:
-
-Imagine acing exams while feeling energized, not exhausted. The truth? Sleep is the secret sauce behind
-every top‑performing student. In 7‑8 hours, the brain consolidates memory, sharpens focus, and repairs
-the fatigue of cramming. ...
-So next time you consider pulling an all‑night, remember: your brain is a rechargeable battery and sleep
-is the charger. How will you prioritize rest to maximize your learning?
-
-Type 'approve' to publish, OR type your feedback/changes:
-> approve
-```
-
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/human-in-the-loop/).
 
 LangGraph docs
