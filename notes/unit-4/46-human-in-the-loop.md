@@ -9,29 +9,14 @@ Some actions are risky: posting, paying, deleting.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/human-in-the-loop/).
 
-## 2. The Idea: Pause, Ask, Resume
+## 2. Pause and Play: interrupt and Command
 
 > **Definition.** **Human-in-the-loop** means the graph stops at a chosen node, waits for a person, and continues with their answer.
 
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/human-in-the-loop/).
-
-## 3. interrupt and Command
-
-Two things do the work: one stops the graph, one restarts it.
-
 ```text
-"""interrupt() pauses the graph here and waits for a human"""
-def human_node(state:State)->dict:
-    human_input= interrupt({
-        "message":"please review the draft below",
-        "draft":state["draft"]
-    })
-    is_approved = human_input.strip().lower() == "approve"
+human_input = interrupt({"message": "please review the draft below", "draft": state["draft"]})   # pause
 
-    return {
-        "human_feedback":human_input,
-        "is_approved":is_approved
-    }
+app.invoke(Command(resume=feedback), config=config)   # play: the answer goes back in
 ```
 
 > **A checkpointer is required.** The pause is saved in the state, so the graph needs `MemorySaver` and a `thread_id`, the same as in the Memory lesson. `interrupt` returns whatever the person sends with `Command(resume=...)`.
@@ -40,7 +25,7 @@ def human_node(state:State)->dict:
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/human-in-the-loop/).
 
-## 4. The Gate: Approve or Revise
+## 3. The Gate: Approve or Revise
 
 After the review, a conditional edge decides what happens next.
 
@@ -55,7 +40,7 @@ def human_decision_gate(state:State)->str:
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/human-in-the-loop/).
 
-## 5. Run It: Pause, Feedback, Approve
+## 4. Run It: Pause, Feedback, Approve
 
 We run the graph, answer twice, and watch where it stops.
 
