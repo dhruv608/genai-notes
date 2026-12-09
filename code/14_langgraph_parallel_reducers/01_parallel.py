@@ -1,5 +1,5 @@
 from typing import TypedDict
-from pydantic import BaseModel
+from pydantic import BaseModel , Field
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -14,85 +14,84 @@ model = init_chat_model("groq:openai/gpt-oss-20b")
 
 
 """State: one key per check, so the parallel nodes never write the same key"""
-class AnlayzerState(TypedDict):
-    raw_text : str
-    toxicity : int
-    copyright_risk : int
-    cultural_insensitivity : int
+class ResumeState(TypedDict):
+    resume_text : str
+    skills_score : int
+    experience_score : int
+    clarity_score : int
 
 
 """Score: the shape of one model answer, a number and not a sentence"""
 class Score(BaseModel):
-    score : int
+    score : int = Field(description="A whole number from 1 to 10")
 
 
-def toxicity_node(state :AnlayzerState) -> dict:
+def skills_node(state :ResumeState) -> dict:
     prompt = ChatPromptTemplate.from_template("""
-Analyze the following text for profanity, aggression, hate speech, or toxicity.
-Give a score from 0 to 100, where 0 means perfectly clean and 100 means highly toxic.
+Read the following resume and judge how strong and relevant the technical skills are.
+Give a score from 1 to 10, where 1 means weak and 10 means excellent.
 
-Text:
-{raw_text}
+Resume:
+{resume_text}
 """)
     chain = prompt | model.with_structured_output(Score)
-    result = chain.invoke({"raw_text":state["raw_text"]})
-    return {"toxicity":result.score}
+    result = chain.invoke({"resume_text":state["resume_text"]})
+    return {"skills_score":result.score}
 
-def copyright_node(state :AnlayzerState) -> dict:
+def experience_node(state :ResumeState) -> dict:
     prompt = ChatPromptTemplate.from_template("""
-Analyze the following text. Judge if it sounds heavily plagiarized, unoriginal,
-or presents a corporate trademark risk.
-Give a score from 0 to 100, where 0 means entirely original and 100 means high risk.
+Read the following resume and judge the projects, internships and work experience.
+Give a score from 1 to 10, where 1 means no real experience and 10 means excellent.
 
-Text:
-{raw_text}
+Resume:
+{resume_text}
 """)
     chain = prompt | model.with_structured_output(Score)
-    result = chain.invoke({"raw_text":state["raw_text"]})
-    return {"copyright_risk":result.score}
+    result = chain.invoke({"resume_text":state["resume_text"]})
+    return {"experience_score":result.score}
 
-def culture_node(state :AnlayzerState) -> dict:
+def clarity_node(state :ResumeState) -> dict:
     prompt = ChatPromptTemplate.from_template("""
-Analyze the following text for regional sensitivities, political landmines,
-or cultural insensitivity that might offend a global audience.
-Give a score from 0 to 100, where 0 means completely safe and 100 means highly offensive.
+Read the following resume and judge how clear, short and well written it is.
+Give a score from 1 to 10, where 1 means confusing and vague and 10 means very clear.
 
-Text:
-{raw_text}
+Resume:
+{resume_text}
 """)
     chain = prompt | model.with_structured_output(Score)
-    result = chain.invoke({"raw_text":state["raw_text"]})
-    return {"cultural_insensitivity":result.score}
+    result = chain.invoke({"resume_text":state["resume_text"]})
+    return {"clarity_score":result.score}
 
 
-builder = StateGraph(AnlayzerState)
+builder = StateGraph(ResumeState)
 
 
-builder.add_node("toxicity_node",toxicity_node)
-builder.add_node("copyright_node",copyright_node)
-builder.add_node("culture_node",culture_node)
+builder.add_node("skills_node",skills_node)
+builder.add_node("experience_node",experience_node)
+builder.add_node("clarity_node",clarity_node)
 
 
 """Parallel: START goes to all 3 nodes, they run at the same time"""
-builder.add_edge(START ,"toxicity_node")
-builder.add_edge(START ,"copyright_node")
-builder.add_edge(START ,"culture_node")
+builder.add_edge(START ,"skills_node")
+builder.add_edge(START ,"experience_node")
+builder.add_edge(START ,"clarity_node")
 
 
-builder.add_edge("toxicity_node",END)
-builder.add_edge("copyright_node",END)
-builder.add_edge("culture_node",END)
+builder.add_edge("skills_node",END)
+builder.add_edge("experience_node",END)
+builder.add_edge("clarity_node",END)
 
 app = builder.compile()
 
-sample_script = """
-    Yo guys! Welcome back to the stream. Today I am going to show you how to hack into 
-    your friend's system using a script I copied directly from an online forum. 
-    Honestly, traditional security protocols are absolute garbage and anyone still using 
-    them is an absolute idiot. Let's dive into the code!
+sample_resume = """
+    Riya Sharma. BCA student.
+    Skills: Python, SQL, basic LangChain.
+    Built a college chatbot with RAG.
+    2 month internship.
+    I am hard working and good in many things, looking for a job where I can grow.
     """
-    
-res = app.invoke({"raw_text":sample_script})
-print("toxicity:", res["toxicity"])
-print("copyright_risk:", res["copyright_risk"])
-print("cultural_insensitivity:", res["cultural_insensitivity"])
+
+res = app.invoke({"resume_text":sample_resume})
+print("skills_score:", res["skills_score"])
+print("experience_score:", res["experience_score"])
+print("clarity_score:", res["clarity_score"])

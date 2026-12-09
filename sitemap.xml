@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://genai-notes.vercel.app/</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://genai-notes.vercel.app/syllabus/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://genai-notes.vercel.app/</loc><lastmod>2026-12-09</lastmod></url>
+<url><loc>https://genai-notes.vercel.app/syllabus/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://genai-notes.vercel.app/what-is-genai/</loc><lastmod>2026-11-14</lastmod></url>
 <url><loc>https://genai-notes.vercel.app/genai-in-action/</loc><lastmod>2026-11-14</lastmod></url>
 <url><loc>https://genai-notes.vercel.app/what-is-an-llm/</loc><lastmod>2026-11-14</lastmod></url>
@@ -44,7 +44,7 @@
 <url><loc>https://genai-notes.vercel.app/langgraph-fundamentals/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://genai-notes.vercel.app/sequential-workflow/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://genai-notes.vercel.app/conditional-edges/</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://genai-notes.vercel.app/parallel-workflow/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://genai-notes.vercel.app/parallel-workflow/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://genai-notes.vercel.app/memory-with-savers/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://genai-notes.vercel.app/conditional-rag/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://genai-notes.vercel.app/loop-workflow/</loc><lastmod>2026-12-07</lastmod></url>
