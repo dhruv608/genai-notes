@@ -3,19 +3,21 @@
 > Unit 4 · Workflows with LangGraph · Lesson 10  
 > 🌐 [Read this lesson on the site with all diagrams](https://genai-notes.vercel.app/loop-workflow/)
 
-## The Problem: One Try Is Not Enough
+## 1. The Problem: One Try Is Not Enough
 
-We want a LinkedIn post that follows five editorial rules. In the LangGraph docs, this shape is called **evaluator-optimizer**.
+One try is rarely enough, so we add a review step.
+
+> **This is a loop.** In the LangGraph docs, the same shape is called *evaluator-optimizer*.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/loop-workflow/).
 
-## The Idea: Reflection
+## 2. The Idea: Reflection
 
 > **Definition.** **Reflection** means one step writes, another step reviews, and the review is used to rewrite. The loop repeats until the work is good enough.
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/loop-workflow/).
 
-## The Writer and the Reviewer
+## 3. The Writer and the Reviewer
 
 Each node has one job, and its own temperature.
 
@@ -47,7 +49,7 @@ def reviewer_node(state:State)->dict:
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/loop-workflow/).
 
-## The Stop Rule
+## 4. The Stop Rule
 
 A loop must always know when to stop.
 
@@ -63,7 +65,7 @@ def quality_gate(state:State):
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/loop-workflow/).
 
-## Run It: Watch the Attempts
+## 5. Run It: Watch the Attempts
 
 We start with a topic, an empty draft and attempt 0.
 
@@ -94,9 +96,9 @@ res = app.invoke(initial_state)
 
 > 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/loop-workflow/).
 
-## Add Tools: The Writer Can Search
+## 6. Add Tools: A Loop Inside the Loop
 
-Some topics need fresh facts. We give the writer a search tool.
+The writer can now search the web, so one loop sits inside the other.
 
 ```text
 search_tool = TavilySearch(max_results = 3)
@@ -111,12 +113,6 @@ def should_use_tool(state:State):
         return "tools"
     return "extract_draft"
 ```
-
-> 🖼️ Interactive diagram. [View it on the site](https://genai-notes.vercel.app/loop-workflow/).
-
-## Two Loops in One Graph
-
-The new graph has a tool loop inside the review loop.
 
 ```text
 graph = StateGraph(State)
