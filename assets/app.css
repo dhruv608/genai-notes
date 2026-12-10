@@ -1215,10 +1215,11 @@
   .srow.slot { border: 2px dashed #c9583a; background: #fdf1ec; } .srow.slot .role { background: #f3d2c4; color: #8a3a24; }
   .srow.exp { background: #eef7f7; border-color: #9fcfce; } .srow.exp .role { background: #9fcfce; color: #0e3b3a; }
   @media (max-width: 900px) { .cmp { grid-template-columns: 1fr; } }
-  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 28px auto 0; max-width: 1150px; }
-  .pn button { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; text-align: left; cursor: pointer; }
-  .pn button:hover { border-color: var(--acc); }
+  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 28px auto 0; max-width: 1520px; }
+  .pn button, .pn a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; text-align: left; cursor: pointer; color: inherit; text-decoration: none; font: inherit; }
+  .pn button:hover, .pn a:hover { border-color: var(--acc); }
   .pn .nx { text-align: right; grid-column: 2; }
+  @media (max-width: 560px) { .pn { grid-template-columns: 1fr; } .pn .nx { grid-column: 1; } }
   .pn small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--soft); }
   .pn b { display: block; font-size: 15px; margin-top: 3px; }
 

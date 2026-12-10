@@ -64,6 +64,17 @@ function reading(html, toc) {
   return `<div class="read solo"><article class="art" id="art">${html}</article>${tocHtml}</div>`;
 }
 
+/* Previous / Next buttons at the end of a lesson (links on the separate pages, buttons in the single-file workspace) */
+function pager(id) {
+  const i = order.indexOf(id), prev = L[order[i - 1]], next = L[order[i + 1]];
+  if (!prev && !next) return "";
+  const el = (x, cls, label) => {
+    const inner = `<small>${label}</small><b>${esc(x.short)}</b>`;
+    return PAGE ? `<a class="${cls}" href="${urlOf(x.id)}" data-go="${x.id}">${inner}</a>` : `<button class="${cls}" data-go="${x.id}">${inner}</button>`;
+  };
+  return `<div class="pn">` + (prev ? el(prev, "pv", "← Previous") : "") + (next ? el(next, "nx", "Next →") : "") + `</div>`;
+}
+
 function startParticles(cv) {
   if (!cv) return;
   const ctx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -137,18 +148,14 @@ function render() {
     tabs.length > 1 ? tabs.map(([k, n]) => `<button class="${state.tab === k ? "on" : ""}" data-tab="${k}">${n}</button>`).join("") : "");
 
   if (state.tab === "read") {
-    const i = order.indexOf(l.id), prev = L[order[i - 1]], next = L[order[i + 1]];
-    view.innerHTML = reading(l.html, l.toc);
+    view.innerHTML = reading(l.html, l.toc) + pager(l.id);
     watchToc();
     renderMath();
     drawDiagrams();
   } else if (state.tab === "slides") {
-    const i = order.indexOf(l.id), prev = L[order[i - 1]], next = L[order[i + 1]];
     const cards = `<div class="slbar"><span>${l.slideCount} slides</span><button class="btn" id="present">Present ▶</button></div><div class="slcards">` +
       Array.from({ length: l.slideCount }, (_, k) => `<div class="slcard"><iframe loading="lazy" tabindex="-1" src="${l.slides}?embed#${k + 1}" title="slide ${k + 1}"></iframe></div>`).join("") + `</div>`;
-    view.innerHTML = reading(cards, []) + `<div class="pn">` +
-      (prev ? `<button data-go="${prev.id}"><small>← Previous</small><b>${esc(prev.short)}</b></button>` : "") +
-      (next ? `<button class="nx" data-go="${next.id}"><small>Next →</small><b>${esc(next.short)}</b></button>` : "") + `</div>`;
+    view.innerHTML = reading(cards, []) + pager(l.id);
     $("present").onclick = presentFs;
   } else if (state.tab === "code") {
     const i = Math.min(state.file, l.code.length - 1), f = l.code[i];
