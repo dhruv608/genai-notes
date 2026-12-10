@@ -19,7 +19,7 @@ human_input = interrupt(state["draft"])                        # pause: the draf
 res = app.invoke(Command(resume=feedback), config=config)      # play: the answer goes back in
 ```
 
-> **A checkpointer is required.** The pause is saved in the state, so the graph needs `MemorySaver` and a `thread_id`, the same as in the Memory lesson. `interrupt` returns whatever the person sends with `Command(resume=...)`.
+> **Why does it need a saver?** When `interrupt()` stops the graph, `invoke` finishes and gives control back to your code. So something must remember where the graph stopped and what the state was. That is a checkpoint, and `MemorySaver` stores it.**It is a bookmark.** `interrupt` closes the book, the saver keeps the bookmark, and `Command(resume=...)` opens the book at the bookmark.**How it finds it.** The `thread_id` in `config` says which bookmark to use.**How long it lasts.** `MemorySaver` lives in RAM, so it works while the program runs. A real saver (SQLite, Postgres) keeps it in a database, so the person can answer hours later.
 
 > **Careful: the node runs again.** When the graph resumes, the paused node starts again from its first line. So anything before `interrupt()` in that node runs twice. Put actions like sending an email or posting after the pause, or in a later node.
 

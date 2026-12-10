@@ -27,13 +27,15 @@ class ReviewerFeedback(BaseModel):
 
 
 writer_prompt = ChatPromptTemplate.from_template("""
-You are a LinkedIn copywriter. Write a post of about 150 words on this topic: {topic}
-It needs a strong first line and a question at the end. No hashtags.
+You are a LinkedIn copywriter. Write a post of about 150 words with a strong first line and a question at the end. No hashtags.
 
-Previous draft: {draft}
-Feedback: {reviewer_feedback}
+Topic: {topic}
 
-If there is no feedback, write a fresh post. Otherwise rewrite the draft to fix the feedback.
+Previous draft (empty on the first try): {draft}
+Feedback from the reviewer (empty on the first try): {reviewer_feedback}
+
+If the feedback is empty, write a new post on the topic.
+If there is feedback, rewrite the previous draft and apply the feedback.
 """)
 
 reviewer_prompt = ChatPromptTemplate.from_template("""
