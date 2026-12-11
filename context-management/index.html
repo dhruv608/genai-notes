@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context Management – AI Engineering | Generative AI Notes</title>
+<meta name="description" content="The model has no memory . On every call it reads only the text you send. A chat feels continuous because your code sends the old messages again each time.">
+<link rel="canonical" href="https://genai-notes.vercel.app/context-management/">
+<meta name="theme-color" content="#0e3b3a">
+<meta name="author" content="Dhruv Narang">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Generative AI Notes">
+<meta property="og:title" content="Context Management – AI Engineering | Generative AI Notes">
+<meta property="og:description" content="The model has no memory . On every call it reads only the text you send. A chat feels continuous because your code sends the old messages again each time.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://genai-notes.vercel.app/context-management/">
+<meta property="og:image" content="https://genai-notes.vercel.app/og/context-management.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Context Management – AI Engineering | Generative AI Notes">
+<meta name="twitter:description" content="The model has no memory . On every call it reads only the text you send. A chat feels continuous because your code sends the old messages again each time.">
+<meta name="twitter:image" content="https://genai-notes.vercel.app/og/context-management.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://genai-notes.vercel.app/context-management/#article", "headline": "Context Management", "description": "The model has no memory . On every call it reads only the text you send. A chat feels continuous because your code sends the old messages again each time.", "url": "https://genai-notes.vercel.app/context-management/", "mainEntityOfPage": "https://genai-notes.vercel.app/context-management/", "image": "https://genai-notes.vercel.app/og/context-management.jpg", "inLanguage": "en", "author": {"@type": "Person", "name": "Dhruv Narang", "url": "https://genai-notes.vercel.app/", "sameAs": ["https://github.com/dhruv608", "https://www.linkedin.com/in/dhruvnarang608"]}, "publisher": {"@type": "Person", "name": "Dhruv Narang", "url": "https://genai-notes.vercel.app/", "sameAs": ["https://github.com/dhruv608", "https://www.linkedin.com/in/dhruvnarang608"]}, "isPartOf": {"@id": "https://genai-notes.vercel.app/#site"}, "articleSection": "Must Read", "dateModified": "2026-12-11"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://genai-notes.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Syllabus", "item": "https://genai-notes.vercel.app/syllabus/"}, {"@type": "ListItem", "position": 3, "name": "Context Management", "item": "https://genai-notes.vercel.app/context-management/"}]}, {"@type": "WebSite", "@id": "https://genai-notes.vercel.app/#site", "name": "Generative AI Notes", "url": "https://genai-notes.vercel.app/", "inLanguage": "en", "author": {"@type": "Person", "name": "Dhruv Narang", "url": "https://genai-notes.vercel.app/", "sameAs": ["https://github.com/dhruv608", "https://www.linkedin.com/in/dhruvnarang608"]}}]}</script>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="../assets/app.css?v=44439095">
+</head>
+<body>
+
+<aside>
+  <div class="brand">
+    <svg class="blogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="bt"><div class="bn">Generative AI</div><p>by Dhruv Narang</p></div>
+    <button class="rb" data-side title="Collapse sidebar (S)">«</button>
+  </div>
+  <div class="rail">
+    <button class="rb" data-side title="Open sidebar (S)">☰</button>
+    <button class="rb" data-go="home" title="Home">⌂</button>
+  </div>
+  <div class="search"><input id="q" placeholder="Search all notes…" autocomplete="off"></div>
+  <div class="hits" id="hits" hidden></div>
+  <nav id="nav"><a class="item" href="../" data-go="home"><span class="ic">⌂</span>Home</a><a class="item" href="../syllabus/" data-go="syllabus"><span class="ic">≡</span>Syllabus</a><div class="unit"><button class="uhead" data-unit="Unit 1"><span class="chev">▼</span><span><span class="ul">Unit 1</span><span class="un">Start Here: GenAI Basics</span></span></button><div class="ulist"><a class="item" href="../what-is-genai/" data-go="n02_1"><span>What is GenAI?</span></a><a class="item" href="../genai-in-action/" data-go="n02_2"><span>GenAI in Action</span></a><a class="item" href="../what-is-an-llm/" data-go="n03_1"><span>What is an LLM?</span></a><a class="item" href="../prompt-to-response/" data-go="n03_2"><span>Prompt to Response</span></a><a class="item" href="../virtual-environment-uv/" data-go="n05"><span>Virtual Environment &amp; uv</span></a><a class="item" href="../api-keys-and-limits/" data-go="n35"><span>API Keys and Limits</span></a><a class="item" href="../calling-your-first-llm/" data-go="n04_1"><span>Calling Your First LLM</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 2"><span class="chev">▼</span><span><span class="ul">Unit 2</span><span class="un">Build with LangChain</span></span></button><div class="ulist"><a class="item" href="../whats-the-issue/" data-go="n04_2"><span>What&#x27;s the Issue?</span></a><a class="item" href="../what-is-langchain/" data-go="n06_1"><span>What is LangChain?</span></a><a class="item" href="../your-first-langchain-call/" data-go="n06_2"><span>Your First LangChain Call</span></a><a class="item" href="../temperature-max-tokens/" data-go="n04_3"><span>Temperature &amp; Max Tokens</span></a><a class="item" href="../what-is-a-prompt/" data-go="n07_1"><span>What is a Prompt?</span></a><a class="item" href="../writing-messages/" data-go="n07_2"><span>Writing Messages</span></a><a class="item" href="../prompt-templates/" data-go="n07_3"><span>Prompt Templates</span></a><a class="item" href="../your-first-chatbot/" data-go="n36"><span>Your First Chatbot</span></a><a class="item" href="../chat-history/" data-go="n10"><span>Chat History</span></a><a class="item" href="../output-parsers/" data-go="n11_1"><span>Output Parsers</span></a><a class="item" href="../structured-output/" data-go="n11_2"><span>Structured Output</span></a><a class="item" href="../the-story-of-chains/" data-go="n12_1"><span>The Story of Chains</span></a><a class="item" href="../pipe-runnables/" data-go="n12_2"><span>Pipe &amp; Runnables</span></a><a class="item" href="../common-runnables/" data-go="n13"><span>Common Runnables</span></a><a class="item" href="../why-tools/" data-go="n15_1"><span>Why Tools?</span></a><a class="item" href="../tool-calling-in-code/" data-go="n15_2"><span>Tool Calling in Code</span></a><a class="item" href="../crypto-price-project/" data-go="n37"><span>Crypto Price Project</span></a><a class="item" href="../web-search-with-tavily/" data-go="n15_3"><span>Web Search with Tavily</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 3"><span class="chev">▼</span><span><span class="ul">Unit 3</span><span class="un">Chat with Your Data (RAG)</span></span></button><div class="ulist"><a class="item" href="../what-is-rag/" data-go="n34"><span>What is RAG?</span></a><a class="item" href="../what-is-an-embedding-vector/" data-go="n19_1"><span>What Is an Embedding Vector?</span></a><a class="item" href="../from-chunk-to-vector/" data-go="n19_2"><span>From Chunk to Vector</span></a><a class="item" href="../store-and-search/" data-go="n20_1"><span>Store and Search</span></a><a class="item" href="../measuring-similarity/" data-go="n20_2"><span>Measuring Similarity</span></a><a class="item" href="../fast-search-ann/" data-go="n20_3"><span>Fast Search (ANN)</span></a><a class="item" href="../document-loaders/" data-go="n16"><span>Document Loaders</span></a><a class="item" href="../web-loaders/" data-go="n17"><span>Web Loaders</span></a><a class="item" href="../text-chunking/" data-go="n18"><span>Text Chunking</span></a><a class="item" href="../build-a-rag-app/" data-go="n21"><span>Build a RAG App</span></a><a class="item" href="../free-rag-with-hugging-face/" data-go="n22"><span>Free RAG with Hugging Face</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 4"><span class="chev">▼</span><span><span class="ul">Unit 4</span><span class="un">Workflows with LangGraph</span></span></button><div class="ulist"><a class="item" href="../problems-langgraph-solves/" data-go="n23_1"><span>Problems LangGraph Solves</span></a><a class="item" href="../what-is-langgraph/" data-go="n23_2"><span>What Is LangGraph?</span></a><a class="item" href="../types-of-workflows/" data-go="n23_3"><span>Types of Workflows</span></a><a class="item" href="../langgraph-fundamentals/" data-go="n25"><span>LangGraph Fundamentals</span></a><a class="item" href="../sequential-workflow/" data-go="n27"><span>Sequential Workflow</span></a><a class="item" href="../conditional-edges/" data-go="n26"><span>Conditional Edges</span></a><a class="item" href="../parallel-workflow/" data-go="n28"><span>Parallel Workflow</span></a><a class="item" href="../memory-in-langgraph/" data-go="n30"><span>Memory in LangGraph</span></a><a class="item" href="../loop-workflow/" data-go="n29"><span>Loop Workflow</span></a><a class="item" href="../human-in-the-loop/" data-go="n31"><span>Human-in-the-Loop</span></a><a class="item" href="../conditional-rag/" data-go="n32"><span>Conditional RAG</span></a></div></div><div class="unit"><button class="uhead" data-unit="Extra"><span class="chev">▼</span><span><span class="ul">Extra</span><span class="un">Must Read</span></span></button><div class="ulist"><a class="item" href="../what-is-a-harness/" data-go="n42"><span>What Is a Harness?</span></a><a class="item on" href="../context-management/" data-go="n43"><span>Context Management</span></a><a class="item" href="../hallucination/" data-go="n47"><span>Hallucination</span></a><a class="item" href="../evals/" data-go="n49"><span>Evals</span></a><a class="item" href="../mcp/" data-go="n50"><span>MCP</span></a></div></div></nav>
+  <a class="sgh" href="https://github.com/dhruv608/genai-notes" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub<small>All code and notes</small></span></a>
+</aside>
+
+<main>
+  <div id="mhead"><button id="mbtn2" aria-label="Open menu">☰</button><svg class="mlogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="mbt"><b>Generative AI</b><small>by Dhruv Narang</small></div></div>
+  <header class="top" id="head">
+    <div class="hmid"><div class="crumb" id="crumb">Extra · 2 of 5</div><h1 class="htitle" id="title">Context Management</h1></div>
+    <div class="seg" id="tabs"></div>
+    <a class="gh" href="https://github.com/dhruv608/genai-notes" target="_blank" rel="noopener" title="Get the code on GitHub" aria-label="Get the code on GitHub"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>Code on GitHub</span></a>
+    <button class="sq" id="share" title="Share this lesson" aria-label="Share this lesson"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>
+    <button class="sq" id="big" title="Bigger text (A)">Aa</button>
+    <button class="sq" id="focus" title="Full screen reading (F) · Esc to exit">⛶</button>
+  </header>
+  <div class="view" id="view"><div class="read solo"><article class="art" id="art"><h2 class="c1" id="the-problem">The Problem</h2>
+<p>The model has <strong>no memory</strong>. On every call it reads only the text you send. A chat feels continuous because your code sends the old messages again each time.</p>
+<p>Every model also has a size limit, the <strong>context window</strong>, measured in <strong>tokens</strong>. A token is a small piece of a word. Roughly, 1,000 tokens is about 750 English words.</p>
+<p>Three things grow with the prompt:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Grows</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size</td>
+<td>It can hit the window limit</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>You pay for every token you send, on every call</td>
+</tr>
+<tr>
+<td>Waiting time</td>
+<td>A longer prompt takes longer to process</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 class="c2" id="the-idea">The Idea</h2>
+<blockquote class="def"><span class="deflab">Definition</span>
+<p><strong>Context</strong> is everything the model sees on one call. <strong>Context management</strong> is choosing what goes in: what to keep, what to shorten and what to leave out.</p>
+</blockquote>
+<p>More context is not better. <strong>The right context</strong> is better.</p>
+<hr />
+<h2 class="c3" id="what-fills-the-context">What Fills the Context</h2>
+<p>Take the budget chatbot answering one question. All token numbers in this note are <strong>made-up round numbers</strong> to show the idea.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Example size</th>
+<th>Changes each call?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System prompt and rules</td>
+<td>300 tokens</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Tool descriptions</td>
+<td>400 tokens</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Chat history</td>
+<td>0 to thousands</td>
+<td>Grows</td>
+</tr>
+<tr>
+<td>Retrieved chunks (top 6)</td>
+<td>1,500 tokens</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>The new question</td>
+<td>30 tokens</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>At turn 1 the prompt is about 2,200 tokens. About 700 of it is <strong>fixed</strong>. Remember this split, it matters for caching later.</p>
+<hr />
+<h2 class="c4" id="watch-it-grow">Watch It Grow</h2>
+<p>Each turn adds a question (30 tokens) and an answer (200 tokens), and the pair is resent forever.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Turn</th>
+<th>History sent</th>
+<th>Whole prompt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>about 2,200</td>
+</tr>
+<tr>
+<td>10</td>
+<td>about 2,000</td>
+<td>about 4,200</td>
+</tr>
+<tr>
+<td>40</td>
+<td>about 9,000</td>
+<td>about 11,200</td>
+</tr>
+<tr>
+<td>100</td>
+<td>about 23,000</td>
+<td>about 25,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>You do not pay for turn 40's history once. You pay for it <strong>again on every later turn</strong>. A long chat becomes expensive very fast.</p>
+<hr />
+<h2 class="c5" id="four-ways-to-manage-history">Four Ways to Manage History</h2>
+<h3 id="1-trim-keep-the-last-n-messages">1. Trim: keep the last N messages</h3>
+<ul>
+<li><strong>Before (turn 40):</strong> 40 pairs, about 9,000 tokens.</li>
+<li><strong>After:</strong> the last 6 messages, about 700 tokens.</li>
+<li><strong>Gain:</strong> the size stops growing.</li>
+<li><strong>Loss:</strong> the bot forgets what you said at turn 3, such as "I file under the old regime".</li>
+<li><strong>Use when:</strong> chats are short and old facts rarely matter.</li>
+<li>In LangChain this idea is <code>trim_messages</code>.</li>
+</ul>
+<h3 id="2-summarize">2. Summarize</h3>
+<ul>
+<li><strong>Before:</strong> messages 1 to 34, about 7,500 tokens.</li>
+<li><strong>After:</strong> a 150-token summary, such as "Salaried user, old regime, asked about capital gains and the fiscal deficit", plus messages 35 to 40 in full.</li>
+<li><strong>Gain:</strong> the important facts survive at a small size.</li>
+<li><strong>Loss:</strong> the summary can drop a detail, and it costs one extra model call.</li>
+<li><strong>Tip:</strong> summarize every 10 turns, not every turn, so the summary does not drift.</li>
+</ul>
+<h3 id="3-retrieve-long-term-memory">3. Retrieve: long-term memory</h3>
+<ul>
+<li>Save old messages in a vector store.</li>
+<li>For a new question, search that store and add only the few related old messages.</li>
+<li><strong>Before:</strong> all 40 turns. <strong>After:</strong> the last 4 turns plus the 3 most related old ones.</li>
+<li><strong>Use when:</strong> chats run for weeks, like a personal assistant.</li>
+<li>This is RAG, over the chat instead of over PDFs.</li>
+</ul>
+<h3 id="4-keep-a-small-profile">4. Keep a small profile</h3>
+<ul>
+<li>Pull stable facts ("old regime", "salary band") into a short note that is always sent.</li>
+<li><strong>Gain:</strong> the bot never forgets the facts that matter, at a tiny size.</li>
+<li><strong>Loss:</strong> you must decide how facts are found and kept correct.</li>
+</ul>
+<p><strong>Combine them.</strong> A good chatbot sends: rules, a short profile, a summary of old chat, the last few messages, the retrieved chunks and the question.</p>
+<hr />
+<h2 class="c1" id="tool-results-grow-the-context-too">Tool Results Grow the Context Too</h2>
+<p>Agents add <strong>tool results</strong>, not only chat messages. Example: "Compare this year's fiscal deficit target with last year's."</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Added to the context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First search returns 6 chunks</td>
+<td>1,500 tokens</td>
+</tr>
+<tr>
+<td>Second search returns 6 more</td>
+<td>1,500 tokens</td>
+</tr>
+<tr>
+<td>Third search</td>
+<td>1,500 tokens</td>
+</tr>
+</tbody>
+</table></div>
+<p>After three searches the agent carries about 4,500 tokens of chunk text.</p>
+<p>What to do:</p>
+<ul>
+<li>Keep <strong>only the useful part</strong> of a result.</li>
+<li><strong>Drop old results</strong> once the model has used them.</li>
+<li><strong>Limit the number of steps.</strong></li>
+<li>Keep results in a clear shape (source, page, text), so they are easy to shorten.</li>
+</ul>
+<hr />
+<h2 class="c2" id="the-order-inside-the-prompt">The Order Inside the Prompt</h2>
+<p>Models tend to pay most attention to the <strong>start and the end</strong> of a long prompt, and less to the middle.</p>
+<ol>
+<li>Rules and role at the start.</li>
+<li>Background material in the middle.</li>
+<li>The question and the instruction ("answer only from the context, show the page") at the end.</li>
+</ol>
+<p>If the most relevant chunk is buried in the middle of six, put it first or last.</p>
+<hr />
+<h2 class="c3" id="prompt-caching">Prompt Caching</h2>
+<p>Many calls share the same beginning. In our example, the first 700 tokens (rules and tools) are <strong>identical on every call</strong>.</p>
+<blockquote class="def"><span class="deflab">Definition</span>
+<p><strong>Prompt caching</strong> lets the provider reuse its work on a repeated beginning of the prompt, so those calls are <strong>cheaper and faster</strong>.</p>
+</blockquote>
+<p><strong>The rule:</strong> it works only on a <strong>matching beginning</strong>. The cache stops at the first thing that differs.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[rules][tools][history][chunks][question]</code></td>
+<td>The fixed start is reused every call</td>
+</tr>
+<tr>
+<td><code>[question][rules][tools][chunks]</code></td>
+<td>The start changes first, so nothing can be reused</td>
+</tr>
+<tr>
+<td>The current time as the first line of the system prompt</td>
+<td>It changes every second, so the start never matches. Move it to the end</td>
+</tr>
+</tbody>
+</table></div>
+<p>Providers handle caching differently. Some do it automatically for long prompts and others need you to mark the part. Lifetime, minimum length and price also differ and change over time, so check your provider's current docs.</p>
+<p><strong>Caching is not memory.</strong> Memory changes what the model sees. Caching only makes the same input cheaper. It does <strong>not</strong> change the answer.</p>
+<hr />
+<h2 class="c4" id="where-caching-and-trimming-fight">Where Caching and Trimming Fight</h2>
+<p>Trimming and summarizing change the early part of the prompt, and that breaks a cached beginning.</p>
+<ul>
+<li>Keep the fixed block (rules, tools) <strong>first and untouched</strong>.</li>
+<li>Trim or summarize in <strong>steps</strong> (every 10 turns), not on every turn.</li>
+<li>Add new content at the <strong>end</strong>.</li>
+</ul>
+<hr />
+<h2 class="c5" id="put-it-together">Put It Together</h2>
+<div class="hl"><pre><span></span><code>1. System rules          (fixed, cached)
+2. Tool descriptions     (fixed, cached)
+3. Short user profile    (rarely changes)
+4. Summary of old chat   (updated every ~10 turns)
+5. Last 6 messages
+6. Retrieved chunks      (new each question)
+7. The question + "answer only from the context, show the page"
+</code></pre></div>
+
+<hr />
+<h2 class="c1" id="common-confusion">Common Confusion</h2>
+<ul>
+<li><strong>"<code>MemorySaver</code> solves this."</strong> It only <strong>saves</strong> the chat. You still choose what is <strong>sent</strong>.</li>
+<li><strong>"A bigger context window removes the problem."</strong> Cost, speed and distraction remain.</li>
+<li><strong>"Is this the same as RAG?"</strong> RAG is one tool for it: search for the useful pieces instead of pasting everything.</li>
+<li><strong>"Does caching change the answer?"</strong> No. Same input, cheaper and faster.</li>
+<li><strong>"Summarize on every turn to be safe."</strong> That makes the summary drift and breaks the cache. Do it every few turns.</li>
+</ul>
+<hr />
+<h2 class="c2" id="check-yourself">Check Yourself</h2>
+<ol>
+<li>At turn 100 the prompt is 25,000 tokens. Name two ways to cut it while keeping the user's background.</li>
+<li>You put "Current time: ..." as the first line of the system prompt. What happens to caching?</li>
+<li>The agent's third search adds 1,500 tokens. Give one fix.</li>
+</ol>
+<p><strong>Answers:</strong> (1) A summary plus the last messages, or a profile plus retrieval. (2) The beginning changes every call, so the cache never matches. Move it to the end. (3) Keep only the useful part of each result, drop old results, or limit the steps.</p>
+<hr /></article></div><div class="pn"><a class="pv" href="../what-is-a-harness/" data-go="n42"><small>← Previous</small><b>What Is a Harness?</b></a><a class="nx" href="../hallucination/" data-go="n47"><small>Next →</small><b>Hallucination</b></a></div></div>
+</main>
+<button id="mbtn" aria-label="Open menu">☰</button>
+<div id="scrim"></div>
+
+<script id="ktx" src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" async></script>
+<script id="mmd" src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js" async></script>
+<script src="../assets/nav.js?v=8bc574a7"></script>
+<script>window.PAGE = {"id": "n43", "root": "../", "lesson": {"id": "n43", "title": "Context Management", "short": "Context Management", "unit": "Extra", "unitName": "Must Read", "pos": 2, "of": 5, "sub": "", "info": "", "html": "<h2 class=\"c1\" id=\"the-problem\">The Problem<\/h2>\n<p>The model has <strong>no memory<\/strong>. On every call it reads only the text you send. A chat feels continuous because your code sends the old messages again each time.<\/p>\n<p>Every model also has a size limit, the <strong>context window<\/strong>, measured in <strong>tokens<\/strong>. A token is a small piece of a word. Roughly, 1,000 tokens is about 750 English words.<\/p>\n<p>Three things grow with the prompt:<\/p>\n<div class=\"tbl\"><table>\n<thead>\n<tr>\n<th>Grows<\/th>\n<th>Why it matters<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Size<\/td>\n<td>It can hit the window limit<\/td>\n<\/tr>\n<tr>\n<td>Cost<\/td>\n<td>You pay for every token you send, on every call<\/td>\n<\/tr>\n<tr>\n<td>Waiting time<\/td>\n<td>A longer prompt takes longer to process<\/td>\n<\/tr>\n<\/tbody>\n<\/table><\/div>\n<hr />\n<h2 class=\"c2\" id=\"the-idea\">The Idea<\/h2>\n<blockquote class=\"def\"><span class=\"deflab\">Definition<\/span>\n<p><strong>Context<\/strong> is everything the model sees on one call. <strong>Context management<\/strong> is choosing what goes in: what to keep, what to shorten and what to leave out.<\/p>\n<\/blockquote>\n<p>More context is not better. <strong>The right context<\/strong> is better.<\/p>\n<hr />\n<h2 class=\"c3\" id=\"what-fills-the-context\">What Fills the Context<\/h2>\n<p>Take the budget chatbot answering one question. All token numbers in this note are <strong>made-up round numbers<\/strong> to show the idea.<\/p>\n<div class=\"tbl\"><table>\n<thead>\n<tr>\n<th>Piece<\/th>\n<th>Example size<\/th>\n<th>Changes each call?<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>System prompt and rules<\/td>\n<td>300 tokens<\/td>\n<td>No<\/td>\n<\/tr>\n<tr>\n<td>Tool descriptions<\/td>\n<td>400 tokens<\/td>\n<td>No<\/td>\n<\/tr>\n<tr>\n<td>Chat history<\/td>\n<td>0 to thousands<\/td>\n<td>Grows<\/td>\n<\/tr>\n<tr>\n<td>Retrieved chunks (top 6)<\/td>\n<td>1,500 tokens<\/td>\n<td>Yes<\/td>\n<\/tr>\n<tr>\n<td>The new question<\/td>\n<td>30 tokens<\/td>\n<td>Yes<\/td>\n<\/tr>\n<\/tbody>\n<\/table><\/div>\n<p>At turn 1 the prompt is about 2,200 tokens. About 700 of it is <strong>fixed<\/strong>. Remember this split, it matters for caching later.<\/p>\n<hr />\n<h2 class=\"c4\" id=\"watch-it-grow\">Watch It Grow<\/h2>\n<p>Each turn adds a question (30 tokens) and an answer (200 tokens), and the pair is resent forever.<\/p>\n<div class=\"tbl\"><table>\n<thead>\n<tr>\n<th>Turn<\/th>\n<th>History sent<\/th>\n<th>Whole prompt<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>1<\/td>\n<td>0<\/td>\n<td>about 2,200<\/td>\n<\/tr>\n<tr>\n<td>10<\/td>\n<td>about 2,000<\/td>\n<td>about 4,200<\/td>\n<\/tr>\n<tr>\n<td>40<\/td>\n<td>about 9,000<\/td>\n<td>about 11,200<\/td>\n<\/tr>\n<tr>\n<td>100<\/td>\n<td>about 23,000<\/td>\n<td>about 25,000<\/td>\n<\/tr>\n<\/tbody>\n<\/table><\/div>\n<p>You do not pay for turn 40's history once. You pay for it <strong>again on every later turn<\/strong>. A long chat becomes expensive very fast.<\/p>\n<hr />\n<h2 class=\"c5\" id=\"four-ways-to-manage-history\">Four Ways to Manage History<\/h2>\n<h3 id=\"1-trim-keep-the-last-n-messages\">1. Trim: keep the last N messages<\/h3>\n<ul>\n<li><strong>Before (turn 40):<\/strong> 40 pairs, about 9,000 tokens.<\/li>\n<li><strong>After:<\/strong> the last 6 messages, about 700 tokens.<\/li>\n<li><strong>Gain:<\/strong> the size stops growing.<\/li>\n<li><strong>Loss:<\/strong> the bot forgets what you said at turn 3, such as \"I file under the old regime\".<\/li>\n<li><strong>Use when:<\/strong> chats are short and old facts rarely matter.<\/li>\n<li>In LangChain this idea is <code>trim_messages<\/code>.<\/li>\n<\/ul>\n<h3 id=\"2-summarize\">2. Summarize<\/h3>\n<ul>\n<li><strong>Before:<\/strong> messages 1 to 34, about 7,500 tokens.<\/li>\n<li><strong>After:<\/strong> a 150-token summary, such as \"Salaried user, old regime, asked about capital gains and the fiscal deficit\", plus messages 35 to 40 in full.<\/li>\n<li><strong>Gain:<\/strong> the important facts survive at a small size.<\/li>\n<li><strong>Loss:<\/strong> the summary can drop a detail, and it costs one extra model call.<\/li>\n<li><strong>Tip:<\/strong> summarize every 10 turns, not every turn, so the summary does not drift.<\/li>\n<\/ul>\n<h3 id=\"3-retrieve-long-term-memory\">3. Retrieve: long-term memory<\/h3>\n<ul>\n<li>Save old messages in a vector store.<\/li>\n<li>For a new question, search that store and add only the few related old messages.<\/li>\n<li><strong>Before:<\/strong> all 40 turns. <strong>After:<\/strong> the last 4 turns plus the 3 most related old ones.<\/li>\n<li><strong>Use when:<\/strong> chats run for weeks, like a personal assistant.<\/li>\n<li>This is RAG, over the chat instead of over PDFs.<\/li>\n<\/ul>\n<h3 id=\"4-keep-a-small-profile\">4. Keep a small profile<\/h3>\n<ul>\n<li>Pull stable facts (\"old regime\", \"salary band\") into a short note that is always sent.<\/li>\n<li><strong>Gain:<\/strong> the bot never forgets the facts that matter, at a tiny size.<\/li>\n<li><strong>Loss:<\/strong> you must decide how facts are found and kept correct.<\/li>\n<\/ul>\n<p><strong>Combine them.<\/strong> A good chatbot sends: rules, a short profile, a summary of old chat, the last few messages, the retrieved chunks and the question.<\/p>\n<hr />\n<h2 class=\"c1\" id=\"tool-results-grow-the-context-too\">Tool Results Grow the Context Too<\/h2>\n<p>Agents add <strong>tool results<\/strong>, not only chat messages. Example: \"Compare this year's fiscal deficit target with last year's.\"<\/p>\n<div class=\"tbl\"><table>\n<thead>\n<tr>\n<th>Step<\/th>\n<th>Added to the context<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>First search returns 6 chunks<\/td>\n<td>1,500 tokens<\/td>\n<\/tr>\n<tr>\n<td>Second search returns 6 more<\/td>\n<td>1,500 tokens<\/td>\n<\/tr>\n<tr>\n<td>Third search<\/td>\n<td>1,500 tokens<\/td>\n<\/tr>\n<\/tbody>\n<\/table><\/div>\n<p>After three searches the agent carries about 4,500 tokens of chunk text.<\/p>\n<p>What to do:<\/p>\n<ul>\n<li>Keep <strong>only the useful part<\/strong> of a result.<\/li>\n<li><strong>Drop old results<\/strong> once the model has used them.<\/li>\n<li><strong>Limit the number of steps.<\/strong><\/li>\n<li>Keep results in a clear shape (source, page, text), so they are easy to shorten.<\/li>\n<\/ul>\n<hr />\n<h2 class=\"c2\" id=\"the-order-inside-the-prompt\">The Order Inside the Prompt<\/h2>\n<p>Models tend to pay most attention to the <strong>start and the end<\/strong> of a long prompt, and less to the middle.<\/p>\n<ol>\n<li>Rules and role at the start.<\/li>\n<li>Background material in the middle.<\/li>\n<li>The question and the instruction (\"answer only from the context, show the page\") at the end.<\/li>\n<\/ol>\n<p>If the most relevant chunk is buried in the middle of six, put it first or last.<\/p>\n<hr />\n<h2 class=\"c3\" id=\"prompt-caching\">Prompt Caching<\/h2>\n<p>Many calls share the same beginning. In our example, the first 700 tokens (rules and tools) are <strong>identical on every call<\/strong>.<\/p>\n<blockquote class=\"def\"><span class=\"deflab\">Definition<\/span>\n<p><strong>Prompt caching<\/strong> lets the provider reuse its work on a repeated beginning of the prompt, so those calls are <strong>cheaper and faster<\/strong>.<\/p>\n<\/blockquote>\n<p><strong>The rule:<\/strong> it works only on a <strong>matching beginning<\/strong>. The cache stops at the first thing that differs.<\/p>\n<div class=\"tbl\"><table>\n<thead>\n<tr>\n<th>Order<\/th>\n<th>Result<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><code>[rules][tools][history][chunks][question]<\/code><\/td>\n<td>The fixed start is reused every call<\/td>\n<\/tr>\n<tr>\n<td><code>[question][rules][tools][chunks]<\/code><\/td>\n<td>The start changes first, so nothing can be reused<\/td>\n<\/tr>\n<tr>\n<td>The current time as the first line of the system prompt<\/td>\n<td>It changes every second, so the start never matches. Move it to the end<\/td>\n<\/tr>\n<\/tbody>\n<\/table><\/div>\n<p>Providers handle caching differently. Some do it automatically for long prompts and others need you to mark the part. Lifetime, minimum length and price also differ and change over time, so check your provider's current docs.<\/p>\n<p><strong>Caching is not memory.<\/strong> Memory changes what the model sees. Caching only makes the same input cheaper. It does <strong>not<\/strong> change the answer.<\/p>\n<hr />\n<h2 class=\"c4\" id=\"where-caching-and-trimming-fight\">Where Caching and Trimming Fight<\/h2>\n<p>Trimming and summarizing change the early part of the prompt, and that breaks a cached beginning.<\/p>\n<ul>\n<li>Keep the fixed block (rules, tools) <strong>first and untouched<\/strong>.<\/li>\n<li>Trim or summarize in <strong>steps<\/strong> (every 10 turns), not on every turn.<\/li>\n<li>Add new content at the <strong>end<\/strong>.<\/li>\n<\/ul>\n<hr />\n<h2 class=\"c5\" id=\"put-it-together\">Put It Together<\/h2>\n<div class=\"hl\"><pre><span><\/span><code>1. System rules          (fixed, cached)\n2. Tool descriptions     (fixed, cached)\n3. Short user profile    (rarely changes)\n4. Summary of old chat   (updated every ~10 turns)\n5. Last 6 messages\n6. Retrieved chunks      (new each question)\n7. The question + \"answer only from the context, show the page\"\n<\/code><\/pre><\/div>\n\n<hr />\n<h2 class=\"c1\" id=\"common-confusion\">Common Confusion<\/h2>\n<ul>\n<li><strong>\"<code>MemorySaver<\/code> solves this.\"<\/strong> It only <strong>saves<\/strong> the chat. You still choose what is <strong>sent<\/strong>.<\/li>\n<li><strong>\"A bigger context window removes the problem.\"<\/strong> Cost, speed and distraction remain.<\/li>\n<li><strong>\"Is this the same as RAG?\"<\/strong> RAG is one tool for it: search for the useful pieces instead of pasting everything.<\/li>\n<li><strong>\"Does caching change the answer?\"<\/strong> No. Same input, cheaper and faster.<\/li>\n<li><strong>\"Summarize on every turn to be safe.\"<\/strong> That makes the summary drift and breaks the cache. Do it every few turns.<\/li>\n<\/ul>\n<hr />\n<h2 class=\"c2\" id=\"check-yourself\">Check Yourself<\/h2>\n<ol>\n<li>At turn 100 the prompt is 25,000 tokens. Name two ways to cut it while keeping the user's background.<\/li>\n<li>You put \"Current time: ...\" as the first line of the system prompt. What happens to caching?<\/li>\n<li>The agent's third search adds 1,500 tokens. Give one fix.<\/li>\n<\/ol>\n<p><strong>Answers:<\/strong> (1) A summary plus the last messages, or a profile plus retrieval. (2) The beginning changes every call, so the cache never matches. Move it to the end. (3) Keep only the useful part of each result, drop old results, or limit the steps.<\/p>\n<hr />", "toc": [{"id": "the-problem", "name": "The Problem"}, {"id": "the-idea", "name": "The Idea"}, {"id": "what-fills-the-context", "name": "What Fills the Context"}, {"id": "watch-it-grow", "name": "Watch It Grow"}, {"id": "four-ways-to-manage-history", "name": "Four Ways to Manage History"}, {"id": "tool-results-grow-the-context-too", "name": "Tool Results Grow the Context Too"}, {"id": "the-order-inside-the-prompt", "name": "The Order Inside the Prompt"}, {"id": "prompt-caching", "name": "Prompt Caching"}, {"id": "where-caching-and-trimming-fight", "name": "Where Caching and Trimming Fight"}, {"id": "put-it-together", "name": "Put It Together"}, {"id": "common-confusion", "name": "Common Confusion"}, {"id": "check-yourself", "name": "Check Yourself"}], "search": "", "slides": null, "slideCount": 0, "code": []}};</script>
+<script src="../assets/app.js?v=b70a3b2a"></script>
+</body>
+</html>
