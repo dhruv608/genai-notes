@@ -127,7 +127,7 @@ function render() {
   if (state.id === "syllabus") {
     setHead("Course", "Syllabus");
     let n = 0;
-    view.innerHTML = `<div class="syltable">` + DATA.units.map(u => `<div class="syl-col"><div class="syl-h"><h3>${esc(u.name)}</h3><p>${esc(u.q || "")}</p></div><ol>` +
+    view.innerHTML = `<div class="syltable">` + DATA.units.filter(u => !u.extra).map(u => `<div class="syl-col"><div class="syl-h"><h3>${esc(u.name)}</h3><p>${esc(u.q || "")}</p></div><ol>` +
       u.lessons.map(id => (L[id].sub ? `<li class="syl-sub">${esc(L[id].sub)}</li>` : "") + `<li><button data-go="${id}"><span>${++n}</span><div><b>${esc(L[id].short)}</b>${L[id].info ? `<em>${esc(L[id].info)}</em>` : ""}</div></button></li>`).join("") + `</ol></div>`).join("") + `</div>`;
     return;
   }

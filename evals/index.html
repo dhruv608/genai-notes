@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evals – AI Engineering | Generative AI Notes</title>
+<meta name="description" content="You change a prompt and the answers &quot;look better&quot;. But better for which questions? An AI app answers differently each time, so looking at two or three...">
+<link rel="canonical" href="https://genai-notes.vercel.app/evals/">
+<meta name="theme-color" content="#0e3b3a">
+<meta name="author" content="Dhruv Narang">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Generative AI Notes">
+<meta property="og:title" content="Evals – AI Engineering | Generative AI Notes">
+<meta property="og:description" content="You change a prompt and the answers &quot;look better&quot;. But better for which questions? An AI app answers differently each time, so looking at two or three...">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://genai-notes.vercel.app/evals/">
+<meta property="og:image" content="https://genai-notes.vercel.app/og/evals.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Evals – AI Engineering | Generative AI Notes">
+<meta name="twitter:description" content="You change a prompt and the answers &quot;look better&quot;. But better for which questions? An AI app answers differently each time, so looking at two or three...">
+<meta name="twitter:image" content="https://genai-notes.vercel.app/og/evals.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://genai-notes.vercel.app/evals/#article", "headline": "Evals", "description": "You change a prompt and the answers \"look better\". But better for which questions? An AI app answers differently each time, so looking at two or three...", "url": "https://genai-notes.vercel.app/evals/", "mainEntityOfPage": "https://genai-notes.vercel.app/evals/", "image": "https://genai-notes.vercel.app/og/evals.jpg", "inLanguage": "en", "author": {"@type": "Person", "name": "Dhruv Narang", "url": "https://genai-notes.vercel.app/", "sameAs": ["https://github.com/dhruv608", "https://www.linkedin.com/in/dhruvnarang608"]}, "publisher": {"@type": "Person", "name": "Dhruv Narang", "url": "https://genai-notes.vercel.app/", "sameAs": ["https://github.com/dhruv608", "https://www.linkedin.com/in/dhruvnarang608"]}, "isPartOf": {"@id": "https://genai-notes.vercel.app/#site"}, "articleSection": "Must Read", "dateModified": "2026-12-11"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://genai-notes.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Syllabus", "item": "https://genai-notes.vercel.app/syllabus/"}, {"@type": "ListItem", "position": 3, "name": "Evals", "item": "https://genai-notes.vercel.app/evals/"}]}, {"@type": "WebSite", "@id": "https://genai-notes.vercel.app/#site", "name": "Generative AI Notes", "url": "https://genai-notes.vercel.app/", "inLanguage": "en", "author": {"@type": "Person", "name": "Dhruv Narang", "url": "https://genai-notes.vercel.app/", "sameAs": ["https://github.com/dhruv608", "https://www.linkedin.com/in/dhruvnarang608"]}}]}</script>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="../assets/app.css?v=44439095">
+</head>
+<body>
+
+<aside>
+  <div class="brand">
+    <svg class="blogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="bt"><div class="bn">Generative AI</div><p>by Dhruv Narang</p></div>
+    <button class="rb" data-side title="Collapse sidebar (S)">«</button>
+  </div>
+  <div class="rail">
+    <button class="rb" data-side title="Open sidebar (S)">☰</button>
+    <button class="rb" data-go="home" title="Home">⌂</button>
+  </div>
+  <div class="search"><input id="q" placeholder="Search all notes…" autocomplete="off"></div>
+  <div class="hits" id="hits" hidden></div>
+  <nav id="nav"><a class="item" href="../" data-go="home"><span class="ic">⌂</span>Home</a><a class="item" href="../syllabus/" data-go="syllabus"><span class="ic">≡</span>Syllabus</a><div class="unit"><button class="uhead" data-unit="Unit 1"><span class="chev">▼</span><span><span class="ul">Unit 1</span><span class="un">Start Here: GenAI Basics</span></span></button><div class="ulist"><a class="item" href="../what-is-genai/" data-go="n02_1"><span>What is GenAI?</span></a><a class="item" href="../genai-in-action/" data-go="n02_2"><span>GenAI in Action</span></a><a class="item" href="../what-is-an-llm/" data-go="n03_1"><span>What is an LLM?</span></a><a class="item" href="../prompt-to-response/" data-go="n03_2"><span>Prompt to Response</span></a><a class="item" href="../virtual-environment-uv/" data-go="n05"><span>Virtual Environment &amp; uv</span></a><a class="item" href="../api-keys-and-limits/" data-go="n35"><span>API Keys and Limits</span></a><a class="item" href="../calling-your-first-llm/" data-go="n04_1"><span>Calling Your First LLM</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 2"><span class="chev">▼</span><span><span class="ul">Unit 2</span><span class="un">Build with LangChain</span></span></button><div class="ulist"><a class="item" href="../whats-the-issue/" data-go="n04_2"><span>What&#x27;s the Issue?</span></a><a class="item" href="../what-is-langchain/" data-go="n06_1"><span>What is LangChain?</span></a><a class="item" href="../your-first-langchain-call/" data-go="n06_2"><span>Your First LangChain Call</span></a><a class="item" href="../temperature-max-tokens/" data-go="n04_3"><span>Temperature &amp; Max Tokens</span></a><a class="item" href="../what-is-a-prompt/" data-go="n07_1"><span>What is a Prompt?</span></a><a class="item" href="../writing-messages/" data-go="n07_2"><span>Writing Messages</span></a><a class="item" href="../prompt-templates/" data-go="n07_3"><span>Prompt Templates</span></a><a class="item" href="../your-first-chatbot/" data-go="n36"><span>Your First Chatbot</span></a><a class="item" href="../chat-history/" data-go="n10"><span>Chat History</span></a><a class="item" href="../output-parsers/" data-go="n11_1"><span>Output Parsers</span></a><a class="item" href="../structured-output/" data-go="n11_2"><span>Structured Output</span></a><a class="item" href="../the-story-of-chains/" data-go="n12_1"><span>The Story of Chains</span></a><a class="item" href="../pipe-runnables/" data-go="n12_2"><span>Pipe &amp; Runnables</span></a><a class="item" href="../common-runnables/" data-go="n13"><span>Common Runnables</span></a><a class="item" href="../why-tools/" data-go="n15_1"><span>Why Tools?</span></a><a class="item" href="../tool-calling-in-code/" data-go="n15_2"><span>Tool Calling in Code</span></a><a class="item" href="../crypto-price-project/" data-go="n37"><span>Crypto Price Project</span></a><a class="item" href="../web-search-with-tavily/" data-go="n15_3"><span>Web Search with Tavily</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 3"><span class="chev">▼</span><span><span class="ul">Unit 3</span><span class="un">Chat with Your Data (RAG)</span></span></button><div class="ulist"><a class="item" href="../what-is-rag/" data-go="n34"><span>What is RAG?</span></a><a class="item" href="../what-is-an-embedding-vector/" data-go="n19_1"><span>What Is an Embedding Vector?</span></a><a class="item" href="../from-chunk-to-vector/" data-go="n19_2"><span>From Chunk to Vector</span></a><a class="item" href="../store-and-search/" data-go="n20_1"><span>Store and Search</span></a><a class="item" href="../measuring-similarity/" data-go="n20_2"><span>Measuring Similarity</span></a><a class="item" href="../fast-search-ann/" data-go="n20_3"><span>Fast Search (ANN)</span></a><a class="item" href="../document-loaders/" data-go="n16"><span>Document Loaders</span></a><a class="item" href="../web-loaders/" data-go="n17"><span>Web Loaders</span></a><a class="item" href="../text-chunking/" data-go="n18"><span>Text Chunking</span></a><a class="item" href="../build-a-rag-app/" data-go="n21"><span>Build a RAG App</span></a><a class="item" href="../free-rag-with-hugging-face/" data-go="n22"><span>Free RAG with Hugging Face</span></a></div></div><div class="unit"><button class="uhead" data-unit="Unit 4"><span class="chev">▼</span><span><span class="ul">Unit 4</span><span class="un">Workflows with LangGraph</span></span></button><div class="ulist"><a class="item" href="../problems-langgraph-solves/" data-go="n23_1"><span>Problems LangGraph Solves</span></a><a class="item" href="../what-is-langgraph/" data-go="n23_2"><span>What Is LangGraph?</span></a><a class="item" href="../types-of-workflows/" data-go="n23_3"><span>Types of Workflows</span></a><a class="item" href="../langgraph-fundamentals/" data-go="n25"><span>LangGraph Fundamentals</span></a><a class="item" href="../sequential-workflow/" data-go="n27"><span>Sequential Workflow</span></a><a class="item" href="../conditional-edges/" data-go="n26"><span>Conditional Edges</span></a><a class="item" href="../parallel-workflow/" data-go="n28"><span>Parallel Workflow</span></a><a class="item" href="../memory-in-langgraph/" data-go="n30"><span>Memory in LangGraph</span></a><a class="item" href="../loop-workflow/" data-go="n29"><span>Loop Workflow</span></a><a class="item" href="../human-in-the-loop/" data-go="n31"><span>Human-in-the-Loop</span></a><a class="item" href="../conditional-rag/" data-go="n32"><span>Conditional RAG</span></a></div></div><div class="unit"><button class="uhead" data-unit="Extra"><span class="chev">▼</span><span><span class="ul">Extra</span><span class="un">Must Read</span></span></button><div class="ulist"><a class="item" href="../what-is-a-harness/" data-go="n42"><span>What Is a Harness?</span></a><a class="item" href="../history-context/" data-go="n43"><span>History &amp; Context</span></a><a class="item" href="../prompt-caching/" data-go="n44"><span>Prompt Caching</span></a><a class="item" href="../weights-biases/" data-go="n45"><span>Weights &amp; Biases</span></a><a class="item" href="../fine-tuning/" data-go="n46"><span>Fine-Tuning</span></a><a class="item" href="../hallucination/" data-go="n47"><span>Hallucination</span></a><a class="item" href="../guardrails/" data-go="n48"><span>Guardrails</span></a><a class="item on" href="../evals/" data-go="n49"><span>Evals</span></a><a class="item" href="../mcp/" data-go="n50"><span>MCP</span></a></div></div></nav>
+  <a class="sgh" href="https://github.com/dhruv608/genai-notes" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub<small>All code and notes</small></span></a>
+</aside>
+
+<main>
+  <div id="mhead"><button id="mbtn2" aria-label="Open menu">☰</button><svg class="mlogo" aria-hidden="true" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0e3b3a"/><g transform="rotate(-45 32 32)" fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="8" y="22" width="27" height="20" rx="10" stroke="#ffffff"/><rect x="29" y="22" width="27" height="20" rx="10" stroke="#e0694a"/></g></svg><div class="mbt"><b>Generative AI</b><small>by Dhruv Narang</small></div></div>
+  <header class="top" id="head">
+    <div class="hmid"><div class="crumb" id="crumb">Extra · 8 of 9</div><h1 class="htitle" id="title">Evals</h1></div>
+    <div class="seg" id="tabs"></div>
+    <a class="gh" href="https://github.com/dhruv608/genai-notes" target="_blank" rel="noopener" title="Get the code on GitHub" aria-label="Get the code on GitHub"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>Code on GitHub</span></a>
+    <button class="sq" id="share" title="Share this lesson" aria-label="Share this lesson"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>
+    <button class="sq" id="big" title="Bigger text (A)">Aa</button>
+    <button class="sq" id="focus" title="Full screen reading (F) · Esc to exit">⛶</button>
+  </header>
+  <div class="view" id="view"><div class="read solo"><article class="art" id="art"><h2 class="c1" id="the-problem">The Problem</h2>
+<p>You change a prompt and the answers "look better". But better for which questions? An AI app answers differently each time, so looking at two or three answers cannot tell you whether you improved it.</p>
+<hr />
+<h2 class="c2" id="the-idea">The Idea</h2>
+<blockquote class="def"><span class="deflab">Definition</span>
+<p>An <strong>eval</strong> is a fixed set of test questions, run again and again, with a score. It tells you whether a change made the app better or worse.</p>
+</blockquote>
+<p>It is like unit tests, except the output is fuzzy, so we <strong>score</strong> it instead of checking equality.</p>
+<hr />
+<h2 class="c3" id="the-four-parts">The Four Parts</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+<th>Budget chatbot example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dataset</strong></td>
+<td>Questions with the expected answer or source page</td>
+<td>"What is the fiscal deficit target?" and the page that has it</td>
+</tr>
+<tr>
+<td><strong>Task</strong></td>
+<td>Run your app on each question</td>
+<td>Your graph</td>
+</tr>
+<tr>
+<td><strong>Grader</strong></td>
+<td>Decides if the answer is good</td>
+<td>A code check or an LLM judge</td>
+</tr>
+<tr>
+<td><strong>Report</strong></td>
+<td>Scores you can compare over time</td>
+<td>14 of 20 correct</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 class="c4" id="build-the-dataset">Build the Dataset</h2>
+<ul>
+<li>Start with <strong>15 to 30 real questions</strong>. A small set is far better than none.</li>
+<li>Mix easy questions, tricky ones, and questions whose answer is <strong>not in the data</strong>.</li>
+<li>Write the expected answer, or note the page where it lives.</li>
+<li>Add every new bug you find as a new row.</li>
+</ul>
+<hr />
+<h2 class="c5" id="ways-to-grade">Ways to Grade</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Grader</th>
+<th>Use when</th>
+<th>Weak point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Exact or code check</strong></td>
+<td>One right value, or a format rule</td>
+<td>Cannot judge open text</td>
+</tr>
+<tr>
+<td><strong>LLM judge</strong></td>
+<td>Open answers, scored with a clear rubric</td>
+<td>Can be wrong or biased</td>
+</tr>
+<tr>
+<td><strong>Human review</strong></td>
+<td>Final check, important apps</td>
+<td>Slow and costly</td>
+</tr>
+</tbody>
+</table></div>
+<p>An LLM judge can prefer longer answers and be swayed by the order of options. Use a clear rubric and check some of its scores by hand.</p>
+<hr />
+<h2 class="c1" id="evaluating-a-rag-app">Evaluating a RAG App</h2>
+<p>When an answer is wrong, the cause is either the search or the model. Test them <strong>separately</strong>.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Retrieval</strong></td>
+<td>Did the right chunk come back in the top k?</td>
+</tr>
+<tr>
+<td><strong>Generation</strong></td>
+<td>Is the answer based on the chunks and does it answer the question?</td>
+</tr>
+<tr>
+<td><strong>Refusal</strong></td>
+<td>Does it say "I don't know" when the answer is not in the data?</td>
+</tr>
+</tbody>
+</table></div>
+<p>If retrieval fails, fix chunking, k or the embedding model. If generation fails, fix the prompt.</p>
+<hr />
+<h2 class="c2" id="the-loop">The Loop</h2>
+<ol>
+<li>Run the eval and record the score.</li>
+<li>Change <strong>one</strong> thing.</li>
+<li>Run the same eval again.</li>
+<li>Keep the change only if the score improves and nothing important gets worse.</li>
+</ol>
+<hr />
+<h2 class="c3" id="common-confusion">Common Confusion</h2>
+<ul>
+<li><strong>"A few spot checks are enough."</strong> They are not. Answers vary, and a fix for one question can break another.</li>
+<li><strong>"I tuned until my 20 questions pass."</strong> Then you fitted to them. Keep a few questions you never look at while tuning.</li>
+<li><strong>"An LLM judge is always right."</strong> It is not. Sample-check it.</li>
+</ul>
+<hr />
+<h2 class="c4" id="remember">Remember</h2>
+<p>An eval is a fixed exam for your AI app. Run the same exam after every change.</p>
+<hr /></article></div><div class="pn"><a class="pv" href="../guardrails/" data-go="n48"><small>← Previous</small><b>Guardrails</b></a><a class="nx" href="../mcp/" data-go="n50"><small>Next →</small><b>MCP</b></a></div></div>
+</main>
+<button id="mbtn" aria-label="Open menu">☰</button>
+<div id="scrim"></div>
+
+<script id="ktx" src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" async></script>
+<script id="mmd" src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js" async></script>
+<script src="../assets/nav.js?v=b1296341"></script>
+<script>window.PAGE = {"id": "n49", "root": "../", "lesson": {"id": "n49", "title": "Evals", "short": "Evals", "unit": "Extra", "unitName": "Must Read", "pos": 8, "of": 9, "sub": "", "info": "", "html": "<h2 class=\"c1\" id=\"the-problem\">The Problem<\/h2>\n<p>You change a prompt and the answers \"look better\". But better for which questions? An AI app answers differently each time, so looking at two or three answers cannot tell you whether you improved it.<\/p>\n<hr />\n<h2 class=\"c2\" id=\"the-idea\">The Idea<\/h2>\n<blockquote class=\"def\"><span class=\"deflab\">Definition<\/span>\n<p>An <strong>eval<\/strong> is a fixed set of test questions, run again and again, with a score. It tells you whether a change made the app better or worse.<\/p>\n<\/blockquote>\n<p>It is like unit tests, except the output is fuzzy, so we <strong>score<\/strong> it instead of checking equality.<\/p>\n<hr />\n<h2 class=\"c3\" id=\"the-four-parts\">The Four Parts<\/h2>\n<div class=\"tbl\"><table>\n<thead>\n<tr>\n<th>Part<\/th>\n<th>Meaning<\/th>\n<th>Budget chatbot example<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>Dataset<\/strong><\/td>\n<td>Questions with the expected answer or source page<\/td>\n<td>\"What is the fiscal deficit target?\" and the page that has it<\/td>\n<\/tr>\n<tr>\n<td><strong>Task<\/strong><\/td>\n<td>Run your app on each question<\/td>\n<td>Your graph<\/td>\n<\/tr>\n<tr>\n<td><strong>Grader<\/strong><\/td>\n<td>Decides if the answer is good<\/td>\n<td>A code check or an LLM judge<\/td>\n<\/tr>\n<tr>\n<td><strong>Report<\/strong><\/td>\n<td>Scores you can compare over time<\/td>\n<td>14 of 20 correct<\/td>\n<\/tr>\n<\/tbody>\n<\/table><\/div>\n<hr />\n<h2 class=\"c4\" id=\"build-the-dataset\">Build the Dataset<\/h2>\n<ul>\n<li>Start with <strong>15 to 30 real questions<\/strong>. A small set is far better than none.<\/li>\n<li>Mix easy questions, tricky ones, and questions whose answer is <strong>not in the data<\/strong>.<\/li>\n<li>Write the expected answer, or note the page where it lives.<\/li>\n<li>Add every new bug you find as a new row.<\/li>\n<\/ul>\n<hr />\n<h2 class=\"c5\" id=\"ways-to-grade\">Ways to Grade<\/h2>\n<div class=\"tbl\"><table>\n<thead>\n<tr>\n<th>Grader<\/th>\n<th>Use when<\/th>\n<th>Weak point<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>Exact or code check<\/strong><\/td>\n<td>One right value, or a format rule<\/td>\n<td>Cannot judge open text<\/td>\n<\/tr>\n<tr>\n<td><strong>LLM judge<\/strong><\/td>\n<td>Open answers, scored with a clear rubric<\/td>\n<td>Can be wrong or biased<\/td>\n<\/tr>\n<tr>\n<td><strong>Human review<\/strong><\/td>\n<td>Final check, important apps<\/td>\n<td>Slow and costly<\/td>\n<\/tr>\n<\/tbody>\n<\/table><\/div>\n<p>An LLM judge can prefer longer answers and be swayed by the order of options. Use a clear rubric and check some of its scores by hand.<\/p>\n<hr />\n<h2 class=\"c1\" id=\"evaluating-a-rag-app\">Evaluating a RAG App<\/h2>\n<p>When an answer is wrong, the cause is either the search or the model. Test them <strong>separately<\/strong>.<\/p>\n<div class=\"tbl\"><table>\n<thead>\n<tr>\n<th>Part<\/th>\n<th>Question<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>Retrieval<\/strong><\/td>\n<td>Did the right chunk come back in the top k?<\/td>\n<\/tr>\n<tr>\n<td><strong>Generation<\/strong><\/td>\n<td>Is the answer based on the chunks and does it answer the question?<\/td>\n<\/tr>\n<tr>\n<td><strong>Refusal<\/strong><\/td>\n<td>Does it say \"I don't know\" when the answer is not in the data?<\/td>\n<\/tr>\n<\/tbody>\n<\/table><\/div>\n<p>If retrieval fails, fix chunking, k or the embedding model. If generation fails, fix the prompt.<\/p>\n<hr />\n<h2 class=\"c2\" id=\"the-loop\">The Loop<\/h2>\n<ol>\n<li>Run the eval and record the score.<\/li>\n<li>Change <strong>one<\/strong> thing.<\/li>\n<li>Run the same eval again.<\/li>\n<li>Keep the change only if the score improves and nothing important gets worse.<\/li>\n<\/ol>\n<hr />\n<h2 class=\"c3\" id=\"common-confusion\">Common Confusion<\/h2>\n<ul>\n<li><strong>\"A few spot checks are enough.\"<\/strong> They are not. Answers vary, and a fix for one question can break another.<\/li>\n<li><strong>\"I tuned until my 20 questions pass.\"<\/strong> Then you fitted to them. Keep a few questions you never look at while tuning.<\/li>\n<li><strong>\"An LLM judge is always right.\"<\/strong> It is not. Sample-check it.<\/li>\n<\/ul>\n<hr />\n<h2 class=\"c4\" id=\"remember\">Remember<\/h2>\n<p>An eval is a fixed exam for your AI app. Run the same exam after every change.<\/p>\n<hr />", "toc": [{"id": "the-problem", "name": "The Problem"}, {"id": "the-idea", "name": "The Idea"}, {"id": "the-four-parts", "name": "The Four Parts"}, {"id": "build-the-dataset", "name": "Build the Dataset"}, {"id": "ways-to-grade", "name": "Ways to Grade"}, {"id": "evaluating-a-rag-app", "name": "Evaluating a RAG App"}, {"id": "the-loop", "name": "The Loop"}, {"id": "common-confusion", "name": "Common Confusion"}, {"id": "remember", "name": "Remember"}], "search": "", "slides": null, "slideCount": 0, "code": []}};</script>
+<script src="../assets/app.js?v=b70a3b2a"></script>
+</body>
+</html>
