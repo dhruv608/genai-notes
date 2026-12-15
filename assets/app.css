@@ -672,6 +672,10 @@
   .bnt-t.c2 { background: #0e3b3a; border-color: #0e3b3a; } .bnt-t.c2 .bnt-h { color: #9fe0c7; } .bnt-t.c2 .bnt-b { color: #fff; } .bnt-t.c2 .bnt-p { color: #d4ecea; }
   .bnt-t.c3 { background: #eef7f7; border-color: #cfe3e1; } .bnt-t.c3 .bnt-h { color: #1a5c5b; } .bnt-t.c3 .bnt-m code { border-color: #cfe3e1 !important; color: #0e3b3a; }
   .bnt-t.c4 { background: #fbf1d3; border-color: #efdca0; } .bnt-t.c4 .bnt-h { color: #8a6a12; } .bnt-t.c4 .bnt-b { color: #4a3a08; } .bnt-t.c4 .bnt-p { color: #5f4d12; }
+  .bnt-t.c5 { background: #eeedfe; border-color: #cecbf6; } .bnt-t.c5 .bnt-h { color: #534ab7; } .bnt-t.c5 .bnt-b { color: #26215c; } .bnt-t.c5 .bnt-p { color: #3c3489; }
+  .bnt-t.c6 { background: #e6f1fb; border-color: #b5d4f4; } .bnt-t.c6 .bnt-h { color: #185fa5; } .bnt-t.c6 .bnt-b { color: #042c53; } .bnt-t.c6 .bnt-p { color: #0c447c; }
+  .bnt-t.c7 { background: #eaf3de; border-color: #c0dd97; } .bnt-t.c7 .bnt-h { color: #3b6d11; } .bnt-t.c7 .bnt-b { color: #173404; } .bnt-t.c7 .bnt-p { color: #27500a; }
+  .bnt-t.c8 { background: #fbeaf0; border-color: #f4c0d1; } .bnt-t.c8 .bnt-h { color: #993556; } .bnt-t.c8 .bnt-b { color: #4b1528; } .bnt-t.c8 .bnt-p { color: #72243e; }
   .rnw { display: flex; flex-direction: column; gap: 12px; margin: 1.2em 0; }
   .rnw-eq { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: #f6f4f0; border-radius: 12px; padding: 14px 18px; }
   .rnw-eq b { font-size: 1.4em; color: #4a5f5e; } .rnw-eq .tag { font-size: .95em; padding: 5px 16px; }
