@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit a line to five students</title>
+<style>
+  :root { --dark: #0e3b3a; --teal: #1a5c5b; --coral: #c9583a; --soft: #6b7f7e; --line: #e0ddd5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px 16px 16px; font-family: "Segoe UI", Arial, sans-serif; color: var(--dark); background: #fff; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .formula { font-size: 22px; font-weight: 700; }
+  .formula span { color: var(--coral); } .formula i { font-style: normal; color: var(--teal); }
+  .btns button { font: inherit; font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--teal); background: #fff; color: var(--teal); cursor: pointer; margin-left: 6px; }
+  .btns button:hover { background: #eef7f7; }
+  svg { width: 100%; height: auto; display: block; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: stretch; margin-top: 6px; }
+  .sl { flex: 1 1 220px; }
+  .sl label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .sl label b { color: var(--coral); font-size: 17px; }
+  .sl small { display: block; color: var(--soft); font-size: 12.5px; margin-top: 1px; }
+  input[type=range] { width: 100%; accent-color: var(--teal); }
+  .gap { flex: 1 1 180px; border-radius: 12px; padding: 10px 14px; background: #fdf1ec; border: 1.5px solid var(--coral); }
+  .gap small { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--coral); }
+  .gap strong { font-size: 30px; line-height: 1.1; } .gap em { display: block; font-style: normal; font-size: 13.5px; font-weight: 600; }
+  .gap.ok { background: #eef7f7; border-color: var(--teal); } .gap.ok small, .gap.ok em { color: var(--teal); }
+  .hint { color: var(--soft); font-size: 13.5px; margin: 0 0 8px; }
+</style></head>
+<body>
+  <p class="hint">Drag the two knobs. The orange lines are the gaps between each student and your line. Make the total gap as small as you can.</p>
+  <div class="top">
+    <div class="formula">marks = <span id="fw">10</span> &times; hours + <i id="fb">20</i></div>
+    <div class="btns"><button id="ba">Guess A</button><button id="bb">Guess B</button></div>
+  </div>
+  <svg viewBox="0 0 640 332" role="img" aria-label="Five students as dots and a line you can move">
+    <defs><clipPath id="clip"><rect x="56" y="20" width="552" height="264"/></clipPath></defs>
+    <g id="grid"></g>
+    <g clip-path="url(#clip)"><g id="gaps"></g><line id="ln" stroke="#1a5c5b" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g id="dots"></g>
+    <text x="332" y="324" text-anchor="middle" font-size="14" font-weight="600" fill="#4a4538">Hours studied</text>
+    <text x="14" y="12" font-size="14" font-weight="600" fill="#4a4538">Marks</text>
+  </svg>
+  <div class="row">
+    <div class="sl"><label>w <b id="vw"></b></label><input id="w" type="range" min="0" max="20" step="0.5"><small>Marks gained for each hour</small></div>
+    <div class="sl"><label>b <b id="vb"></b></label><input id="b" type="range" min="0" max="60" step="1"><small>Marks at 0 hours</small></div>
+    <div class="gap" id="gap"><small>Total gap</small><strong id="tg"></strong> <span>marks</span><em id="msg"></em></div>
+  </div>
+<script>
+  const D = [[1, 32], [2, 38], [3, 52], [4, 58], [5, 71]];
+  const X0 = 56, Y0 = 280, XS = 92, YS = 2.56;
+  const px = h => X0 + h * XS, py = m => Y0 - m * YS;
+  const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+  const mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const grid = $("grid");
+  for (let m = 0; m <= 100; m += 25) {
+    grid.append(mk("line", { x1: X0, x2: X0 + 552, y1: py(m), y2: py(m), stroke: m ? "#ece8df" : "#9aa3a2", "stroke-width": m ? 1 : 1.6 }));
+    const t = mk("text", { x: X0 - 10, y: py(m) + 5, "text-anchor": "end", "font-size": 13, fill: "#4a4538" }); t.textContent = m; grid.append(t);
+  }
+  grid.append(mk("line", { x1: X0, x2: X0, y1: py(100), y2: Y0, stroke: "#9aa3a2", "stroke-width": 1.6 }));
+  for (let h = 0; h <= 6; h++) { const t = mk("text", { x: px(h), y: Y0 + 22, "text-anchor": "middle", "font-size": 14, fill: "#4a4538" }); t.textContent = h; grid.append(t); }
+  const dots = $("dots"), gaps = $("gaps");
+  D.forEach(([h, m]) => dots.append(mk("circle", { cx: px(h), cy: py(m), r: 8, fill: "#0e3b3a" })));
+  const gl = D.map(() => gaps.appendChild(mk("line", { stroke: "#c9583a", "stroke-width": 3, "stroke-dasharray": "5 4" })));
+  function draw() {
+    const w = +$("w").value, b = +$("b").value;
+    $("vw").textContent = w; $("vb").textContent = b; $("fw").textContent = w; $("fb").textContent = b;
+    $("ln").setAttribute("x1", px(0)); $("ln").setAttribute("y1", py(b)); $("ln").setAttribute("x2", px(6)); $("ln").setAttribute("y2", py(6 * w + b));
+    let tot = 0;
+    D.forEach(([h, m], i) => { const p = w * h + b; tot += Math.abs(m - p); const l = gl[i];
+      l.setAttribute("x1", px(h)); l.setAttribute("x2", px(h)); l.setAttribute("y1", py(m)); l.setAttribute("y2", py(p)); });
+    tot = Math.round(tot * 10) / 10;
+    $("tg").textContent = tot;
+    const ok = tot <= 12;
+    $("gap").classList.toggle("ok", ok);
+    $("msg").textContent = ok ? "Good fit. This line follows the students." : tot <= 45 ? "Getting closer. Keep moving the knobs." : "Far off. The line misses most students.";
+    parent.postMessage({ dlHeight: document.body.offsetHeight }, "*");
+  }
+  const set = (w, b) => { $("w").value = w; $("b").value = b; draw(); };
+  $("w").oninput = $("b").oninput = draw;
+  $("ba").onclick = () => set(10, 20); $("bb").onclick = () => set(5, 60);
+  addEventListener("resize", draw);
+  set(5, 60);
+</script>
+</body></html>

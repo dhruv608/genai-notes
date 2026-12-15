@@ -331,6 +331,12 @@ buildNav();
 render();
 addEventListener("pagehide", () => { if (PAGE) { try { sessionStorage.setItem("ws-nav", $("nav").scrollTop); } catch (e) {} } });
 
+/* interactive widgets (iframes) tell the page how tall they are */
+addEventListener("message", e => {
+  if (!e.data || !e.data.dlHeight) return;
+  document.querySelectorAll("iframe.dl-widget").forEach(f => { if (f.contentWindow === e.source) f.style.height = Math.ceil(e.data.dlHeight) + 2 + "px"; });
+});
+
 /* share the current lesson (opens the phone's share sheet, with WhatsApp); falls back to a WhatsApp link */
 $("share").addEventListener("click", async () => {
   const title = ($("title").textContent || "Generative AI") + " · Generative AI notes", url = location.href;
