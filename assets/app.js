@@ -124,6 +124,11 @@ function render() {
     return;
   }
 
+  if (state.id === "syllabus" && DATA.syl) {  // the Deep Learning section brings its own syllabus page
+    setHead("Deep Learning", "Syllabus");
+    view.innerHTML = `<div class="dls">${DATA.syl}</div>`;
+    return;
+  }
   if (state.id === "syllabus") {
     setHead("Course", "Syllabus");
     let n = 0;
