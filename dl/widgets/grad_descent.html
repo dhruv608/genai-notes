@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradient descent: learning rate</title>
+<style>
+  :root { --dark: #0e3b3a; --teal: #1a5c5b; --coral: #c9583a; --soft: #6b7f7e; --line: #e0ddd5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px 16px 16px; font-family: "Segoe UI", Arial, sans-serif; color: var(--dark); background: #fff; }
+  .hint { color: var(--soft); font-size: 13.5px; margin: 0 0 6px; }
+  svg { width: 100%; height: auto; display: block; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: stretch; margin-top: 8px; }
+  .sl { flex: 2 1 240px; }
+  .sl label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .sl label b { color: var(--coral); font-size: 18px; }
+  .sl small { display: block; color: var(--soft); font-size: 12.5px; margin-top: 1px; }
+  input[type=range] { width: 100%; accent-color: var(--teal); }
+  .btns { flex: 1 1 200px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btns button { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--teal); background: #fff; color: var(--teal); cursor: pointer; }
+  .btns button:hover { background: #eef7f7; } .btns button.main { background: var(--teal); color: #fff; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .st { flex: 1 1 110px; border-radius: 12px; padding: 8px 12px; background: #eef7f7; border: 1.5px solid #cfe3e1; }
+  .st small { display: block; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--teal); }
+  .st strong { font-size: 22px; line-height: 1.15; }
+  .st.bad { background: #fdf1ec; border-color: var(--coral); } .st.bad small { color: var(--coral); }
+  .msg { margin-top: 10px; font-size: 14.5px; font-weight: 600; min-height: 22px; }
+  .msg.bad { color: var(--coral); }
+</style></head>
+<body>
+  <p class="hint">The ball is the current value of w. Each step it moves downhill: w = w &minus; rate &times; slope. Pick a learning rate and press Run.</p>
+  <svg viewBox="0 0 640 310" role="img" aria-label="Loss bowl with a ball that rolls down it">
+    <defs><clipPath id="clip"><rect x="50" y="14" width="560" height="248"/></clipPath></defs>
+    <g id="grid"></g>
+    <g clip-path="url(#clip)"><path id="curve" fill="none" stroke="#1a5c5b" stroke-width="3.2"/><g id="trail"></g><line id="tan" stroke="#e8964a" stroke-width="3" stroke-linecap="round"/><circle id="ball" r="9" fill="#c9583a" stroke="#fff" stroke-width="2.5"/></g>
+    <text x="330" y="302" text-anchor="middle" font-size="14" font-weight="600" fill="#4a4538">knob w  (b is fixed at 20)</text>
+    <text x="14" y="10" font-size="14" font-weight="600" fill="#4a4538">Loss</text>
+  </svg>
+  <div class="row">
+    <div class="sl"><label>Learning rate <b id="lrv">0.02</b></label><input id="lr" type="range" min="0.005" max="0.11" step="0.005" value="0.02"><small>Try 0.005 (tiny), 0.02 (good), 0.09 and 0.11 (too big).</small></div>
+    <div class="btns"><button class="main" id="run">Run</button><button id="step">1 step</button><button id="reset">Reset</button></div>
+  </div>
+  <div class="stats">
+    <div class="st"><small>Step</small><strong id="sn">0</strong></div>
+    <div class="st"><small>w</small><strong id="sw">0</strong></div>
+    <div class="st"><small>Slope</small><strong id="ss">0</strong></div>
+    <div class="st" id="lbox"><small>Loss</small><strong id="sl">0</strong></div>
+  </div>
+  <div class="msg" id="msg"></div>
+<script>
+const H = [1,2,3,4,5], M = [32,38,52,58,71], B = 20;
+const loss = w => H.reduce((s,h,i) => s + (w*h + B - M[i])**2, 0) / 5;
+const slope = w => H.reduce((s,h,i) => s + 2*(w*h + B - M[i])*h, 0) / 5;
+const X = w => 50 + (w + 2) / 24 * 560, Y = l => 262 - Math.max(-20, Math.min(l, 1500)) / 1250 * 248;
+const $ = id => document.getElementById(id);
+let w, n, timer = null, trail;
+function draw() {
+  let d = "";
+  for (let i = 0; i <= 120; i++) { const ww = -2 + 24*i/120; d += (i ? "L" : "M") + X(ww).toFixed(1) + " " + Y(loss(ww)).toFixed(1); }
+  $("curve").setAttribute("d", d);
+  let g = "";
+  for (let v = 0; v <= 20; v += 5) g += `<line x1="${X(v)}" y1="14" x2="${X(v)}" y2="262" stroke="#ece8df"/><text x="${X(v)}" y="278" text-anchor="middle" font-size="12.5" fill="#6b7f7e">${v}</text>`;
+  for (let l = 0; l <= 1000; l += 500) g += `<line x1="50" y1="${Y(l)}" x2="610" y2="${Y(l)}" stroke="#ece8df"/><text x="44" y="${Y(l)+4}" text-anchor="end" font-size="12.5" fill="#6b7f7e">${l}</text>`;
+  $("grid").innerHTML = g;
+}
+function show() {
+  const l = loss(w), s = slope(w), cx = X(w), cy = Y(l);
+  $("ball").setAttribute("cx", cx); $("ball").setAttribute("cy", cy);
+  const dx = 46, dyp = -s * (dx / (560/24)) * (248/1250);
+  $("tan").setAttribute("x1", cx - dx); $("tan").setAttribute("y1", cy - dyp); $("tan").setAttribute("x2", cx + dx); $("tan").setAttribute("y2", cy + dyp);
+  $("trail").innerHTML = trail.map(p => `<circle cx="${X(p)}" cy="${Y(loss(p))}" r="4.5" fill="#e8964a" opacity=".7"/>`).join("");
+  $("sn").textContent = n; $("sw").textContent = Math.abs(w) > 1e5 ? "huge" : w.toFixed(2);
+  $("ss").textContent = Math.abs(s) > 1e5 ? "huge" : s.toFixed(1); $("sl").textContent = l > 1e6 ? "huge" : l.toFixed(1);
+  const bad = l > 3000 || Math.abs(w) > 60;
+  $("lbox").className = "st" + (bad ? " bad" : "");
+  const m = $("msg");
+  if (bad) { m.className = "msg bad"; m.textContent = "Too big a step: it jumps over the bottom and the loss grows. The learning rate is too large."; }
+  else if (Math.abs(s) < 0.5) { m.className = "msg"; m.textContent = "Slope is near 0, so the ball is at the bottom. w is about " + w.toFixed(1) + "."; }
+  else { m.className = "msg"; m.textContent = ""; }
+  parent.postMessage({ dlHeight: document.body.offsetHeight }, "*");
+}
+function step() { w = w - parseFloat($("lr").value) * slope(w); n++; trail.push(w); if (trail.length > 40) trail.shift(); show(); }
+function stop() { clearInterval(timer); timer = null; $("run").textContent = "Run"; }
+function reset() { stop(); w = 0; n = 0; trail = [0]; show(); }
+$("lr").oninput = () => { $("lrv").textContent = parseFloat($("lr").value).toFixed(3).replace(/0$/, ""); };
+$("step").onclick = () => { stop(); step(); };
+$("reset").onclick = reset;
+$("run").onclick = () => {
+  if (timer) return stop();
+  if (Math.abs(slope(w)) < 0.5 || loss(w) > 3000) reset();
+  $("run").textContent = "Pause";
+  timer = setInterval(() => { step(); if (Math.abs(slope(w)) < 0.5 || loss(w) > 3000 || n >= 80) stop(); }, 350);
+};
+draw(); reset(); window.addEventListener("resize", show);
+</script></body></html>
