@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outlier: MSE, MAE and Huber</title>
+<style>
+  :root { --dark: #0e3b3a; --teal: #1a5c5b; --coral: #c9583a; --purple: #534ab7; --soft: #6b7f7e; --line: #e0ddd5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px 16px 16px; font-family: "Segoe UI", Arial, sans-serif; color: var(--dark); background: #fff; }
+  .hint { color: var(--soft); font-size: 13.5px; margin: 0 0 6px; }
+  svg { width: 100%; height: auto; display: block; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 8px; }
+  .sl { flex: 1 1 220px; }
+  .sl label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .sl label b { color: var(--coral); font-size: 18px; }
+  .sl small { display: block; color: var(--soft); font-size: 12.5px; margin-top: 1px; }
+  input[type=range] { width: 100%; accent-color: var(--teal); }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .st { flex: 1 1 140px; border-radius: 12px; padding: 8px 12px; border: 1.5px solid; }
+  .st small { display: block; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
+  .st strong { font-size: 18px; white-space: nowrap; line-height: 1.2; }
+  .st.mse { background: #fdf1ec; border-color: var(--coral); } .st.mse small { color: var(--coral); }
+  .st.mae { background: #eeedfe; border-color: var(--purple); } .st.mae small { color: var(--purple); }
+  .st.hub { background: #eef7f7; border-color: var(--teal); } .st.hub small { color: var(--teal); }
+</style></head>
+<body>
+  <p class="hint">Five normal students (dots) and student 6 (the cross). Move student 6's marks and change &delta;. Each line is the best fit for one loss.</p>
+  <svg viewBox="0 0 640 320" role="img" aria-label="Six students and three fitted lines">
+    <defs><clipPath id="clip"><rect x="50" y="14" width="570" height="256"/></clipPath></defs>
+    <g id="grid"></g>
+    <g clip-path="url(#clip)">
+      <line id="lmse" stroke="#c9583a" stroke-width="3"/>
+      <line id="lmae" stroke="#534ab7" stroke-width="3" stroke-dasharray="9 6"/>
+      <line id="lhub" stroke="#1a5c5b" stroke-width="4"/>
+      <g id="pts"></g>
+    </g>
+    <text x="335" y="312" text-anchor="middle" font-size="14" font-weight="600" fill="#4a4538">Hours studied</text>
+    <text x="14" y="10" font-size="14" font-weight="600" fill="#4a4538">Marks</text>
+  </svg>
+  <div class="row">
+    <div class="sl"><label>Student 6 marks <b id="mv">30</b></label><input id="m6" type="range" min="0" max="100" step="1" value="30"><small>A normal student with 6 hours would get about 80.</small></div>
+    <div class="sl"><label>Huber &delta; <b id="dv">5</b></label><input id="d" type="range" min="1" max="60" step="1" value="5"><small>Small &delta; acts like MAE. Big &delta; acts like MSE.</small></div>
+  </div>
+  <div class="stats">
+    <div class="st mse"><small>MSE line</small><strong id="smse"></strong></div>
+    <div class="st mae"><small>MAE line</small><strong id="smae"></strong></div>
+    <div class="st hub"><small>Huber line</small><strong id="shub"></strong></div>
+  </div>
+<script>
+const H = [1,2,3,4,5,6], M = [32,38,52,58,71,30];
+const X = h => 50 + (h - 0.5) / 6 * 570, Y = m => 270 - m / 100 * 256;
+const $ = id => document.getElementById(id);
+// weighted least squares: minimise sum wt*(w*h + b - m)^2
+function wls(wt) {
+  let s = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+  for (let i = 0; i < 6; i++) { s += wt[i]; sx += wt[i]*H[i]; sy += wt[i]*M[i]; sxx += wt[i]*H[i]*H[i]; sxy += wt[i]*H[i]*M[i]; }
+  const w = (s*sxy - sx*sy) / (s*sxx - sx*sx);
+  return [w, (sy - w*sx) / s];
+}
+const fitMSE = () => wls([1,1,1,1,1,1]);
+function fitMAE() {  // the best L1 line passes through two of the points: try every pair
+  let best = null;
+  for (let i = 0; i < 6; i++) for (let j = i+1; j < 6; j++) {
+    const w = (M[j]-M[i]) / (H[j]-H[i]), b = M[i] - w*H[i];
+    let l = 0; for (let k = 0; k < 6; k++) l += Math.abs(w*H[k] + b - M[k]);
+    if (!best || l < best[0] - 1e-9) best = [l, w, b];
+  }
+  return [best[1], best[2]];
+}
+function fitHuber(d) {  // repeat: points with error > d get weight d/|error|
+  let [w, b] = fitMSE();
+  for (let it = 0; it < 200; it++) {
+    const wt = H.map((h,i) => { const r = Math.abs(w*h + b - M[i]); return r <= d ? 1 : d / r; });
+    [w, b] = wls(wt);
+  }
+  return [w, b];
+}
+function setLine(id, wb) {
+  const [w, b] = wb;
+  $(id).setAttribute("x1", X(0.5)); $(id).setAttribute("y1", Y(w*0.5 + b));
+  $(id).setAttribute("x2", X(6.5)); $(id).setAttribute("y2", Y(w*6.5 + b));
+}
+const fmt = ([w, b]) => "w " + w.toFixed(1) + " \u00b7 b " + b.toFixed(1);
+function draw() {
+  let g = "";
+  for (let h = 1; h <= 6; h++) g += `<line x1="${X(h)}" y1="14" x2="${X(h)}" y2="270" stroke="#ece8df"/><text x="${X(h)}" y="288" text-anchor="middle" font-size="12.5" fill="#6b7f7e">${h}</text>`;
+  for (let m = 0; m <= 80; m += 20) g += `<line x1="50" y1="${Y(m)}" x2="620" y2="${Y(m)}" stroke="#ece8df"/><text x="44" y="${Y(m)+4}" text-anchor="end" font-size="12.5" fill="#6b7f7e">${m}</text>`;
+  $("grid").innerHTML = g;
+}
+function show() {
+  M[5] = parseInt($("m6").value); const d = parseInt($("d").value);
+  $("mv").textContent = M[5]; $("dv").textContent = d;
+  const a = fitMSE(), c = fitMAE(), h = fitHuber(d);
+  setLine("lmse", a); setLine("lmae", c); setLine("lhub", h);
+  let p = "";
+  for (let i = 0; i < 5; i++) p += `<circle cx="${X(H[i])}" cy="${Y(M[i])}" r="7" fill="#1a5c5b"/>`;
+  const cx = X(6), cy = Y(M[5]);
+  p += `<path d="M${cx-8} ${cy-8} L${cx+8} ${cy+8} M${cx-8} ${cy+8} L${cx+8} ${cy-8}" stroke="#c9583a" stroke-width="4.5" stroke-linecap="round"/>`;
+  $("pts").innerHTML = p;
+  $("smse").textContent = fmt(a); $("smae").textContent = fmt(c); $("shub").textContent = fmt(h);
+  parent.postMessage({ dlHeight: document.body.offsetHeight }, "*");
+}
+$("m6").oninput = show; $("d").oninput = show;
+draw(); show(); window.addEventListener("resize", show);
+</script></body></html>
