@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activation explorer</title>
+<style>
+  :root { --dark: #0e3b3a; --teal: #1a5c5b; --coral: #c9583a; --soft: #6b7f7e; --line: #e0ddd5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px 16px 16px; font-family: "Segoe UI", Arial, sans-serif; color: var(--dark); background: #fff; }
+  .hint { color: var(--soft); font-size: 13.5px; margin: 0 0 8px; }
+  .fns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .fns button { font: inherit; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--teal); background: #fff; color: var(--teal); cursor: pointer; }
+  .fns button.on { background: var(--teal); color: #fff; }
+  svg { width: 100%; height: auto; display: block; }
+  .sl label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin: 4px 0 2px; }
+  .sl label b { color: var(--coral); font-size: 18px; }
+  input[type=range] { width: 100%; accent-color: var(--teal); }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .st { flex: 1 1 110px; border-radius: 12px; padding: 8px 12px; background: #eef7f7; border: 1.5px solid #cfe3e1; }
+  .st small { display: block; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--teal); }
+  .st strong { font-size: 21px; line-height: 1.15; }
+  .st.sl2 { background: #fdf1ec; border-color: #efc7b8; } .st.sl2 small { color: var(--coral); }
+  .msg { margin-top: 10px; font-size: 14.5px; font-weight: 600; min-height: 22px; }
+</style></head>
+<body>
+  <p class="hint">Pick a function and move z. The solid line is the output f(z). The dashed line is its slope: how much the output changes when z moves a tiny bit. Gradient descent can only learn where the slope is not 0.</p>
+  <div class="fns" id="fns"></div>
+  <svg viewBox="0 0 640 300" role="img" aria-label="Activation function and its slope">
+    <defs><clipPath id="clip"><rect x="50" y="10" width="570" height="250"/></clipPath></defs>
+    <g id="grid"></g>
+    <g clip-path="url(#clip)">
+      <path id="slope" fill="none" stroke="#c9583a" stroke-width="2.4" stroke-dasharray="7 5"/>
+      <path id="curve" fill="none" stroke="#1a5c5b" stroke-width="3.2"/>
+      <line id="tan" stroke="#e8964a" stroke-width="3" stroke-linecap="round"/>
+      <circle id="dot" r="8" fill="#c9583a" stroke="#fff" stroke-width="2.5"/>
+    </g>
+    <text x="335" y="294" text-anchor="middle" font-size="14" font-weight="600" fill="#4a4538">z</text>
+    <text x="62" y="28" text-anchor="start" font-size="14" font-weight="700" fill="#1a5c5b">output f(z)</text>
+    <text x="62" y="48" text-anchor="start" font-size="14" font-weight="700" fill="#c9583a">slope (dashed)</text>
+  </svg>
+  <div class="sl"><label>z <b id="zv">1.0</b></label><input id="z" type="range" min="-4" max="4" step="0.1" value="1"></div>
+  <div class="stats">
+    <div class="st"><small>Output f(z)</small><strong id="fv">0</strong></div>
+    <div class="st sl2"><small>Slope at z</small><strong id="sv">0</strong></div>
+    <div class="st"><small>Range</small><strong id="rv">0</strong></div>
+  </div>
+  <div class="msg" id="msg"></div>
+<script>
+const erf = x => { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return s * y; };
+const sig = z => 1 / (1 + Math.exp(-z));
+const F = {
+  "step":       { f: z => z > 0 ? 1 : 0, d: z => 0, range: "0 or 1", lo: -0.5, hi: 1.5,
+                  note: "Slope 0 everywhere (and no slope at the jump). Gradient descent gets no signal." },
+  "sigmoid":    { f: sig, d: z => sig(z) * (1 - sig(z)), range: "0 to 1", lo: -0.5, hi: 1.5,
+                  note: "Smooth, but the slope is at most 0.25, and almost 0 when |z| is big (saturation)." },
+  "tanh":       { f: Math.tanh, d: z => 1 - Math.tanh(z) ** 2, range: "-1 to 1", lo: -1.5, hi: 1.5,
+                  note: "Like sigmoid but centred on 0, with slope up to 1. Still flat for big |z|." },
+  "ReLU":       { f: z => Math.max(0, z), d: z => z > 0 ? 1 : 0, range: "0 to ∞", lo: -1, hi: 4,
+                  note: "Slope exactly 1 for positive z: never flat there. For negative z the slope is 0." },
+  "Leaky ReLU": { f: z => z > 0 ? z : 0.01 * z, d: z => z > 0 ? 1 : 0.01, range: "-∞ to ∞", lo: -1, hi: 4,
+                  note: "Like ReLU, but a small slope of 0.01 for negative z, so the neuron can recover." },
+  "GELU":       { f: z => 0.5 * z * (1 + erf(z / Math.SQRT2)), d: z => { const h = 1e-4, g = F["GELU"].f; return (g(z + h) - g(z - h)) / (2 * h); },
+                  range: "-0.17 to ∞", lo: -1, hi: 4, note: "A smooth ReLU with a small dip below 0. Used in BERT and GPT." },
+};
+const $ = id => document.getElementById(id);
+let cur = "sigmoid";
+const X = z => 50 + (z + 4) / 8 * 570;
+const Y = v => { const o = F[cur]; return 260 - (v - o.lo) / (o.hi - o.lo) * 250; };
+function draw() {
+  const o = F[cur]; let d = "", s = "";
+  for (let i = 0; i <= 400; i++) { const z = -4 + 8 * i / 400;
+    d += (i ? "L" : "M") + X(z).toFixed(1) + " " + Y(o.f(z)).toFixed(1);
+    s += (i ? "L" : "M") + X(z).toFixed(1) + " " + Y(o.d(z)).toFixed(1); }
+  if (cur === "step") d = `M${X(-4)} ${Y(0)} L${X(0)} ${Y(0)} M${X(0)} ${Y(1)} L${X(4)} ${Y(1)}`;
+  $("curve").setAttribute("d", d); $("slope").setAttribute("d", s);
+  let g = "";
+  for (let z = -4; z <= 4; z += 1) g += `<line x1="${X(z)}" y1="10" x2="${X(z)}" y2="260" stroke="${z === 0 ? "#b9c2c1" : "#ece8df"}"/><text x="${X(z)}" y="278" text-anchor="middle" font-size="13" fill="#6b7f7e">${z}</text>`;
+  const step = (o.hi - o.lo) > 3 ? 1 : 0.5;
+  for (let v = Math.ceil(o.lo / step) * step; v <= o.hi + 1e-9; v += step) g += `<line x1="50" y1="${Y(v)}" x2="620" y2="${Y(v)}" stroke="${Math.abs(v) < 1e-9 ? "#b9c2c1" : "#ece8df"}"/><text x="44" y="${Y(v) + 4}" text-anchor="end" font-size="13" fill="#6b7f7e">${+v.toFixed(1)}</text>`;
+  $("grid").innerHTML = g;
+  show();
+}
+function show() {
+  const o = F[cur], z = parseFloat($("z").value), v = o.f(z), sl = o.d(z);
+  $("zv").textContent = z.toFixed(1);
+  $("dot").setAttribute("cx", X(z)); $("dot").setAttribute("cy", Y(v));
+  const dz = 0.7;
+  $("tan").setAttribute("x1", X(z - dz)); $("tan").setAttribute("y1", Y(v - sl * dz));
+  $("tan").setAttribute("x2", X(z + dz)); $("tan").setAttribute("y2", Y(v + sl * dz));
+  $("fv").textContent = v.toFixed(3); $("sv").textContent = sl.toFixed(3); $("rv").textContent = o.range;
+  $("msg").textContent = cur + ": " + o.note;
+  parent.postMessage({ dlHeight: document.body.offsetHeight }, "*");
+}
+for (const k of Object.keys(F)) {
+  const b = document.createElement("button"); b.textContent = k; b.className = k === cur ? "on" : "";
+  b.onclick = () => { cur = k; [...$("fns").children].forEach(c => c.className = c.textContent === k ? "on" : ""); draw(); };
+  $("fns").appendChild(b);
+}
+$("z").oninput = show;
+draw(); window.addEventListener("resize", show);
+</script></body></html>
