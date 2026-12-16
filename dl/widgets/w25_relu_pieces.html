@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a curve from ReLU neurons</title>
+<style>
+  :root { --dark: #0e3b3a; --teal: #1a5c5b; --coral: #c9583a; --soft: #6b7f7e; --line: #e0ddd5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px 16px 16px; font-family: "Segoe UI", Arial, sans-serif; color: var(--dark); background: #fff; }
+  .hint { color: var(--soft); font-size: 13.5px; margin: 0 0 8px; }
+  .fns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .fns button { font: inherit; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--teal); background: #fff; color: var(--teal); cursor: pointer; }
+  .fns button.on { background: var(--teal); color: #fff; }
+  svg { width: 100%; height: auto; display: block; }
+  .sl label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin: 4px 0 2px; }
+  .sl label b { color: var(--coral); font-size: 18px; }
+  input[type=range] { width: 100%; accent-color: var(--teal); }
+  .chk { font-size: 14px; font-weight: 600; margin-top: 4px; display: inline-flex; gap: 6px; align-items: center; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .st { flex: 1 1 110px; border-radius: 12px; padding: 8px 12px; background: #eef7f7; border: 1.5px solid #cfe3e1; }
+  .st small { display: block; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--teal); }
+  .st strong { font-size: 21px; line-height: 1.15; }
+</style></head>
+<body>
+  <p class="hint">Each hidden neuron computes relu(x &minus; knot) and adds one corner. The network joins the dots on the curve with straight pieces. Add neurons and watch the error shrink.</p>
+  <div class="fns" id="fns"></div>
+  <svg viewBox="0 0 640 290" role="img" aria-label="Target curve and its ReLU approximation">
+    <defs><clipPath id="clip"><rect x="50" y="10" width="570" height="240"/></clipPath></defs>
+    <g id="grid"></g>
+    <g clip-path="url(#clip)">
+      <g id="hinges"></g>
+      <path id="target" fill="none" stroke="#9aa3a2" stroke-width="6" stroke-linecap="round"/>
+      <path id="approx" fill="none" stroke="#c9583a" stroke-width="2.8"/>
+      <g id="dots"></g>
+    </g>
+    <text x="335" y="284" text-anchor="middle" font-size="14" font-weight="600" fill="#4a4538">input x</text>
+    <text x="62" y="224" font-size="14" font-weight="700" fill="#6b7f7e">grey: the curve we want</text>
+    <text x="62" y="243" font-size="14" font-weight="700" fill="#c9583a">orange: the network</text>
+  </svg>
+  <div class="sl"><label>Hidden ReLU neurons <b id="nv">4</b></label><input id="n" type="range" min="1" max="24" step="1" value="4"></div>
+  <label class="chk"><input type="checkbox" id="showh"> show each neuron's hinge (scaled by its output weight)</label>
+  <div class="stats">
+    <div class="st"><small>Neurons</small><strong id="sn">4</strong></div>
+    <div class="st"><small>Straight pieces</small><strong id="sp">4</strong></div>
+    <div class="st"><small>Largest error</small><strong id="se">0</strong></div>
+  </div>
+<script>
+const T = {
+  "sin(x)":       { f: x => Math.sin(x), lo: -1.5, hi: 1.5 },
+  "bumpy":        { f: x => Math.sin(x) + 0.5 * Math.sin(3 * x), lo: -1.8, hi: 1.8 },
+  "bell":         { f: x => 1.4 * Math.exp(-((x - Math.PI) ** 2) / 0.8) - 0.4, lo: -1, hi: 1.4 },
+};
+const A = 0, B = 2 * Math.PI;
+const $ = id => document.getElementById(id);
+let cur = "sin(x)";
+const X = x => 50 + (x - A) / (B - A) * 570;
+const Y = v => { const o = T[cur]; return 250 - (v - o.lo) / (o.hi - o.lo) * 240; };
+const relu = z => Math.max(0, z);
+function build(n) {
+  const f = T[cur].f, k = [];
+  for (let i = 0; i <= n; i++) k.push(A + (B - A) * i / n);
+  const s = []; for (let i = 0; i < n; i++) s.push((f(k[i + 1]) - f(k[i])) / (k[i + 1] - k[i]));
+  const c = s.map((v, i) => v - (i ? s[i - 1] : 0));
+  const net = x => { let y = f(k[0]); for (let i = 0; i < n; i++) y += c[i] * relu(x - k[i]); return y; };
+  return { k, c, net };
+}
+function draw() {
+  const o = T[cur], n = parseInt($("n").value), { k, c, net } = build(n), f = o.f;
+  let t = "", a = "", err = 0;
+  for (let i = 0; i <= 600; i++) { const x = A + (B - A) * i / 600;
+    t += (i ? "L" : "M") + X(x).toFixed(1) + " " + Y(f(x)).toFixed(1);
+    a += (i ? "L" : "M") + X(x).toFixed(1) + " " + Y(net(x)).toFixed(1);
+    err = Math.max(err, Math.abs(net(x) - f(x))); }
+  $("target").setAttribute("d", t); $("approx").setAttribute("d", a);
+  $("dots").innerHTML = k.map(x => `<circle cx="${X(x)}" cy="${Y(f(x))}" r="4.5" fill="#0e3b3a"/>`).join("");
+  let h = "";
+  if ($("showh").checked) for (let i = 0; i < n; i++) {
+    h += `<path d="M${X(k[i])} ${Y(0)} L${X(B)} ${Y(c[i] * (B - k[i]))}" stroke="#534ab7" stroke-width="1.6" opacity="0.55" fill="none"/>`; }
+  $("hinges").innerHTML = h;
+  let g = "";
+  for (let x = 0; x <= 6; x++) g += `<line x1="${X(x)}" y1="10" x2="${X(x)}" y2="250" stroke="#ece8df"/><text x="${X(x)}" y="268" text-anchor="middle" font-size="13" fill="#6b7f7e">${x}</text>`;
+  for (let v = Math.ceil(o.lo * 2) / 2; v <= o.hi + 1e-9; v += 0.5) g += `<line x1="50" y1="${Y(v)}" x2="620" y2="${Y(v)}" stroke="${Math.abs(v) < 1e-9 ? "#b9c2c1" : "#ece8df"}"/><text x="44" y="${Y(v) + 4}" text-anchor="end" font-size="13" fill="#6b7f7e">${v}</text>`;
+  $("grid").innerHTML = g;
+  $("nv").textContent = n; $("sn").textContent = n; $("sp").textContent = n; $("se").textContent = err.toFixed(3);
+  parent.postMessage({ dlHeight: document.body.offsetHeight }, "*");
+}
+for (const key of Object.keys(T)) {
+  const b = document.createElement("button"); b.textContent = key; b.className = key === cur ? "on" : "";
+  b.onclick = () => { cur = key; [...$("fns").children].forEach(c => c.className = c.textContent === key ? "on" : ""); draw(); };
+  $("fns").appendChild(b);
+}
+$("n").oninput = draw; $("showh").onchange = draw;
+draw(); window.addEventListener("resize", draw);
+</script></body></html>
