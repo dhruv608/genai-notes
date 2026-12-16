@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide a 3x3 filter over an image</title>
+<style>
+  :root { --dark: #0e3b3a; --teal: #1a5c5b; --coral: #c9583a; --soft: #6b7f7e; --line: #e0ddd5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px 16px 16px; font-family: "Segoe UI", Arial, sans-serif; color: var(--dark); background: #fff; }
+  .hint { color: var(--soft); font-size: 13.5px; margin: 0 0 8px; }
+  svg { width: 100%; height: auto; display: block; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 8px; }
+  .row label { font-size: 14px; font-weight: 600; }
+  select { font: inherit; font-size: 14px; padding: 5px 8px; border-radius: 8px; border: 1.5px solid var(--teal); color: var(--dark); background: #fff; }
+  .btns button { font: inherit; font-size: 14px; font-weight: 600; padding: 7px 15px; border-radius: 999px; border: 1.5px solid var(--teal); background: #fff; color: var(--teal); cursor: pointer; margin-right: 6px; }
+  .btns button:hover { background: #eef7f7; } .btns button.main { background: var(--teal); color: #fff; }
+  .calc { margin-top: 10px; border-radius: 12px; padding: 10px 14px; background: #fdf1ec; border: 1.5px solid var(--coral); font-size: 15px; line-height: 1.7; }
+  .calc small { display: block; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--coral); }
+  .calc code { font-family: Consolas, monospace; font-size: 15px; }
+  .calc b { color: var(--coral); font-size: 18px; }
+</style></head>
+<body>
+  <p class="hint">The coral frame is the 3 &times; 3 window. Each step: multiply the 9 image numbers by the 9 filter numbers, add the 9 products, and write the sum in the feature map. Press Next, or click any cell of the feature map.</p>
+  <svg viewBox="0 0 640 245" role="img" aria-label="Image, filter and feature map">
+    <text x="118" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#0e3b3a">Image (6 &times; 6)</text>
+    <text x="318" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#0e3b3a">Filter (3 &times; 3)</text>
+    <text x="514" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#0e3b3a">Feature map (4 &times; 4)</text>
+    <text x="240" y="160" text-anchor="middle" font-size="26" font-weight="700" fill="#6b7f7e">&times;</text>
+    <text x="400" y="160" text-anchor="middle" font-size="26" font-weight="700" fill="#6b7f7e">=</text>
+    <g id="img"></g><g id="flt"></g><g id="out"></g>
+    <rect id="win" fill="none" stroke="#c9583a" stroke-width="4" rx="3"/>
+    <rect id="cur" fill="none" stroke="#c9583a" stroke-width="4" rx="3"/>
+  </svg>
+  <div class="row">
+    <label>Image <select id="pimg"><option value="edge">Left half 10, right half 0</option><option value="square">A square of 10s</option></select></label>
+    <label>Filter <select id="pflt"><option value="v">Vertical edge</option><option value="h">Horizontal edge</option><option value="s">Sum of the patch</option></select></label>
+  </div>
+  <div class="row btns">
+    <button id="prev">&larr; Back</button><button class="main" id="next">Next &rarr;</button><button id="all">Fill all</button><button id="reset">Reset</button>
+  </div>
+  <div class="calc"><small id="where">Window at row 1, column 1</small><span id="sum"></span></div>
+<script>
+const IMGS = {
+  edge: Array.from({length: 6}, () => [10, 10, 10, 0, 0, 0]),
+  square: [[0,0,0,0,0,0],[0,10,10,10,10,0],[0,10,10,10,10,0],[0,10,10,10,10,0],[0,10,10,10,10,0],[0,0,0,0,0,0]],
+};
+const FLTS = {
+  v: [[1,0,-1],[1,0,-1],[1,0,-1]],
+  h: [[1,1,1],[0,0,0],[-1,-1,-1]],
+  s: [[1,1,1],[1,1,1],[1,1,1]],
+};
+const $ = id => document.getElementById(id);
+const IX = 10, IY = 34, IC = 36;          // image grid
+const FX = 264, FY = 94, FC = 36;         // filter grid
+const OX = 422, OY = 34, OC = 46;         // output grid
+let pos = 0, done = new Set();
+function val(i, j) {
+  const A = IMGS[$("pimg").value], F = FLTS[$("pflt").value];
+  let s = 0;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) s += A[i + r][j + c] * F[r][c];
+  return s;
+}
+function cellCol(v, max) {           // teal shade for image numbers
+  if (v === 0) return ["#ffffff", "#0e3b3a"];
+  return v >= max * 0.6 ? ["#2f7774", "#ffffff"] : ["#c3dedb", "#0e3b3a"];
+}
+function outCol(v) {
+  if (v > 0) return ["#fbe3d8", "#7a2e1a"];
+  if (v < 0) return ["#e6f1fb", "#0c447c"];
+  return ["#f6f4f0", "#4a4538"];
+}
+function draw() {
+  const A = IMGS[$("pimg").value], F = FLTS[$("pflt").value];
+  const i = Math.floor(pos / 4), j = pos % 4;
+  let g = "";
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) {
+    const [f, t] = cellCol(A[r][c], 10), x = IX + c * IC, y = IY + r * IC;
+    const inside = r >= i && r < i + 3 && c >= j && c < j + 3;
+    g += `<rect x="${x}" y="${y}" width="${IC}" height="${IC}" fill="${f}" stroke="#c9c4b8"/>`;
+    g += `<text x="${x + IC/2}" y="${y + IC/2 + 5.5}" text-anchor="middle" font-size="15" font-weight="${inside ? 800 : 500}" fill="${t}">${A[r][c]}</text>`;
+  }
+  $("img").innerHTML = g;
+  g = "";
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+    const x = FX + c * FC, y = FY + r * FC;
+    g += `<rect x="${x}" y="${y}" width="${FC}" height="${FC}" fill="#fbf1d3" stroke="#d9bf6a"/>`;
+    g += `<text x="${x + FC/2}" y="${y + FC/2 + 5.5}" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5c0c">${F[r][c]}</text>`;
+  }
+  $("flt").innerHTML = g;
+  g = "";
+  for (let k = 0; k < 16; k++) {
+    const r = Math.floor(k / 4), c = k % 4, x = OX + c * OC, y = OY + r * OC;
+    const shown = done.has(k);
+    const v = val(r, c), [f, t] = shown ? outCol(v) : ["#ffffff", "#0e3b3a"];
+    g += `<rect data-k="${k}" x="${x}" y="${y}" width="${OC}" height="${OC}" fill="${f}" stroke="#c9c4b8" style="cursor:pointer"/>`;
+    if (shown) g += `<text x="${x + OC/2}" y="${y + OC/2 + 6}" text-anchor="middle" font-size="17" font-weight="700" fill="${t}" pointer-events="none">${v}</text>`;
+  }
+  g += `<text x="514" y="232" text-anchor="middle" font-size="13.5" font-weight="600" fill="#6b7f7e">coral = positive, blue = negative</text>`;
+  $("out").innerHTML = g;
+  for (const el of $("out").querySelectorAll("rect[data-k]")) el.onclick = () => { pos = +el.dataset.k; done.add(pos); draw(); };
+  const w = $("win"); w.setAttribute("x", IX + j * IC); w.setAttribute("y", IY + i * IC); w.setAttribute("width", 3 * IC); w.setAttribute("height", 3 * IC);
+  const cu = $("cur"); cu.setAttribute("x", OX + j * OC); cu.setAttribute("y", OY + i * OC); cu.setAttribute("width", OC); cu.setAttribute("height", OC);
+  // the 9 products, one row of the window per line
+  let lines = [], terms = [];
+  for (let r = 0; r < 3; r++) {
+    const parts = [];
+    for (let c = 0; c < 3; c++) {
+      const a = A[i + r][j + c], f = F[r][c];
+      parts.push(`${a}&times;${f < 0 ? "(" + f + ")" : f}`);
+      terms.push(a * f);
+    }
+    lines.push(parts.join(" + "));
+  }
+  $("where").textContent = `Window at row ${i + 1}, column ${j + 1}  (step ${pos + 1} of 16)`;
+  $("sum").innerHTML = `<code>${lines.join(" +<br>")}</code><br>= <code>${terms.join(" + ").replace(/\+ -/g, "&minus; ")}</code> = <b>${val(i, j)}</b>`;
+  parent.postMessage({ dlHeight: document.body.offsetHeight }, "*");
+}
+$("next").onclick = () => { done.add(pos); if (pos < 15) { pos++; done.add(pos); } draw(); };
+$("prev").onclick = () => { if (pos > 0) pos--; draw(); };
+$("all").onclick = () => { for (let k = 0; k < 16; k++) done.add(k); draw(); };
+$("reset").onclick = () => { pos = 0; done = new Set([0]); draw(); };
+$("pimg").onchange = $("pflt").onchange = () => draw();
+done.add(0); draw(); window.addEventListener("resize", draw);
+</script></body></html>
