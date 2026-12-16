@@ -149,7 +149,7 @@ function render() {
   if (!l) { state.id = "home"; return render(); }
   const tabs = [l.slides ? ["slides", "Notes"] : null, ["read", l.slides ? "Reference" : "Notes"], l.code.length ? ["code", "Code"] : null].filter(Boolean);
   if (!tabs.some(([k]) => k === state.tab)) state.tab = tabs[0][0];
-  setHead(`${l.unit} · ${l.pos} of ${l.of}`, l.title,
+  setHead(l.crumb || `${l.unit} · ${l.pos} of ${l.of}`, l.title,
     tabs.length > 1 ? tabs.map(([k, n]) => `<button class="${state.tab === k ? "on" : ""}" data-tab="${k}">${n}</button>`).join("") : "");
 
   if (state.tab === "read") {
