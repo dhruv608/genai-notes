@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attention weights: click a word</title>
+<style>
+  :root { --dark: #0e3b3a; --teal: #1a5c5b; --coral: #c9583a; --soft: #6b7f7e; --line: #e0ddd5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px 16px 16px; font-family: "Segoe UI", Arial, sans-serif; color: var(--dark); background: #fff; }
+  .hint { color: var(--soft); font-size: 13.5px; margin: 0 0 6px; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+  .q { cursor: pointer; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: stretch; margin-top: 8px; }
+  .sl { flex: 2 1 260px; }
+  .sl label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .sl label b { color: var(--coral); font-size: 18px; }
+  .sl small { display: block; color: var(--soft); font-size: 12.5px; margin-top: 1px; }
+  input[type=range] { width: 100%; accent-color: var(--teal); }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .st { flex: 1 1 120px; border-radius: 12px; padding: 8px 12px; background: #eef7f7; border: 1.5px solid #cfe3e1; }
+  .st small { display: block; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--teal); }
+  .st strong { font-size: 20px; line-height: 1.2; }
+  .msg { margin-top: 10px; font-size: 14.5px; font-weight: 600; min-height: 22px; }
+</style></head>
+<body>
+  <p class="hint">Click a word on the left: it is the query. The lines and bars show how much it attends to every word (its row of the attention matrix). The scores are made up by hand to show the idea, not taken from a trained model.</p>
+  <svg id="pic" viewBox="0 0 640 352" role="img" aria-label="Attention weights from one word to all words"></svg>
+  <div class="row">
+    <div class="sl"><label>Size of the scores <b id="cv">× 1</b></label><input id="c" type="range" min="-2" max="3" step="0.05" value="0"><small>Small scores give flat weights. Big scores (like forgetting to divide by √d) make one weight take almost everything.</small></div>
+  </div>
+  <div class="stats">
+    <div class="st"><small>Query word</small><strong id="sq">it</strong></div>
+    <div class="st"><small>Biggest weight</small><strong id="sb">0</strong></div>
+    <div class="st"><small>Words above 5%</small><strong id="sn">0</strong></div>
+  </div>
+  <div class="msg" id="msg"></div>
+<script>
+const W = ["The", "animal", "didn't", "cross", "the", "street", "because", "it", "was", "too", "tired"];
+const n = W.length;
+// hand-made raw scores: S[i][j] = how well query i matches key j (self gets 1)
+const S = W.map((_, i) => W.map((_, j) => (i === j ? 1 : 0)));
+const set = (i, pairs) => { for (const [j, v] of pairs) S[i][j] = v; };
+set(0, [[1, 2]]);
+set(1, [[0, 2], [10, 1.5]]);
+set(2, [[3, 2.5], [1, 1]]);
+set(3, [[1, 2], [5, 2.5], [2, 1.5]]);
+set(4, [[5, 2.5]]);
+set(5, [[4, 2], [3, 2]]);
+set(6, [[10, 1.5], [3, 1], [7, 1]]);
+set(7, [[1, 3], [5, 1.5], [10, 1]]);
+set(8, [[7, 2], [10, 2]]);
+set(9, [[10, 3]]);
+set(10, [[1, 2], [7, 2.5], [8, 1], [9, 1.5]]);
+const $ = id => document.getElementById(id);
+let sel = 7;
+const Y = i => 22 + i * 30;
+function softmax(row, c) {
+  const z = row.map(v => v * c), m = Math.max(...z), e = z.map(v => Math.exp(v - m)), s = e.reduce((a, b) => a + b, 0);
+  return e.map(v => v / s);
+}
+function draw() {
+  const c = Math.pow(2, parseFloat($("c").value));
+  $("cv").textContent = "× " + (c < 1 ? c.toFixed(2) : c.toFixed(1));
+  const w = softmax(S[sel], c);
+  let g = `<text x="120" y="12" text-anchor="end" font-size="12.5" font-weight="700" fill="#6b7f7e">QUERY</text>`;
+  g += `<text x="300" y="12" font-size="12.5" font-weight="700" fill="#6b7f7e">KEYS</text>`;
+  for (let j = 0; j < n; j++) {
+    const op = Math.max(0.04, w[j]);
+    g += `<path d="M 128 ${Y(sel) + 8} C 210 ${Y(sel) + 8}, 210 ${Y(j) + 8}, 292 ${Y(j) + 8}" fill="none" stroke="#c9583a" stroke-opacity="${op.toFixed(3)}" stroke-width="${(1 + 9 * w[j]).toFixed(2)}"/>`;
+  }
+  for (let i = 0; i < n; i++) {
+    const on = i === sel;
+    g += `<g class="q" data-i="${i}"><rect x="20" y="${Y(i) - 6}" width="106" height="26" rx="6" fill="${on ? "#c9583a" : "#eef7f7"}" stroke="${on ? "#c9583a" : "#cfe3e1"}"/>`;
+    g += `<text x="116" y="${Y(i) + 12}" text-anchor="end" font-size="15" font-weight="700" fill="${on ? "#fff" : "#0e3b3a"}">${W[i]}</text></g>`;
+    g += `<text x="300" y="${Y(i) + 13}" font-size="15" font-weight="700" fill="#0e3b3a">${W[i]}</text>`;
+    const bw = 190 * w[i];
+    g += `<rect x="372" y="${Y(i) - 3}" width="190" height="20" rx="4" fill="#f6f4f0"/>`;
+    g += `<rect x="372" y="${Y(i) - 3}" width="${bw.toFixed(1)}" height="20" rx="4" fill="#1a5c5b"/>`;
+    g += `<text x="572" y="${Y(i) + 12}" font-size="13.5" font-weight="600" fill="#4a4538">${(100 * w[i]).toFixed(1)}%</text>`;
+  }
+  $("pic").innerHTML = g;
+  document.querySelectorAll(".q").forEach(el => el.onclick = () => { sel = +el.dataset.i; draw(); });
+  const mx = Math.max(...w), top = W[w.indexOf(mx)];
+  $("sq").textContent = W[sel];
+  $("sb").textContent = (100 * mx).toFixed(0) + "% on " + top;
+  $("sn").textContent = w.filter(v => v > 0.05).length;
+  $("msg").textContent = mx > 0.97 ? "Almost one-hot: the softmax is saturated, and its gradient is nearly 0, so the model can hardly learn to change it."
+    : (mx < 0.2 ? "Very flat: the word barely prefers anything, so its output is close to a plain average." : "");
+  parent.postMessage({ dlHeight: document.body.offsetHeight }, "*");
+}
+$("c").oninput = draw;
+draw(); window.addEventListener("resize", draw);
+</script></body></html>
