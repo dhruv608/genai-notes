@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Softmax: logits to probabilities</title>
+<style>
+  :root { --dark: #0e3b3a; --teal: #1a5c5b; --coral: #c9583a; --soft: #6b7f7e; --line: #e0ddd5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px 16px 16px; font-family: "Segoe UI", Arial, sans-serif; color: var(--dark); background: #fff; }
+  .hint { color: var(--soft); font-size: 13.5px; margin: 0 0 8px; }
+  svg { width: 100%; height: auto; display: block; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 8px; }
+  .sl { flex: 1 1 170px; }
+  .sl label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .sl label b { color: var(--coral); font-size: 18px; }
+  input[type=range] { width: 100%; accent-color: var(--teal); }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .btns button { font: inherit; font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--teal); background: #fff; color: var(--teal); cursor: pointer; }
+  .btns button:hover { background: #eef7f7; }
+  .msg { margin-top: 10px; font-size: 14.5px; font-weight: 600; min-height: 22px; }
+</style></head>
+<body>
+  <p class="hint">Move the three logits (raw scores). Softmax takes e to the power of each logit, then divides by the total. The bars always add up to 100%.</p>
+  <svg viewBox="0 0 640 210" role="img" aria-label="Three logits turned into three probability bars">
+    <text x="88" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#6b7f7e">logit</text>
+    <text x="168" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#6b7f7e">e^logit</text>
+    <text x="420" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#6b7f7e">probability</text>
+    <g id="rows"></g>
+    <text id="sum" x="168" y="200" text-anchor="middle" font-size="13.5" font-weight="600" fill="#4a4538"></text>
+  </svg>
+  <div class="row">
+    <div class="sl"><label>cat <b id="v0"></b></label><input id="z0" type="range" min="-4" max="6" step="0.1" value="2"></div>
+    <div class="sl"><label>dog <b id="v1"></b></label><input id="z1" type="range" min="-4" max="6" step="0.1" value="1"></div>
+    <div class="sl"><label>horse <b id="v2"></b></label><input id="z2" type="range" min="-4" max="6" step="0.1" value="0.1"></div>
+  </div>
+  <div class="btns"><button id="add">Add 1 to every logit</button><button id="sub">Subtract 1 from every logit</button><button id="reset">Reset (2, 1, 0.1)</button></div>
+  <div class="msg" id="msg"></div>
+<script>
+const names = ["cat", "dog", "horse"], cols = ["#1a5c5b", "#c9583a", "#534ab7"], fills = ["#eef7f7", "#fdf1ec", "#eeedfe"];
+const $ = id => document.getElementById(id);
+const get = () => [0,1,2].map(i => parseFloat($("z" + i).value));
+function show() {
+  const z = get(), e = z.map(Math.exp), s = e.reduce((a, b) => a + b, 0), p = e.map(v => v / s);
+  let g = "";
+  for (let i = 0; i < 3; i++) {
+    const y = 34 + i * 52;
+    g += `<text x="10" y="${y + 26}" font-size="16" font-weight="700" fill="${cols[i]}">${names[i]}</text>`;
+    g += `<rect x="58" y="${y}" width="60" height="38" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/><text x="88" y="${y + 25}" text-anchor="middle" font-size="16" font-weight="700" fill="#3c3489">${z[i].toFixed(1)}</text>`;
+    g += `<rect x="128" y="${y}" width="80" height="38" rx="8" fill="#faeeda" stroke="#854f0b" stroke-width="1.5"/><text x="168" y="${y + 25}" text-anchor="middle" font-size="15" font-weight="700" fill="#633806">${e[i] >= 100 ? e[i].toFixed(0) : e[i].toFixed(2)}</text>`;
+    g += `<rect x="225" y="${y}" width="390" height="38" rx="8" fill="#fff" stroke="#e0ddd5"/>`;
+    g += `<rect x="225" y="${y}" width="${Math.max(2, 390 * p[i]).toFixed(1)}" height="38" rx="8" fill="${fills[i]}" stroke="${cols[i]}" stroke-width="1.6"/>`;
+    g += `<text x="${p[i] > 0.75 ? 600 : 235 + 390 * p[i]}" y="${y + 25}" text-anchor="${p[i] > 0.75 ? "end" : "start"}" font-size="16" font-weight="700" fill="${cols[i]}">${(100 * p[i]).toFixed(1)}%</text>`;
+    $("v" + i).textContent = z[i].toFixed(1);
+  }
+  $("rows").innerHTML = g;
+  $("sum").textContent = "total = " + (s >= 100 ? s.toFixed(0) : s.toFixed(2));
+  const top = p.indexOf(Math.max(...p)), gap = Math.max(...z) - [...z].sort((a, b) => b - a)[1];
+  $("msg").textContent = gap < 0.05 ? "Two logits are equal, so softmax splits their share evenly."
+    : `The biggest logit (${names[top]}) wins. It leads the next one by ${gap.toFixed(1)}, so it gets ${(100 * p[top]).toFixed(1)}%.`;
+  parent.postMessage({ dlHeight: document.body.offsetHeight }, "*");
+}
+function shift(d) {
+  for (let i = 0; i < 3; i++) { const el = $("z" + i); el.value = Math.max(-4, Math.min(6, parseFloat(el.value) + d)).toFixed(1); }
+  show();
+}
+[0,1,2].forEach(i => $("z" + i).oninput = show);
+$("add").onclick = () => shift(1); $("sub").onclick = () => shift(-1);
+$("reset").onclick = () => { $("z0").value = 2; $("z1").value = 1; $("z2").value = 0.1; show(); };
+show(); window.addEventListener("resize", show);
+</script></body></html>
