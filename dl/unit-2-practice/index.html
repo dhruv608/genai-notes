@@ -41,6 +41,41 @@
 .cl-b{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 .cl-open{background:#e8710a;color:#fff!important;border-radius:8px;padding:7px 14px;font-weight:600;text-decoration:none!important}
 .cl-dl{border:1px solid #e8b77f;color:#9a4f08!important;border-radius:8px;padding:7px 14px;font-weight:600;text-decoration:none!important}
+
+.pyc{border:1px solid var(--line);border-radius:14px;background:var(--tint);padding:18px 20px;margin:1.4em 0}
+.pyc-top{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.pyc-t{font-weight:700;color:var(--ink);font-size:1.12em}.pyc-d p{margin:.35em 0}
+.pyc-prog{min-width:190px;font-size:.92em;color:var(--soft)}.pyc-prog b{color:var(--ink)}
+.pyc-pbar{height:8px;border-radius:5px;background:#e2e7e6;margin-top:6px;overflow:hidden}.pyc-pbar i{display:block;height:100%;width:0;background:#1e7a46;transition:width .4s}
+.pyc-note{font-size:.88em;color:var(--soft);margin:8px 0 6px}
+.pyc-md{margin:1.1em 0 .4em}.pyc-md h4{font-size:1.08em;margin:1.3em 0 .3em;color:var(--ink)}.pyc-md h5{font-size:1em;margin:1.1em 0 .3em;color:var(--acc)}
+.pyc-md p{margin:.45em 0}.pyc-md ul,.pyc-md ol{margin:.4em 0 .4em 1.3em;padding:0}
+.pyc-cell{background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0 16px;overflow:hidden}
+.pyc-task{border:1.5px solid var(--acc-line)}.pyc-task.ok{border-color:#7cc39a}
+.pyc-bar{display:flex;justify-content:space-between;align-items:center;padding:7px 14px;background:#f6f8f8;border-bottom:1px solid var(--line);font-size:.82em;font-weight:700;letter-spacing:.02em;color:var(--soft)}
+.pyc-task .pyc-bar{background:var(--acc-t);color:var(--acc)}.pyc-task.ok .pyc-bar{background:#eaf7ef;color:#1e7a46}
+.pyc-st{font-weight:700}
+.pyc-edw{position:relative;font:13.5px/1.55 ui-monospace,Consolas,"Cascadia Code",monospace;background:#fbfcfc}
+.pyc-hl,.pyc-ed{margin:0;padding:12px 14px;font:inherit;white-space:pre;tab-size:4;border:0;box-sizing:border-box;width:100%}
+.pyc-hl{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:#24292f}
+.pyc-ed{position:relative;display:block;resize:none;background:transparent;color:transparent;caret-color:#111;outline:none;overflow-x:auto;overflow-y:hidden;min-height:3em}
+.pyc-ed::selection{background:#b9dcd9;color:transparent}
+.pyc-hl .k{color:#8a2be2}.pyc-hl .s{color:#1a7f37}.pyc-hl .c{color:#8c959f;font-style:italic}.pyc-hl .n{color:#c2410c}.pyc-hl .f{color:#0b6bcb}.pyc-hl .todo{background:#fff1b8;color:#8a5a00;font-style:normal;font-weight:600}
+.pyc-btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 14px;border-top:1px solid var(--line);background:#fcfcfb}
+.pyc-btns button{font:inherit;font-size:.9em;font-weight:600;border-radius:8px;padding:6px 14px;cursor:pointer;border:1px solid var(--acc-line);background:#fff;color:var(--acc)}
+.pyc-btns .pyc-run{background:var(--acc);border-color:var(--acc);color:#fff}.pyc-btns .pyc-run:disabled{opacity:.6;cursor:wait}
+.pyc-keys{margin-left:auto;font-size:.78em;color:var(--soft)}
+@media (max-width:700px),(pointer:coarse){.pyc-keys{display:none}}
+.pyc-out{border-top:1px solid var(--line);padding:10px 14px;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;color:#24292f;background:#fff;max-height:340px;overflow:auto}
+.pyc-out .ok{display:block;font-family:"Segoe UI",Inter,Arial,sans-serif;font-weight:700;color:#1e7a46;background:#eaf7ef;border-radius:8px;padding:7px 11px;margin-top:6px;white-space:normal}
+.pyc-out .bad{display:block;font-family:"Segoe UI",Inter,Arial,sans-serif;font-weight:600;color:#a33030;background:#fdeeee;border-radius:8px;padding:7px 11px;margin-top:6px;white-space:normal}
+.pyc-out .err{color:#a33030}.pyc-out .wait{color:var(--soft);font-family:"Segoe UI",Inter,Arial,sans-serif}
+.pyc-solv{border-top:1px dashed var(--acc-line);background:#fffdf5}.pyc-solv .pyc-sh{display:flex;justify-content:space-between;align-items:center;padding:7px 14px;font-size:.82em;font-weight:700;color:#8a5a00}
+.pyc-solv pre{margin:0;padding:4px 14px 12px;font:13px/1.55 ui-monospace,Consolas,monospace;white-space:pre;overflow-x:auto}
+.pyc-solv button{font:inherit;font-size:.95em;font-weight:600;border-radius:7px;padding:4px 11px;cursor:pointer;border:1px solid #e6c873;background:#fff;color:#8a5a00}
+.pyc-what{padding:0 14px 10px;font-size:.85em}.pyc-what summary{cursor:pointer;color:var(--soft);padding-top:8px}
+.pyc-what pre{margin:6px 0 0;padding:10px 12px;background:#f6f8f8;border-radius:8px;font:12.5px/1.5 ui-monospace,Consolas,monospace;white-space:pre;overflow-x:auto}
+.pyc-foot{font-size:.86em;color:var(--soft);margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -74,12 +109,357 @@
 <h2 class="c1" id="1-what-a-loss-must-be">1. What a Loss Must Be</h2>
 <p>From the tab <a href="/dl/what-a-loss-must-be/">What a Loss Must Be</a>.</p>
 <div class="practice"><div class="pr-head"><span class="pr-t">Quick check</span><span class="pr-score" data-of="5">0 of 5 right</span></div><div class="dlq" data-kind="num" data-id="07-1" data-ans="16.2" data-tol="0.05"><div class="dlq-q"><span class="dlq-n">1</span><div><p>Guess C has errors 9, 0, 0, 0, 0. Its average error size (MAE) is 1.8, the same as Guess B. What is its <strong>MSE</strong>?</p></div></div><div class="dlq-row"><input class="dlq-in" inputmode="decimal" placeholder="Your answer" aria-label="Your answer"><button class="dlq-check" type="button">Check</button></div><div class="dlq-fb" aria-live="polite"></div><div class="dlq-hint" hidden><b>Hint:</b> <p>Square every error first, then take the average of the five squares.</p></div><details class="dlq-why"><summary>Show the answer</summary><p>The squares are 81, 0, 0, 0, 0. Their average is 81 ÷ 5 = <strong>16.2</strong>. The one big miss dominates. MAE calls the two guesses equal; MSE calls Guess C much worse. That choice of <em>how to combine the errors</em> is what makes one loss different from another (rule 1).</p></details></div><div class="dlq" data-kind="choice" data-id="07-2" ><div class="dlq-q"><span class="dlq-n">2</span><div><p>Gradient descent starts at <code>w = 8</code> on the score "count the students off by more than 5 marks". The count there is 3. What happens?</p></div></div><div class="dlq-row"><div class="dlq-opts"><button type="button" class="dlq-opt" data-ok="0">The slope is negative, so <code>w</code> moves right toward 10</button><button type="button" class="dlq-opt" data-ok="1">The slope is 0, so <code>w</code> never moves</button><button type="button" class="dlq-opt" data-ok="0">The slope is positive, so <code>w</code> moves left</button><button type="button" class="dlq-opt" data-ok="0">It jumps straight to the best <code>w</code></button></div></div><div class="dlq-fb" aria-live="polite"></div><div class="dlq-hint" hidden><b>Hint:</b> <p>Nudge <code>w</code> from 8 to 8.01. Does the count change?</p></div><details class="dlq-why"><summary>Show the answer</summary><p>A tiny nudge leaves the same 3 students badly wrong, so the count does not change and the slope is <strong>0</strong>. The update is <code>w = 8 − 0.01 × 0 = 8</code>, forever. A flat staircase gives no direction (rule 3).</p></details></div><div class="dlq" data-kind="choice" data-id="07-3" ><div class="dlq-q"><span class="dlq-n">3</span><div><p>Which of these scores can gradient descent use as a loss?</p></div></div><div class="dlq-row"><div class="dlq-opts"><button type="button" class="dlq-opt" data-ok="0">The number of wrong answers</button><button type="button" class="dlq-opt" data-ok="0">1 − accuracy</button><button type="button" class="dlq-opt" data-ok="1">The mean absolute error (MAE)</button><button type="button" class="dlq-opt" data-ok="0">The MSE rounded to the nearest 10</button></div></div><div class="dlq-fb" aria-live="polite"></div><div class="dlq-hint" hidden><b>Hint:</b> <p>Rounding and counting both create flat steps. Look for the one with a slope that points somewhere almost everywhere.</p></div><details class="dlq-why"><summary>Show the answer</summary><p><strong>MAE.</strong> It has one sharp corner at 0, but everywhere else its slope points toward the bottom. The other three are staircases: counting, <code>1 − accuracy</code> (accuracy is a count too) and rounding all make flat regions where the slope is 0.</p></details></div><div class="dlq" data-kind="num" data-id="07-4" data-ans="80" data-tol="0.5"><div class="dlq-q"><span class="dlq-n">4</span><div><p>The spam rule is "spam if links &gt; t". The emails have 0, 0, 1, 1, 2, 3 links (real) and 2, 4, 5, 7 links (spam). What is the accuracy at <code>t = 4.5</code>, in %?</p></div></div><div class="dlq-row"><input class="dlq-in" inputmode="decimal" placeholder="Your answer" aria-label="Your answer"><button class="dlq-check" type="button">Check</button></div><div class="dlq-fb" aria-live="polite"></div><div class="dlq-hint" hidden><b>Hint:</b> <p>Only emails with 5 or more links are called spam. Count the right answers out of 10.</p></div><details class="dlq-why"><summary>Show the answer</summary><p>The six real emails are all called "not spam": 6 right. Of the spam emails, 5 and 7 are caught, while 2 and 4 are missed: 2 right. That is 8 of 10 = <strong>80%</strong>.</p></details></div><div class="dlq" data-kind="choice" data-id="07-5" ><div class="dlq-q"><span class="dlq-n">5</span><div><p>You tell your manager "the model is 94% accurate". In this sentence, accuracy is used as a...</p></div></div><div class="dlq-row"><div class="dlq-opts"><button type="button" class="dlq-opt" data-ok="0">loss</button><button type="button" class="dlq-opt" data-ok="1">metric</button><button type="button" class="dlq-opt" data-ok="0">threshold</button><button type="button" class="dlq-opt" data-ok="0">slope</button></div></div><div class="dlq-fb" aria-live="polite"></div><div class="dlq-hint" hidden><b>Hint:</b> <p>Is anybody running gradient descent on this number, or is it for people to read?</p></div><details class="dlq-why"><summary>Show the answer</summary><p>A <strong>metric</strong>: a number for people. It does not need a slope, because nobody trains on it. The model was trained on a different number (a loss such as cross-entropy). In classification the loss and the metric are always different.</p></details></div></div>
-<div class="colab"><div class="cl-t">Try it in Colab</div><div class="cl-d"><p>Run both experiments from this tab, change the numbers, then two coding exercises with automatic checks: write <strong>MAE</strong> yourself and watch gradient descent use it, and find the best spam threshold by trying every value.</p></div><div class="cl-b"><a class="cl-open" href="https://colab.research.google.com/github/dhruv608/genai-notes/blob/main/dl/notebooks/07_what_a_loss_must_be.ipynb" target="_blank" rel="noopener">Open in Colab</a><a class="cl-dl" href="/dl/notebooks/07_what_a_loss_must_be.ipynb" download>Download notebook</a></div></div>
+<div class="pyc" data-nb="07_what_a_loss_must_be" data-tasks="2"><div class="pyc-top"><div><div class="pyc-t">Code it yourself</div><div class="pyc-d"><p>Run both experiments from this tab, change the numbers, then two coding exercises with automatic checks: write <strong>MAE</strong> yourself and watch gradient descent use it, and find the best spam threshold by trying every value.</p></div></div><div class="pyc-prog"><b>0 of 2</b> tasks done<div class="pyc-pbar"><i></i></div></div></div><div class="pyc-note">Python runs right here in your browser: nothing to install. Edit any code box and press <b>Run</b>. Your code and ticks are saved in this browser.</div><div class="pyc-md"><h4>Unit 2: the two experiments from the notes</h4>
+<p><strong>Experiment 1.</strong> Gradient descent on two scores for the five students: MSE (a smooth bowl) and
+"count the students off by more than 5 marks" (a staircase). We start both at <code>w = 8</code>.</p></div><div class="pyc-cell" data-k="1"><div class="pyc-bar"><span class="pyc-lab">Code · edit it and run</span><span class="pyc-st"></span></div><div class="pyc-edw"><pre class="pyc-hl" aria-hidden="true"></pre><textarea class="pyc-ed" spellcheck="false" autocapitalize="off" autocomplete="off">import numpy as np
+
+hours = np.array([1, 2, 3, 4, 5])
+marks = np.array([32, 38, 52, 58, 71])
+b = 20                                    # keep b fixed, move only w
+
+def mse(w):
+    return np.mean((w * hours + b - marks) ** 2)
+
+def mistakes(w):                          # students off by more than 5 marks
+    return np.sum(np.abs(w * hours + b - marks) &gt; 5)
+
+def slope(loss, w):                       # nudge w and see what happens
+    return (loss(w + 0.01) - loss(w)) / 0.01
+
+for name, loss in [(&quot;MSE&quot;, mse), (&quot;mistakes&quot;, mistakes)]:
+    w = 8.0
+    print(name, &quot;at w=8:&quot;, loss(w), &quot; slope:&quot;, round(slope(loss, w), 1))
+    for step in range(100):               # gradient descent, lr = 0.01
+        w = w - 0.01 * slope(loss, w)
+    print(&quot;   after 100 steps: w =&quot;, round(w, 2), &quot; loss =&quot;, round(loss(w), 2))</textarea></div><script type="text/x-python" class="pyc-orig">import numpy as np
+
+hours = np.array([1, 2, 3, 4, 5])
+marks = np.array([32, 38, 52, 58, 71])
+b = 20                                    # keep b fixed, move only w
+
+def mse(w):
+    return np.mean((w * hours + b - marks) ** 2)
+
+def mistakes(w):                          # students off by more than 5 marks
+    return np.sum(np.abs(w * hours + b - marks) > 5)
+
+def slope(loss, w):                       # nudge w and see what happens
+    return (loss(w + 0.01) - loss(w)) / 0.01
+
+for name, loss in [("MSE", mse), ("mistakes", mistakes)]:
+    w = 8.0
+    print(name, "at w=8:", loss(w), " slope:", round(slope(loss, w), 1))
+    for step in range(100):               # gradient descent, lr = 0.01
+        w = w - 0.01 * slope(loss, w)
+    print("   after 100 steps: w =", round(w, 2), " loss =", round(loss(w), 2))</script><div class="pyc-btns"><button class="pyc-run">▶ Run</button><button class="pyc-reset">Reset</button><span class="pyc-keys">Ctrl + Enter runs</span></div><div class="pyc-out" hidden></div></div><div class="pyc-md"><p>MSE walks to <code>w = 10.01</code>. The count of mistakes sees a slope of 0 and never moves.</p>
+<p><strong>Experiment 2.</strong> Accuracy of the one-knob spam rule <em>"spam if links &gt; t"</em> on the ten emails.</p></div><div class="pyc-cell" data-k="2"><div class="pyc-bar"><span class="pyc-lab">Code · edit it and run</span><span class="pyc-st"></span></div><div class="pyc-edw"><pre class="pyc-hl" aria-hidden="true"></pre><textarea class="pyc-ed" spellcheck="false" autocapitalize="off" autocomplete="off">links = np.array([0, 0, 1, 1, 2, 3, 2, 4, 5, 7])   # links in each email
+spam  = np.array([0, 0, 0, 0, 0, 0, 1, 1, 1, 1])   # 1 = spam
+
+def accuracy(t):                  # the model: &quot;spam if links &gt; t&quot;
+    said_spam = (links &gt; t).astype(int)
+    return np.mean(said_spam == spam)
+
+for t in [1.5, 2.4, 2.41, 2.999, 3.0, 5.5]:
+    print(&quot;t =&quot;, t, &quot; accuracy =&quot;, accuracy(t))
+
+print(&quot;slope at t = 2.4:&quot;, (accuracy(2.41) - accuracy(2.4)) / 0.01)</textarea></div><script type="text/x-python" class="pyc-orig">links = np.array([0, 0, 1, 1, 2, 3, 2, 4, 5, 7])   # links in each email
+spam  = np.array([0, 0, 0, 0, 0, 0, 1, 1, 1, 1])   # 1 = spam
+
+def accuracy(t):                  # the model: "spam if links > t"
+    said_spam = (links > t).astype(int)
+    return np.mean(said_spam == spam)
+
+for t in [1.5, 2.4, 2.41, 2.999, 3.0, 5.5]:
+    print("t =", t, " accuracy =", accuracy(t))
+
+print("slope at t = 2.4:", (accuracy(2.41) - accuracy(2.4)) / 0.01)</script><div class="pyc-btns"><button class="pyc-run">▶ Run</button><button class="pyc-reset">Reset</button><span class="pyc-keys">Ctrl + Enter runs</span></div><div class="pyc-out" hidden></div></div><div class="pyc-md"><p><strong>Try changing things:</strong> start the first experiment at <code>w = 12</code> instead of 8, or move the threshold in the
+second one. The MSE run always finds its way back to about 10; the staircase and accuracy never move.</p>
+<h4>Unit 3: exercises</h4>
+<h5>Exercise 1: MAE can be learned from</h5>
+<p>The notes say the mean absolute error (MAE) has a sharp corner but is still a fine loss, because its slope
+points the right way everywhere else. Check it yourself.</p>
+<p>Write <code>mae(w)</code>: the <strong>average of the absolute errors</strong> <code>|w × hours + b − marks|</code> (use <code>np.abs</code> and <code>np.mean</code>).
+Then the cell runs gradient descent on it, starting at <code>w = 8</code>.</p></div><div class="pyc-cell pyc-task" data-k="3"><div class="pyc-bar"><span class="pyc-lab">Task 1 · your code</span><span class="pyc-st"></span></div><div class="pyc-edw"><pre class="pyc-hl" aria-hidden="true"></pre><textarea class="pyc-ed" spellcheck="false" autocapitalize="off" autocomplete="off">def mae(w):
+    return None   # TODO: your code here
+
+if mae(8.0) is not None:
+    w = 8.0
+    print(&quot;MAE at w=8:&quot;, round(mae(w), 2), &quot; slope:&quot;, round(slope(mae, w), 2))
+    for step in range(300):
+        w = w - 0.01 * slope(mae, w)
+    print(&quot;after 300 steps: w =&quot;, round(w, 2), &quot; MAE =&quot;, round(mae(w), 2))</textarea></div><script type="text/x-python" class="pyc-orig">def mae(w):
+    return None   # TODO: your code here
+
+if mae(8.0) is not None:
+    w = 8.0
+    print("MAE at w=8:", round(mae(w), 2), " slope:", round(slope(mae, w), 2))
+    for step in range(300):
+        w = w - 0.01 * slope(mae, w)
+    print("after 300 steps: w =", round(w, 2), " MAE =", round(mae(w), 2))</script><div class="pyc-btns"><button class="pyc-run">▶ Run &amp; check</button><button class="pyc-sol-b">Show solution</button><script type="text/x-python" class="pyc-sol">def mae(w):
+    return np.mean(np.abs(w * hours + b - marks))
+
+if mae(8.0) is not None:
+    w = 8.0
+    print("MAE at w=8:", round(mae(w), 2), " slope:", round(slope(mae, w), 2))
+    for step in range(300):
+        w = w - 0.01 * slope(mae, w)
+    print("after 300 steps: w =", round(w, 2), " MAE =", round(mae(w), 2))</script><script type="text/x-python" class="pyc-chk">assert mae(8.0) is not None, "mae(w) still returns None: write the formula."
+assert abs(mae(8.0) - 6.2) < 1e-6, f"mae(8) should be 6.2, you got {mae(8.0)}. Did you take np.abs before np.mean?"
+assert slope(mae, 8.0) < -1, "At w = 8 the slope should be clearly negative (about -3), so w moves right."
+assert 9.5 < w < 10.6, f"After 300 steps w should be close to 10, you got {w:.2f}."
+print("✓ Exercise 1 passed: MAE has a slope that points somewhere, so gradient descent can use it.")</script><button class="pyc-reset">Reset</button><span class="pyc-keys">Ctrl + Enter runs</span></div><div class="pyc-out" hidden></div><details class="pyc-what"><summary>What does the check test?</summary><pre>assert mae(8.0) is not None, &quot;mae(w) still returns None: write the formula.&quot;
+assert abs(mae(8.0) - 6.2) &lt; 1e-6, f&quot;mae(8) should be 6.2, you got {mae(8.0)}. Did you take np.abs before np.mean?&quot;
+assert slope(mae, 8.0) &lt; -1, &quot;At w = 8 the slope should be clearly negative (about -3), so w moves right.&quot;
+assert 9.5 &lt; w &lt; 10.6, f&quot;After 300 steps w should be close to 10, you got {w:.2f}.&quot;
+print(&quot;✓ Exercise 1 passed: MAE has a slope that points somewhere, so gradient descent can use it.&quot;)</pre></details></div><div class="pyc-md"><p>Notice the slope is a steady <strong>−3</strong> at <code>w = 8</code>, not −44 like MSE. MAE pushes the same amount however big the
+error is. You will see why that matters in <strong>"Regression Losses and Outliers"</strong>.</p>
+<h5>Exercise 2: you can search a metric, but not walk down it</h5>
+<p>Gradient descent cannot use accuracy. But with <strong>one</strong> knob you can simply <em>try every value</em>.
+Find the threshold <code>t</code> with the best accuracy: try <code>t</code> from 0 to 8 in steps of 0.1
+(<code>np.arange(0, 8, 0.1)</code>), keep the best one.</p></div><div class="pyc-cell pyc-task" data-k="4"><div class="pyc-bar"><span class="pyc-lab">Task 2 · your code</span><span class="pyc-st"></span></div><div class="pyc-edw"><pre class="pyc-hl" aria-hidden="true"></pre><textarea class="pyc-ed" spellcheck="false" autocapitalize="off" autocomplete="off">best_t, best_acc = None, 0.0
+# TODO: loop over the t values, call accuracy(t), keep the best
+print(&quot;best t:&quot;, best_t, &quot; best accuracy:&quot;, best_acc)</textarea></div><script type="text/x-python" class="pyc-orig">best_t, best_acc = None, 0.0
+# TODO: loop over the t values, call accuracy(t), keep the best
+print("best t:", best_t, " best accuracy:", best_acc)</script><div class="pyc-btns"><button class="pyc-run">▶ Run &amp; check</button><button class="pyc-sol-b">Show solution</button><script type="text/x-python" class="pyc-sol">best_t, best_acc = None, 0.0
+for t in np.arange(0, 8, 0.1):
+    a = accuracy(t)
+    if a > best_acc:
+        best_t, best_acc = t, a
+print("best t:", best_t, " best accuracy:", best_acc)</script><script type="text/x-python" class="pyc-chk">assert best_t is not None, "best_t is still None: write the loop."
+assert abs(best_acc - 0.9) < 1e-9, f"The best accuracy should be 0.9, you got {best_acc}."
+assert 3 <= best_t < 4, f"The best t should be between 3 and 4, you got {best_t}."
+print("✓ Exercise 2 passed: the best threshold is between 3 and 4, with 90% accuracy.")</script><button class="pyc-reset">Reset</button><span class="pyc-keys">Ctrl + Enter runs</span></div><div class="pyc-out" hidden></div><details class="pyc-what"><summary>What does the check test?</summary><pre>assert best_t is not None, &quot;best_t is still None: write the loop.&quot;
+assert abs(best_acc - 0.9) &lt; 1e-9, f&quot;The best accuracy should be 0.9, you got {best_acc}.&quot;
+assert 3 &lt;= best_t &lt; 4, f&quot;The best t should be between 3 and 4, you got {best_t}.&quot;
+print(&quot;✓ Exercise 2 passed: the best threshold is between 3 and 4, with 90% accuracy.&quot;)</pre></details></div><div class="pyc-md"><p>Trying every value works for <strong>one</strong> knob with 80 tries. A real network has millions of knobs, and trying every
+combination is impossible. That is exactly why we need a loss with a slope.</p></div><div class="pyc-foot">Prefer a notebook? <a href="https://colab.research.google.com/github/dhruv608/genai-notes/blob/main/dl/notebooks/07_what_a_loss_must_be.ipynb" target="_blank" rel="noopener">Open it in Google Colab</a> · <a href="/dl/notebooks/07_what_a_loss_must_be.ipynb" download>download .ipynb</a></div></div>
 <hr />
 <h2 class="c2" id="2-unit-2-assignment-build-your-own-loss-toolbox">2. Unit 2 Assignment: Build Your Own Loss Toolbox</h2>
-<p>Time to check what stuck. Open the notebook and build the whole Unit 2 toolbox <strong>from memory</strong>: MSE and MAE, sigmoid, a softmax that does not break on big numbers, binary and categorical cross-entropy, the slope <code>p − y</code>, and finally a small classifier trained with your own losses and an L2 penalty.</p>
-<p>Each of the five tasks has a check cell that prints ✓ when you are right, so you always know where you stand. A solution is hidden under every task, but try first: getting stuck and finding your way out is where the learning happens.</p>
-<div class="colab"><div class="cl-t">Try it in Colab</div><div class="cl-d"><p><strong>5 tasks, about 45 minutes.</strong> Goal of the last task: train a 3-class classifier to at least 90% test accuracy using only the functions you wrote.</p></div><div class="cl-b"><a class="cl-open" href="https://colab.research.google.com/github/dhruv608/genai-notes/blob/main/dl/notebooks/12_unit2_assignment.ipynb" target="_blank" rel="noopener">Open in Colab</a><a class="cl-dl" href="/dl/notebooks/12_unit2_assignment.ipynb" download>Download notebook</a></div></div></article></div><div class="pn"><a class="pv" href="/dl/regularization-and-choosing-a-loss/" data-go="dl12"><small>← Previous</small><b>Regularization and Choosing a Loss</b></a><a class="nx" href="/dl/the-neuron-and-logistic-regression/" data-go="dl13"><small>Next →</small><b>The Neuron and Logistic Regression</b></a></div></div>
+<p>Time to check what stuck. Build the whole Unit 2 toolbox <strong>from memory</strong>: MSE and MAE, sigmoid, a softmax that does not break on big numbers, binary and categorical cross-entropy, the slope <code>p − y</code>, and finally a small classifier trained with your own losses and an L2 penalty.</p>
+<p>Write your code in each task box and press <strong>Run &amp; check</strong>: it tells you right away if you got it. <strong>Show solution</strong> is there when you are really stuck, but try first: getting stuck and finding your way out is where the learning happens.</p>
+<div class="pyc" data-nb="12_unit2_assignment" data-tasks="5"><div class="pyc-top"><div><div class="pyc-t">Code it yourself</div><div class="pyc-d"><p><strong>5 tasks, about 45 minutes.</strong> Goal of the last task: train a 3-class classifier to at least 90% test accuracy using only the functions you wrote.</p></div></div><div class="pyc-prog"><b>0 of 5</b> tasks done<div class="pyc-pbar"><i></i></div></div></div><div class="pyc-note">Python runs right here in your browser: nothing to install. Edit any code box and press <b>Run</b>. Your code and ticks are saved in this browser.</div><div class="pyc-cell" data-k="1"><div class="pyc-bar"><span class="pyc-lab">Code · edit it and run</span><span class="pyc-st"></span></div><div class="pyc-edw"><pre class="pyc-hl" aria-hidden="true"></pre><textarea class="pyc-ed" spellcheck="false" autocapitalize="off" autocomplete="off">import numpy as np
+np.set_printoptions(precision=4, suppress=True)</textarea></div><script type="text/x-python" class="pyc-orig">import numpy as np
+np.set_printoptions(precision=4, suppress=True)</script><div class="pyc-btns"><button class="pyc-run">▶ Run</button><button class="pyc-reset">Reset</button><span class="pyc-keys">Ctrl + Enter runs</span></div><div class="pyc-out" hidden></div></div><div class="pyc-md"><h4>Task 1: MSE and MAE</h4>
+<p><code>y_hat</code> and <code>y</code> are arrays of the same shape. Return one number each.</p></div><div class="pyc-cell pyc-task" data-k="2"><div class="pyc-bar"><span class="pyc-lab">Task 1 · your code</span><span class="pyc-st"></span></div><div class="pyc-edw"><pre class="pyc-hl" aria-hidden="true"></pre><textarea class="pyc-ed" spellcheck="false" autocapitalize="off" autocomplete="off">def mse(y_hat, y):
+    return None   # TODO: mean of the squared errors
+
+def mae(y_hat, y):
+    return None   # TODO: mean of the absolute errors
+
+print(mse(np.array([30., 40, 50, 60, 70]), np.array([32., 38, 52, 58, 71])))</textarea></div><script type="text/x-python" class="pyc-orig">def mse(y_hat, y):
+    return None   # TODO: mean of the squared errors
+
+def mae(y_hat, y):
+    return None   # TODO: mean of the absolute errors
+
+print(mse(np.array([30., 40, 50, 60, 70]), np.array([32., 38, 52, 58, 71])))</script><div class="pyc-btns"><button class="pyc-run">▶ Run &amp; check</button><button class="pyc-sol-b">Show solution</button><script type="text/x-python" class="pyc-sol">def mse(y_hat, y):
+    return np.mean((y_hat - y) ** 2)
+
+def mae(y_hat, y):
+    return np.mean(np.abs(y_hat - y))
+
+print(mse(np.array([30., 40, 50, 60, 70]), np.array([32., 38, 52, 58, 71])))</script><script type="text/x-python" class="pyc-chk">y_hat, y = np.array([30., 40, 50, 60, 70]), np.array([32., 38, 52, 58, 71])
+assert mse(y_hat, y) is not None and mae(y_hat, y) is not None, "Write both functions first."
+assert np.isclose(mse(y_hat, y), 3.4), f"MSE should be 3.4 (Guess A from the notes), got {mse(y_hat, y)}"
+assert np.isclose(mae(y_hat, y), 1.8), f"MAE should be 1.8, got {mae(y_hat, y)}"
+assert np.isclose(mse(np.array([9., 0, 0, 0, 0]), np.zeros(5)), 16.2), "MSE of errors 9,0,0,0,0 should be 16.2"
+print("✓ Task 1 passed")</script><button class="pyc-reset">Reset</button><span class="pyc-keys">Ctrl + Enter runs</span></div><div class="pyc-out" hidden></div><details class="pyc-what"><summary>What does the check test?</summary><pre>y_hat, y = np.array([30., 40, 50, 60, 70]), np.array([32., 38, 52, 58, 71])
+assert mse(y_hat, y) is not None and mae(y_hat, y) is not None, &quot;Write both functions first.&quot;
+assert np.isclose(mse(y_hat, y), 3.4), f&quot;MSE should be 3.4 (Guess A from the notes), got {mse(y_hat, y)}&quot;
+assert np.isclose(mae(y_hat, y), 1.8), f&quot;MAE should be 1.8, got {mae(y_hat, y)}&quot;
+assert np.isclose(mse(np.array([9., 0, 0, 0, 0]), np.zeros(5)), 16.2), &quot;MSE of errors 9,0,0,0,0 should be 16.2&quot;
+print(&quot;✓ Task 1 passed&quot;)</pre></details></div><div class="pyc-md"><h4>Task 2: sigmoid and a safe softmax</h4>
+<ul>
+<li><code>sigmoid(z)</code> works on a number or an array.</li>
+<li><code>softmax(Z)</code> takes a 2-D array of logits, shape <code>(batch, classes)</code>, and turns <strong>each row</strong> into probabilities.
+  It must not return <code>nan</code> for big logits such as <code>[1000, 1001]</code>. (Hint from the notes: subtracting the largest
+  logit of each row changes nothing in the answer.) Use <code>axis=1, keepdims=True</code>.</li>
+</ul></div><div class="pyc-cell pyc-task" data-k="3"><div class="pyc-bar"><span class="pyc-lab">Task 2 · your code</span><span class="pyc-st"></span></div><div class="pyc-edw"><pre class="pyc-hl" aria-hidden="true"></pre><textarea class="pyc-ed" spellcheck="false" autocapitalize="off" autocomplete="off">def sigmoid(z):
+    return None   # TODO
+
+def softmax(Z):
+    return None   # TODO: subtract the row max, exp, divide by the row sum
+
+print(softmax(np.array([[2.0, 1.0, 0.1]])))</textarea></div><script type="text/x-python" class="pyc-orig">def sigmoid(z):
+    return None   # TODO
+
+def softmax(Z):
+    return None   # TODO: subtract the row max, exp, divide by the row sum
+
+print(softmax(np.array([[2.0, 1.0, 0.1]])))</script><div class="pyc-btns"><button class="pyc-run">▶ Run &amp; check</button><button class="pyc-sol-b">Show solution</button><script type="text/x-python" class="pyc-sol">def sigmoid(z):
+    return 1 / (1 + np.exp(-z))
+
+def softmax(Z):
+    Z = Z - Z.max(axis=1, keepdims=True)
+    e = np.exp(Z)
+    return e / e.sum(axis=1, keepdims=True)
+
+print(softmax(np.array([[2.0, 1.0, 0.1]])))</script><script type="text/x-python" class="pyc-chk">assert sigmoid(0.0) is not None and softmax(np.zeros((1, 2))) is not None, "Write both functions first."
+assert np.isclose(sigmoid(0.0), 0.5) and np.isclose(sigmoid(2.0), 0.8808, atol=1e-4), "sigmoid(0) = 0.5, sigmoid(2) ≈ 0.8808"
+p = softmax(np.array([[2.0, 1.0, 0.1], [0.0, 0.0, 0.0]]))
+assert p.shape == (2, 3), f"softmax must keep the shape (2, 3), got {p.shape}"
+assert np.allclose(p.sum(axis=1), 1), "each row must add up to 1"
+assert np.allclose(p[0], [0.659, 0.2424, 0.0986], atol=1e-3), f"softmax([2, 1, 0.1]) should be about [0.659, 0.242, 0.099], got {p[0]}"
+big = softmax(np.array([[1000.0, 1001.0]]))
+assert not np.isnan(big).any(), "softmax([1000, 1001]) gave nan: subtract the largest logit of each row first"
+assert np.allclose(big, [[0.2689, 0.7311]], atol=1e-4)
+print("✓ Task 2 passed")</script><button class="pyc-reset">Reset</button><span class="pyc-keys">Ctrl + Enter runs</span></div><div class="pyc-out" hidden></div><details class="pyc-what"><summary>What does the check test?</summary><pre>assert sigmoid(0.0) is not None and softmax(np.zeros((1, 2))) is not None, &quot;Write both functions first.&quot;
+assert np.isclose(sigmoid(0.0), 0.5) and np.isclose(sigmoid(2.0), 0.8808, atol=1e-4), &quot;sigmoid(0) = 0.5, sigmoid(2) ≈ 0.8808&quot;
+p = softmax(np.array([[2.0, 1.0, 0.1], [0.0, 0.0, 0.0]]))
+assert p.shape == (2, 3), f&quot;softmax must keep the shape (2, 3), got {p.shape}&quot;
+assert np.allclose(p.sum(axis=1), 1), &quot;each row must add up to 1&quot;
+assert np.allclose(p[0], [0.659, 0.2424, 0.0986], atol=1e-3), f&quot;softmax([2, 1, 0.1]) should be about [0.659, 0.242, 0.099], got {p[0]}&quot;
+big = softmax(np.array([[1000.0, 1001.0]]))
+assert not np.isnan(big).any(), &quot;softmax([1000, 1001]) gave nan: subtract the largest logit of each row first&quot;
+assert np.allclose(big, [[0.2689, 0.7311]], atol=1e-4)
+print(&quot;✓ Task 2 passed&quot;)</pre></details></div><div class="pyc-md"><h4>Task 3: binary cross-entropy</h4>
+<p><code>p</code> holds the predicted probabilities of "yes" and <code>y</code> the true labels (0 or 1). Return the <strong>average</strong> loss.
+A probability of exactly 0 or 1 would give <code>log(0)</code>, so first clip <code>p</code> into <code>[1e-7, 1 − 1e-7]</code> with <code>np.clip</code>.</p></div><div class="pyc-cell pyc-task" data-k="4"><div class="pyc-bar"><span class="pyc-lab">Task 3 · your code</span><span class="pyc-st"></span></div><div class="pyc-edw"><pre class="pyc-hl" aria-hidden="true"></pre><textarea class="pyc-ed" spellcheck="false" autocapitalize="off" autocomplete="off">def bce(p, y):
+    return None   # TODO
+
+print(bce(np.array([0.9, 0.2, 0.7, 0.4]), np.array([1, 0, 1, 1])))</textarea></div><script type="text/x-python" class="pyc-orig">def bce(p, y):
+    return None   # TODO
+
+print(bce(np.array([0.9, 0.2, 0.7, 0.4]), np.array([1, 0, 1, 1])))</script><div class="pyc-btns"><button class="pyc-run">▶ Run &amp; check</button><button class="pyc-sol-b">Show solution</button><script type="text/x-python" class="pyc-sol">def bce(p, y):
+    p = np.clip(p, 1e-7, 1 - 1e-7)
+    return -np.mean(y * np.log(p) + (1 - y) * np.log(1 - p))
+
+print(bce(np.array([0.9, 0.2, 0.7, 0.4]), np.array([1, 0, 1, 1])))</script><script type="text/x-python" class="pyc-chk">assert bce(np.array([0.5]), np.array([1])) is not None, "Write the function first."
+assert np.isclose(bce(np.array([0.5]), np.array([1])), np.log(2)), "one 50/50 guess should cost ln 2 ≈ 0.693"
+assert np.isclose(bce(np.array([0.9, 0.2, 0.7, 0.4]), np.array([1, 0, 1, 1])), 0.4004, atol=1e-4), "check the formula: −mean(y·log p + (1−y)·log(1−p))"
+assert np.isfinite(bce(np.array([1.0, 0.0]), np.array([0, 1]))), "a 100% wrong answer must give a big number, not inf: clip p first"
+print("✓ Task 3 passed")</script><button class="pyc-reset">Reset</button><span class="pyc-keys">Ctrl + Enter runs</span></div><div class="pyc-out" hidden></div><details class="pyc-what"><summary>What does the check test?</summary><pre>assert bce(np.array([0.5]), np.array([1])) is not None, &quot;Write the function first.&quot;
+assert np.isclose(bce(np.array([0.5]), np.array([1])), np.log(2)), &quot;one 50/50 guess should cost ln 2 ≈ 0.693&quot;
+assert np.isclose(bce(np.array([0.9, 0.2, 0.7, 0.4]), np.array([1, 0, 1, 1])), 0.4004, atol=1e-4), &quot;check the formula: −mean(y·log p + (1−y)·log(1−p))&quot;
+assert np.isfinite(bce(np.array([1.0, 0.0]), np.array([0, 1]))), &quot;a 100% wrong answer must give a big number, not inf: clip p first&quot;
+print(&quot;✓ Task 3 passed&quot;)</pre></details></div><div class="pyc-md"><h4>Task 4: categorical cross-entropy and its slope</h4>
+<ul>
+<li><code>cross_entropy(Z, y)</code>: <code>Z</code> is a batch of logits <code>(batch, classes)</code>, <code>y</code> holds the <strong>index</strong> of the true class
+  for each row (for example <code>[0, 2, 1]</code>). Return the average of <code>−log(probability given to the true class)</code>.
+  Use your <code>softmax</code>, and <code>P[np.arange(len(y)), y]</code> to pick one probability per row.</li>
+<li><code>ce_grad(Z, y)</code>: the slope of that average loss with respect to <code>Z</code>: <code>(P − Y) / batch</code>, where <code>Y</code> is the
+  one-hot version of <code>y</code>.</li>
+</ul></div><div class="pyc-cell pyc-task" data-k="5"><div class="pyc-bar"><span class="pyc-lab">Task 4 · your code</span><span class="pyc-st"></span></div><div class="pyc-edw"><pre class="pyc-hl" aria-hidden="true"></pre><textarea class="pyc-ed" spellcheck="false" autocapitalize="off" autocomplete="off">def cross_entropy(Z, y):
+    return None   # TODO
+
+def ce_grad(Z, y):
+    return None   # TODO: (P − one_hot) / batch
+
+Z = np.array([[2.0, 1.0, 0.1], [0.5, 2.5, 0.3], [0.2, 0.4, 3.0]])
+y = np.array([0, 1, 2])
+print(&quot;loss:&quot;, cross_entropy(Z, y))</textarea></div><script type="text/x-python" class="pyc-orig">def cross_entropy(Z, y):
+    return None   # TODO
+
+def ce_grad(Z, y):
+    return None   # TODO: (P − one_hot) / batch
+
+Z = np.array([[2.0, 1.0, 0.1], [0.5, 2.5, 0.3], [0.2, 0.4, 3.0]])
+y = np.array([0, 1, 2])
+print("loss:", cross_entropy(Z, y))</script><div class="pyc-btns"><button class="pyc-run">▶ Run &amp; check</button><button class="pyc-sol-b">Show solution</button><script type="text/x-python" class="pyc-sol">def cross_entropy(Z, y):
+    P = softmax(Z)
+    return -np.mean(np.log(P[np.arange(len(y)), y] + 1e-12))
+
+def ce_grad(Z, y):
+    P = softmax(Z)
+    Y = np.zeros_like(P)
+    Y[np.arange(len(y)), y] = 1
+    return (P - Y) / len(y)
+
+Z = np.array([[2.0, 1.0, 0.1], [0.5, 2.5, 0.3], [0.2, 0.4, 3.0]])
+y = np.array([0, 1, 2])
+print("loss:", cross_entropy(Z, y))</script><script type="text/x-python" class="pyc-chk">assert cross_entropy(Z, y) is not None and ce_grad(Z, y) is not None, "Write both functions first."
+assert np.isclose(cross_entropy(Z, y), 0.2546, atol=1e-4), f"loss should be about 0.2546, got {cross_entropy(Z, y)}"
+G = ce_grad(Z, y)
+assert G.shape == Z.shape, f"the slope has the same shape as Z, {Z.shape}; got {G.shape}"
+num = np.zeros_like(Z)  # check your slope by nudging every logit (the way the notes check slopes)
+for i in range(3):
+    for j in range(3):
+        d = np.zeros_like(Z); d[i, j] = 1e-5
+        num[i, j] = (cross_entropy(Z + d, y) - cross_entropy(Z - d, y)) / 2e-5
+assert np.allclose(G, num, atol=1e-6), "your slope does not match the nudge test: did you divide by the batch size?"
+print("✓ Task 4 passed: your slope matches the nudge test")</script><button class="pyc-reset">Reset</button><span class="pyc-keys">Ctrl + Enter runs</span></div><div class="pyc-out" hidden></div><details class="pyc-what"><summary>What does the check test?</summary><pre>assert cross_entropy(Z, y) is not None and ce_grad(Z, y) is not None, &quot;Write both functions first.&quot;
+assert np.isclose(cross_entropy(Z, y), 0.2546, atol=1e-4), f&quot;loss should be about 0.2546, got {cross_entropy(Z, y)}&quot;
+G = ce_grad(Z, y)
+assert G.shape == Z.shape, f&quot;the slope has the same shape as Z, {Z.shape}; got {G.shape}&quot;
+num = np.zeros_like(Z)  # check your slope by nudging every logit (the way the notes check slopes)
+for i in range(3):
+    for j in range(3):
+        d = np.zeros_like(Z); d[i, j] = 1e-5
+        num[i, j] = (cross_entropy(Z + d, y) - cross_entropy(Z - d, y)) / 2e-5
+assert np.allclose(G, num, atol=1e-6), &quot;your slope does not match the nudge test: did you divide by the batch size?&quot;
+print(&quot;✓ Task 4 passed: your slope matches the nudge test&quot;)</pre></details></div><div class="pyc-md"><h4>Task 5: train a classifier with your own losses</h4>
+<p>Below is a dataset of 300 points in 2-D, in 3 classes. The model is one layer: <code>Z = X @ W + b</code>, with <code>W</code> of
+shape <code>(2, 3)</code>. Fill in <strong>one training step</strong>:
+1. the loss: your <code>cross_entropy(Z, y)</code> <strong>plus</strong> an L2 penalty <code>lam × sum(W²)</code>;
+2. the slopes: <code>dZ = ce_grad(Z, y)</code>, then <code>dW = X.T @ dZ + 2 × lam × W</code> and <code>db = dZ.sum(axis=0)</code>;
+3. the update: <code>W -= lr × dW</code>, <code>b -= lr × db</code>.</p>
+<p>Goal: <strong>at least 90% accuracy</strong> on the test points.</p></div><div class="pyc-cell" data-k="6"><div class="pyc-bar"><span class="pyc-lab">Code · edit it and run</span><span class="pyc-st"></span></div><div class="pyc-edw"><pre class="pyc-hl" aria-hidden="true"></pre><textarea class="pyc-ed" spellcheck="false" autocapitalize="off" autocomplete="off">rng = np.random.default_rng(0)
+centers = np.array([[0, 2.5], [-2.2, -1.2], [2.2, -1.2]])
+X_all = np.concatenate([c + rng.normal(0, 1.0, size=(100, 2)) for c in centers])
+y_all = np.repeat([0, 1, 2], 100)
+order = rng.permutation(300)
+X_all, y_all = X_all[order], y_all[order]
+X, y, X_test, y_test = X_all[:240], y_all[:240], X_all[240:], y_all[240:]
+print(&quot;train:&quot;, X.shape, &quot; test:&quot;, X_test.shape)</textarea></div><script type="text/x-python" class="pyc-orig">rng = np.random.default_rng(0)
+centers = np.array([[0, 2.5], [-2.2, -1.2], [2.2, -1.2]])
+X_all = np.concatenate([c + rng.normal(0, 1.0, size=(100, 2)) for c in centers])
+y_all = np.repeat([0, 1, 2], 100)
+order = rng.permutation(300)
+X_all, y_all = X_all[order], y_all[order]
+X, y, X_test, y_test = X_all[:240], y_all[:240], X_all[240:], y_all[240:]
+print("train:", X.shape, " test:", X_test.shape)</script><div class="pyc-btns"><button class="pyc-run">▶ Run</button><button class="pyc-reset">Reset</button><span class="pyc-keys">Ctrl + Enter runs</span></div><div class="pyc-out" hidden></div></div><div class="pyc-cell pyc-task" data-k="7"><div class="pyc-bar"><span class="pyc-lab">Task 5 · your code</span><span class="pyc-st"></span></div><div class="pyc-edw"><pre class="pyc-hl" aria-hidden="true"></pre><textarea class="pyc-ed" spellcheck="false" autocapitalize="off" autocomplete="off">W, b = np.zeros((2, 3)), np.zeros(3)
+lr, lam = 0.5, 0.001
+history = []
+for step in range(200):
+    Z = X @ W + b
+    loss = None   # TODO: steps 1, 2 and 3 from the text above
+    history.append(loss)
+
+if history[-1] is not None:
+    test_acc = np.mean((X_test @ W + b).argmax(axis=1) == y_test)
+    print(&quot;first loss:&quot;, round(history[0], 4), &quot; last loss:&quot;, round(history[-1], 4))
+    print(&quot;test accuracy:&quot;, test_acc)</textarea></div><script type="text/x-python" class="pyc-orig">W, b = np.zeros((2, 3)), np.zeros(3)
+lr, lam = 0.5, 0.001
+history = []
+for step in range(200):
+    Z = X @ W + b
+    loss = None   # TODO: steps 1, 2 and 3 from the text above
+    history.append(loss)
+
+if history[-1] is not None:
+    test_acc = np.mean((X_test @ W + b).argmax(axis=1) == y_test)
+    print("first loss:", round(history[0], 4), " last loss:", round(history[-1], 4))
+    print("test accuracy:", test_acc)</script><div class="pyc-btns"><button class="pyc-run">▶ Run &amp; check</button><button class="pyc-sol-b">Show solution</button><script type="text/x-python" class="pyc-sol">W, b = np.zeros((2, 3)), np.zeros(3)
+lr, lam = 0.5, 0.001
+history = []
+for step in range(200):
+    Z = X @ W + b
+    loss = cross_entropy(Z, y) + lam * np.sum(W ** 2)
+    dZ = ce_grad(Z, y)
+    dW = X.T @ dZ + 2 * lam * W
+    db = dZ.sum(axis=0)
+    W -= lr * dW
+    b -= lr * db
+    history.append(loss)
+
+if history[-1] is not None:
+    test_acc = np.mean((X_test @ W + b).argmax(axis=1) == y_test)
+    print("first loss:", round(history[0], 4), " last loss:", round(history[-1], 4))
+    print("test accuracy:", test_acc)</script><script type="text/x-python" class="pyc-chk">assert history[-1] is not None, "Fill in the training step first."
+assert np.isclose(history[0], np.log(3), atol=1e-6), "with all weights 0 the first loss must be ln 3 ≈ 1.0986 (three classes, all equally likely)"
+assert history[-1] < 0.35, f"the loss should fall below 0.35, it ended at {history[-1]:.3f}: check the update signs"
+test_acc = np.mean((X_test @ W + b).argmax(axis=1) == y_test)
+assert test_acc >= 0.9, f"test accuracy is {test_acc:.2f}, the goal is 0.9"
+print(f"✓ Task 5 passed: your own losses trained a classifier to {test_acc:.0%} test accuracy")</script><button class="pyc-reset">Reset</button><span class="pyc-keys">Ctrl + Enter runs</span></div><div class="pyc-out" hidden></div><details class="pyc-what"><summary>What does the check test?</summary><pre>assert history[-1] is not None, &quot;Fill in the training step first.&quot;
+assert np.isclose(history[0], np.log(3), atol=1e-6), &quot;with all weights 0 the first loss must be ln 3 ≈ 1.0986 (three classes, all equally likely)&quot;
+assert history[-1] &lt; 0.35, f&quot;the loss should fall below 0.35, it ended at {history[-1]:.3f}: check the update signs&quot;
+test_acc = np.mean((X_test @ W + b).argmax(axis=1) == y_test)
+assert test_acc &gt;= 0.9, f&quot;test accuracy is {test_acc:.2f}, the goal is 0.9&quot;
+print(f&quot;✓ Task 5 passed: your own losses trained a classifier to {test_acc:.0%} test accuracy&quot;)</pre></details></div><div class="pyc-md"><h4>Done?</h4>
+<p>If all five checks show ✓, you have built the whole Unit 2 toolbox yourself. Two questions to think about
+(answers are in the notes):
+- Why was the very first loss exactly ln 3?
+- In Task 5, what happens to the size of <code>W</code> if you set <code>lam = 0.1</code>? Try it, and look at <code>np.abs(W).max()</code>.</p></div><div class="pyc-foot">Prefer a notebook? <a href="https://colab.research.google.com/github/dhruv608/genai-notes/blob/main/dl/notebooks/12_unit2_assignment.ipynb" target="_blank" rel="noopener">Open it in Google Colab</a> · <a href="/dl/notebooks/12_unit2_assignment.ipynb" download>download .ipynb</a></div></div></article></div><div class="pn"><a class="pv" href="/dl/regularization-and-choosing-a-loss/" data-go="dl12"><small>← Previous</small><b>Regularization and Choosing a Loss</b></a><a class="nx" href="/dl/the-neuron-and-logistic-regression/" data-go="dl13"><small>Next →</small><b>The Neuron and Logistic Regression</b></a></div></div>
 </main>
 <button id="mbtn" aria-label="Open menu">☰</button>
 <div id="scrim"></div>
@@ -128,9 +508,119 @@
  new MutationObserver(() => { if (document.querySelector(".dlq:not([data-seen])")) { document.querySelectorAll(".dlq").forEach(q => q.dataset.seen = 1); restore(); } })
    .observe(document.documentElement, { childList: true, subtree: true });
 })();
+
+(function(){
+ if (window.__pyc) return; window.__pyc = 1;
+ const KEY = "dl-code", PYO = "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/";
+ const st = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } };
+ const put = (id, v) => { const s = st(); s[id] = Object.assign(s[id] || {}, v); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+ const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+ const KW = new Set("False None True and as assert break class continue def del elif else except finally for from global if import in is lambda not or pass raise return try while with yield".split(" "));
+ function hl(code) {
+   const re = /(#[^\n]*)|("{3}[\s\S]*?"{3}|'{3}[\s\S]*?'{3}|[rfb]?"(?:\\.|[^"\\\n])*"|[rfb]?'(?:\\.|[^'\\\n])*')|\b(\d+\.?\d*(?:e-?\d+)?)\b|([A-Za-z_]\w*)(?=\s*\()|([A-Za-z_]\w*)/g;
+   let out = "", last = 0, m;
+   while ((m = re.exec(code))) {
+     out += esc(code.slice(last, m.index)); last = re.lastIndex;
+     if (m[1]) out += '<span class="c">' + esc(m[1]).replace(/(TODO.*)$/, '<span class="todo">$1</span>') + "</span>";
+     else if (m[2]) out += '<span class="s">' + esc(m[2]) + "</span>";
+     else if (m[3]) out += '<span class="n">' + m[3] + "</span>";
+     else if (m[4]) out += KW.has(m[4]) ? '<span class="k">' + m[4] + "</span>" : '<span class="f">' + m[4] + "</span>";
+     else out += KW.has(m[5]) ? '<span class="k">' + m[5] + "</span>" : m[5];
+   }
+   return out + esc(code.slice(last)) + "\n";
+ }
+ const cid = c => c.closest(".pyc").dataset.nb + ":" + c.dataset.k;
+ function paint(c) { const ed = c.querySelector(".pyc-ed"); c.querySelector(".pyc-hl").innerHTML = hl(ed.value);
+   ed.style.height = "auto"; ed.style.height = (ed.scrollHeight + 2) + "px"; }
+ function progress(box) { const n = +box.dataset.tasks; if (!n) return;
+   const k = box.querySelectorAll(".pyc-task.ok").length, p = box.querySelector(".pyc-prog");
+   p.querySelector("b").textContent = k + " of " + n; p.querySelector("i").style.width = (100 * k / n) + "%"; }
+ function mark(c, ok) { c.classList.toggle("ok", ok); c.querySelector(".pyc-st").textContent = ok ? "✓ Done" : "";
+   progress(c.closest(".pyc")); }
+ function init(root) {
+   root.querySelectorAll(".pyc-cell:not([data-init])").forEach(c => {
+     c.dataset.init = 1; const s = st()[cid(c)];
+     if (s && s.code != null) c.querySelector(".pyc-ed").value = s.code;
+     paint(c); if (s && s.ok && c.classList.contains("pyc-task")) mark(c, true);
+   });
+ }
+ let py = null;
+ function boot(out) {
+   if (py) return py;
+   out.innerHTML = '<span class="wait">Starting Python in your browser… (the first time takes about 10 seconds)</span>';
+   py = new Promise((res, rej) => { const s = document.createElement("script"); s.src = PYO + "pyodide.js";
+     s.onload = () => loadPyodide({ indexURL: PYO }).then(p => p.loadPackage("numpy").then(() => res(p))).catch(rej);
+     s.onerror = () => rej(new Error("Could not load Python. Check your internet connection.")); document.head.appendChild(s); });
+   py.catch(() => { py = null; });
+   return py;
+ }
+ function tidy(e) { const t = String(e.message || e).trim(), at = [...t.matchAll(/File "<exec>", line (\d+)/g)];
+   const lines = t.split("\n"), last = lines[lines.length - 1];
+   const syn = t.match(/SyntaxError|IndentationError/);
+   return (at.length ? "Line " + at[at.length - 1][1] + " of this box:\n" : "") + (syn ? lines.slice(-4).filter(l => !/^\s*File |^\s*\^+\s*$/.test(l)).join("\n") : last); }
+ async function run(c) {
+   const box = c.closest(".pyc"), out = c.querySelector(".pyc-out"), btn = c.querySelector(".pyc-run");
+   out.hidden = false; btn.disabled = true;
+   let p; try { p = await boot(out); } catch (e) { out.innerHTML = '<span class="bad">' + esc(e.message) + "</span>"; btn.disabled = false; return; }
+   const cells = [...box.querySelectorAll(".pyc-cell")], me = cells.indexOf(c);
+   const ns = p.globals.get("dict")(); let buf = [], show = false;
+   p.setStdout({ batched: s => { if (show) buf.push(s); } }); p.setStderr({ batched: s => { if (show) buf.push(s); } });
+   const todo = cells.slice(0, me).filter(x => x.classList.contains("pyc-task") && !x.classList.contains("ok")).map(x => x.querySelector(".pyc-lab").textContent.replace(/ ·.*/, ""));
+   let html = "";
+   try {
+     for (const x of cells.slice(0, me)) {
+       try { p.runPython(x.querySelector(".pyc-ed").value, { globals: ns }); }
+       catch (e) { throw { early: x, e }; }
+     }
+     show = true; p.runPython(c.querySelector(".pyc-ed").value, { globals: ns });
+     const chk = c.querySelector(".pyc-chk");
+     if (chk) { show = false; const n0 = buf.length; show = true; p.runPython(chk.textContent, { globals: ns });
+       const passed = buf.splice(n0).join("\n"); html = esc(buf.join("\n")) + '<span class="ok">' + esc(passed || "✓ Passed") + "</span>"; mark(c, true); put(cid(c), { ok: 1 }); }
+     else html = buf.length ? esc(buf.join("\n")) : '<span class="wait">Ran fine (no output).</span>';
+   } catch (x) {
+     const pre = esc(buf.join("\n"));
+     if (x && x.early) { const lab = x.early.querySelector(".pyc-lab").textContent.replace(/ ·.*/, "");
+       html = '<span class="bad">A box above (' + esc(lab) + ") has an error, so this one cannot run yet. Run that box to see it.</span>"; }
+     else { const t = tidy(x), a = t.match(/AssertionError:?\s*([\s\S]*)$/);
+       if (a && c.querySelector(".pyc-chk")) html = pre + '<span class="bad">✗ Not yet: ' + esc(a[1].trim() || "the check failed.") + "</span>";
+       else html = pre + (pre ? "\n" : "") + '<span class="err">' + esc(t) + "</span>"
+         + (todo.length ? '<span class="bad">Tip: ' + esc(todo.join(", ")) + " above is not done yet, and this box may need it.</span>" : "");
+       if (c.classList.contains("pyc-task")) { mark(c, false); put(cid(c), { ok: 0 }); } }
+   }
+   out.innerHTML = html; btn.disabled = false; ns.destroy();
+ }
+ function showSol(c) {
+   let v = c.querySelector(".pyc-solv"); if (v) { v.remove(); return; }
+   v = document.createElement("div"); v.className = "pyc-solv";
+   v.innerHTML = '<div class="pyc-sh"><span>Solution</span><button>Copy into my code</button></div><pre>' + hl(c.querySelector(".pyc-sol").textContent) + "</pre>";
+   c.querySelector(".pyc-btns").after(v);
+ }
+ document.addEventListener("click", e => {
+   const b = e.target.closest(".pyc button"); if (!b) return; const c = b.closest(".pyc-cell");
+   if (b.classList.contains("pyc-run")) run(c);
+   else if (b.classList.contains("pyc-sol-b")) showSol(c);
+   else if (b.classList.contains("pyc-reset")) { const ed = c.querySelector(".pyc-ed"); ed.value = c.querySelector(".pyc-orig").textContent; paint(c); put(cid(c), { code: null }); }
+   else if (b.closest(".pyc-solv")) { const ed = c.querySelector(".pyc-ed"); ed.value = c.querySelector(".pyc-sol").textContent; paint(c); put(cid(c), { code: ed.value }); b.closest(".pyc-solv").remove(); }
+ });
+ document.addEventListener("input", e => { if (!e.target.classList.contains("pyc-ed")) return; const c = e.target.closest(".pyc-cell"); paint(c); put(cid(c), { code: e.target.value }); });
+ document.addEventListener("scroll", e => { const t = e.target; if (t.classList && t.classList.contains("pyc-ed")) t.previousElementSibling.style.transform = "translateX(" + (-t.scrollLeft) + "px)"; }, true);
+ document.addEventListener("keydown", e => {
+   const ed = e.target; if (!ed.classList || !ed.classList.contains("pyc-ed")) return;
+   if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(ed.closest(".pyc-cell")); return; }
+   const a = ed.selectionStart, z = ed.selectionEnd, v = ed.value;
+   if (e.key === "Tab") { e.preventDefault(); ed.setRangeText("    ", a, z, "end"); }
+   else if (e.key === "Enter") { e.preventDefault(); const line = v.slice(v.lastIndexOf("\n", a - 1) + 1, a);
+     let ind = line.match(/^\s*/)[0]; if (/:\s*$/.test(line)) ind += "    "; ed.setRangeText("\n" + ind, a, z, "end"); }
+   else return;
+   ed.dispatchEvent(new Event("input", { bubbles: true }));
+ });
+ const go = () => init(document);
+ if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+ new MutationObserver(() => { if (document.querySelector(".pyc-cell:not([data-init])")) go(); }).observe(document.documentElement, { childList: true, subtree: true });
+})();
 </script>
-<script src="/dl/assets/nav.js?v=234313d7"></script>
-<script>window.PAGE = {"id": "dlp2", "root": "/dl/", "lesson": {"id": "dlp2", "title": "Unit 2 Practice", "short": "Unit 2 Practice", "unit": "Unit 2", "part": 1, "unitName": "Loss functions in depth", "pos": 0, "of": 6, "crumb": "Unit 2 · Practice", "sub": "", "info": "Quick checks, notebooks and the assignment for Unit 2", "html": "<p>Test yourself on <strong>Unit 2<\/strong>, one section per tab. Answer the quick check (your answers are saved in this browser), then open the tab's notebook in Colab to write the code yourself. The <strong>Unit assignment<\/strong> at the end is the real test: try it from memory.<\/p>\n<h2 class=\"c1\" id=\"1-what-a-loss-must-be\">1. What a Loss Must Be<\/h2>\n<p>From the tab <a href=\"/dl/what-a-loss-must-be/\">What a Loss Must Be<\/a>.<\/p>\n<div class=\"practice\"><div class=\"pr-head\"><span class=\"pr-t\">Quick check<\/span><span class=\"pr-score\" data-of=\"5\">0 of 5 right<\/span><\/div><div class=\"dlq\" data-kind=\"num\" data-id=\"07-1\" data-ans=\"16.2\" data-tol=\"0.05\"><div class=\"dlq-q\"><span class=\"dlq-n\">1<\/span><div><p>Guess C has errors 9, 0, 0, 0, 0. Its average error size (MAE) is 1.8, the same as Guess B. What is its <strong>MSE<\/strong>?<\/p><\/div><\/div><div class=\"dlq-row\"><input class=\"dlq-in\" inputmode=\"decimal\" placeholder=\"Your answer\" aria-label=\"Your answer\"><button class=\"dlq-check\" type=\"button\">Check<\/button><\/div><div class=\"dlq-fb\" aria-live=\"polite\"><\/div><div class=\"dlq-hint\" hidden><b>Hint:<\/b> <p>Square every error first, then take the average of the five squares.<\/p><\/div><details class=\"dlq-why\"><summary>Show the answer<\/summary><p>The squares are 81, 0, 0, 0, 0. Their average is 81 ÷ 5 = <strong>16.2<\/strong>. The one big miss dominates. MAE calls the two guesses equal; MSE calls Guess C much worse. That choice of <em>how to combine the errors<\/em> is what makes one loss different from another (rule 1).<\/p><\/details><\/div><div class=\"dlq\" data-kind=\"choice\" data-id=\"07-2\" ><div class=\"dlq-q\"><span class=\"dlq-n\">2<\/span><div><p>Gradient descent starts at <code>w = 8<\/code> on the score \"count the students off by more than 5 marks\". The count there is 3. What happens?<\/p><\/div><\/div><div class=\"dlq-row\"><div class=\"dlq-opts\"><button type=\"button\" class=\"dlq-opt\" data-ok=\"0\">The slope is negative, so <code>w<\/code> moves right toward 10<\/button><button type=\"button\" class=\"dlq-opt\" data-ok=\"1\">The slope is 0, so <code>w<\/code> never moves<\/button><button type=\"button\" class=\"dlq-opt\" data-ok=\"0\">The slope is positive, so <code>w<\/code> moves left<\/button><button type=\"button\" class=\"dlq-opt\" data-ok=\"0\">It jumps straight to the best <code>w<\/code><\/button><\/div><\/div><div class=\"dlq-fb\" aria-live=\"polite\"><\/div><div class=\"dlq-hint\" hidden><b>Hint:<\/b> <p>Nudge <code>w<\/code> from 8 to 8.01. Does the count change?<\/p><\/div><details class=\"dlq-why\"><summary>Show the answer<\/summary><p>A tiny nudge leaves the same 3 students badly wrong, so the count does not change and the slope is <strong>0<\/strong>. The update is <code>w = 8 − 0.01 × 0 = 8<\/code>, forever. A flat staircase gives no direction (rule 3).<\/p><\/details><\/div><div class=\"dlq\" data-kind=\"choice\" data-id=\"07-3\" ><div class=\"dlq-q\"><span class=\"dlq-n\">3<\/span><div><p>Which of these scores can gradient descent use as a loss?<\/p><\/div><\/div><div class=\"dlq-row\"><div class=\"dlq-opts\"><button type=\"button\" class=\"dlq-opt\" data-ok=\"0\">The number of wrong answers<\/button><button type=\"button\" class=\"dlq-opt\" data-ok=\"0\">1 − accuracy<\/button><button type=\"button\" class=\"dlq-opt\" data-ok=\"1\">The mean absolute error (MAE)<\/button><button type=\"button\" class=\"dlq-opt\" data-ok=\"0\">The MSE rounded to the nearest 10<\/button><\/div><\/div><div class=\"dlq-fb\" aria-live=\"polite\"><\/div><div class=\"dlq-hint\" hidden><b>Hint:<\/b> <p>Rounding and counting both create flat steps. Look for the one with a slope that points somewhere almost everywhere.<\/p><\/div><details class=\"dlq-why\"><summary>Show the answer<\/summary><p><strong>MAE.<\/strong> It has one sharp corner at 0, but everywhere else its slope points toward the bottom. The other three are staircases: counting, <code>1 − accuracy<\/code> (accuracy is a count too) and rounding all make flat regions where the slope is 0.<\/p><\/details><\/div><div class=\"dlq\" data-kind=\"num\" data-id=\"07-4\" data-ans=\"80\" data-tol=\"0.5\"><div class=\"dlq-q\"><span class=\"dlq-n\">4<\/span><div><p>The spam rule is \"spam if links &gt; t\". The emails have 0, 0, 1, 1, 2, 3 links (real) and 2, 4, 5, 7 links (spam). What is the accuracy at <code>t = 4.5<\/code>, in %?<\/p><\/div><\/div><div class=\"dlq-row\"><input class=\"dlq-in\" inputmode=\"decimal\" placeholder=\"Your answer\" aria-label=\"Your answer\"><button class=\"dlq-check\" type=\"button\">Check<\/button><\/div><div class=\"dlq-fb\" aria-live=\"polite\"><\/div><div class=\"dlq-hint\" hidden><b>Hint:<\/b> <p>Only emails with 5 or more links are called spam. Count the right answers out of 10.<\/p><\/div><details class=\"dlq-why\"><summary>Show the answer<\/summary><p>The six real emails are all called \"not spam\": 6 right. Of the spam emails, 5 and 7 are caught, while 2 and 4 are missed: 2 right. That is 8 of 10 = <strong>80%<\/strong>.<\/p><\/details><\/div><div class=\"dlq\" data-kind=\"choice\" data-id=\"07-5\" ><div class=\"dlq-q\"><span class=\"dlq-n\">5<\/span><div><p>You tell your manager \"the model is 94% accurate\". In this sentence, accuracy is used as a...<\/p><\/div><\/div><div class=\"dlq-row\"><div class=\"dlq-opts\"><button type=\"button\" class=\"dlq-opt\" data-ok=\"0\">loss<\/button><button type=\"button\" class=\"dlq-opt\" data-ok=\"1\">metric<\/button><button type=\"button\" class=\"dlq-opt\" data-ok=\"0\">threshold<\/button><button type=\"button\" class=\"dlq-opt\" data-ok=\"0\">slope<\/button><\/div><\/div><div class=\"dlq-fb\" aria-live=\"polite\"><\/div><div class=\"dlq-hint\" hidden><b>Hint:<\/b> <p>Is anybody running gradient descent on this number, or is it for people to read?<\/p><\/div><details class=\"dlq-why\"><summary>Show the answer<\/summary><p>A <strong>metric<\/strong>: a number for people. It does not need a slope, because nobody trains on it. The model was trained on a different number (a loss such as cross-entropy). In classification the loss and the metric are always different.<\/p><\/details><\/div><\/div>\n<div class=\"colab\"><div class=\"cl-t\">Try it in Colab<\/div><div class=\"cl-d\"><p>Run both experiments from this tab, change the numbers, then two coding exercises with automatic checks: write <strong>MAE<\/strong> yourself and watch gradient descent use it, and find the best spam threshold by trying every value.<\/p><\/div><div class=\"cl-b\"><a class=\"cl-open\" href=\"https://colab.research.google.com/github/dhruv608/genai-notes/blob/main/dl/notebooks/07_what_a_loss_must_be.ipynb\" target=\"_blank\" rel=\"noopener\">Open in Colab<\/a><a class=\"cl-dl\" href=\"/dl/notebooks/07_what_a_loss_must_be.ipynb\" download>Download notebook<\/a><\/div><\/div>\n<hr />\n<h2 class=\"c2\" id=\"2-unit-2-assignment-build-your-own-loss-toolbox\">2. Unit 2 Assignment: Build Your Own Loss Toolbox<\/h2>\n<p>Time to check what stuck. Open the notebook and build the whole Unit 2 toolbox <strong>from memory<\/strong>: MSE and MAE, sigmoid, a softmax that does not break on big numbers, binary and categorical cross-entropy, the slope <code>p − y<\/code>, and finally a small classifier trained with your own losses and an L2 penalty.<\/p>\n<p>Each of the five tasks has a check cell that prints ✓ when you are right, so you always know where you stand. A solution is hidden under every task, but try first: getting stuck and finding your way out is where the learning happens.<\/p>\n<div class=\"colab\"><div class=\"cl-t\">Try it in Colab<\/div><div class=\"cl-d\"><p><strong>5 tasks, about 45 minutes.<\/strong> Goal of the last task: train a 3-class classifier to at least 90% test accuracy using only the functions you wrote.<\/p><\/div><div class=\"cl-b\"><a class=\"cl-open\" href=\"https://colab.research.google.com/github/dhruv608/genai-notes/blob/main/dl/notebooks/12_unit2_assignment.ipynb\" target=\"_blank\" rel=\"noopener\">Open in Colab<\/a><a class=\"cl-dl\" href=\"/dl/notebooks/12_unit2_assignment.ipynb\" download>Download notebook<\/a><\/div><\/div>", "toc": [{"id": "1-what-a-loss-must-be", "name": "1. What a Loss Must Be"}, {"id": "2-unit-2-assignment-build-your-own-loss-toolbox", "name": "2. Unit 2 Assignment: Build Your Own Loss Toolbox"}], "search": "", "slides": null, "slideCount": 0, "code": []}};</script>
+<script src="/dl/assets/nav.js?v=8e01c5d5"></script>
+<script>window.PAGE = {"id": "dlp2", "root": "/dl/", "lesson": {"id": "dlp2", "title": "Unit 2 Practice", "short": "Unit 2 Practice", "unit": "Unit 2", "part": 1, "unitName": "Loss functions in depth", "pos": 0, "of": 6, "crumb": "Unit 2 · Practice", "sub": "", "info": "Quick checks, notebooks and the assignment for Unit 2", "html": "<p>Test yourself on <strong>Unit 2</strong>, one section per tab. Answer the quick check (your answers are saved in this browser), then open the tab's notebook in Colab to write the code yourself. The <strong>Unit assignment</strong> at the end is the real test: try it from memory.</p>\n<h2 class=\"c1\" id=\"1-what-a-loss-must-be\">1. What a Loss Must Be</h2>\n<p>From the tab <a href=\"/dl/what-a-loss-must-be/\">What a Loss Must Be</a>.</p>\n<div class=\"practice\"><div class=\"pr-head\"><span class=\"pr-t\">Quick check</span><span class=\"pr-score\" data-of=\"5\">0 of 5 right</span></div><div class=\"dlq\" data-kind=\"num\" data-id=\"07-1\" data-ans=\"16.2\" data-tol=\"0.05\"><div class=\"dlq-q\"><span class=\"dlq-n\">1</span><div><p>Guess C has errors 9, 0, 0, 0, 0. Its average error size (MAE) is 1.8, the same as Guess B. What is its <strong>MSE</strong>?</p></div></div><div class=\"dlq-row\"><input class=\"dlq-in\" inputmode=\"decimal\" placeholder=\"Your answer\" aria-label=\"Your answer\"><button class=\"dlq-check\" type=\"button\">Check</button></div><div class=\"dlq-fb\" aria-live=\"polite\"></div><div class=\"dlq-hint\" hidden><b>Hint:</b> <p>Square every error first, then take the average of the five squares.</p></div><details class=\"dlq-why\"><summary>Show the answer</summary><p>The squares are 81, 0, 0, 0, 0. Their average is 81 ÷ 5 = <strong>16.2</strong>. The one big miss dominates. MAE calls the two guesses equal; MSE calls Guess C much worse. That choice of <em>how to combine the errors</em> is what makes one loss different from another (rule 1).</p></details></div><div class=\"dlq\" data-kind=\"choice\" data-id=\"07-2\" ><div class=\"dlq-q\"><span class=\"dlq-n\">2</span><div><p>Gradient descent starts at <code>w = 8</code> on the score \"count the students off by more than 5 marks\". The count there is 3. What happens?</p></div></div><div class=\"dlq-row\"><div class=\"dlq-opts\"><button type=\"button\" class=\"dlq-opt\" data-ok=\"0\">The slope is negative, so <code>w</code> moves right toward 10</button><button type=\"button\" class=\"dlq-opt\" data-ok=\"1\">The slope is 0, so <code>w</code> never moves</button><button type=\"button\" class=\"dlq-opt\" data-ok=\"0\">The slope is positive, so <code>w</code> moves left</button><button type=\"button\" class=\"dlq-opt\" data-ok=\"0\">It jumps straight to the best <code>w</code></button></div></div><div class=\"dlq-fb\" aria-live=\"polite\"></div><div class=\"dlq-hint\" hidden><b>Hint:</b> <p>Nudge <code>w</code> from 8 to 8.01. Does the count change?</p></div><details class=\"dlq-why\"><summary>Show the answer</summary><p>A tiny nudge leaves the same 3 students badly wrong, so the count does not change and the slope is <strong>0</strong>. The update is <code>w = 8 − 0.01 × 0 = 8</code>, forever. A flat staircase gives no direction (rule 3).</p></details></div><div class=\"dlq\" data-kind=\"choice\" data-id=\"07-3\" ><div class=\"dlq-q\"><span class=\"dlq-n\">3</span><div><p>Which of these scores can gradient descent use as a loss?</p></div></div><div class=\"dlq-row\"><div class=\"dlq-opts\"><button type=\"button\" class=\"dlq-opt\" data-ok=\"0\">The number of wrong answers</button><button type=\"button\" class=\"dlq-opt\" data-ok=\"0\">1 − accuracy</button><button type=\"button\" class=\"dlq-opt\" data-ok=\"1\">The mean absolute error (MAE)</button><button type=\"button\" class=\"dlq-opt\" data-ok=\"0\">The MSE rounded to the nearest 10</button></div></div><div class=\"dlq-fb\" aria-live=\"polite\"></div><div class=\"dlq-hint\" hidden><b>Hint:</b> <p>Rounding and counting both create flat steps. Look for the one with a slope that points somewhere almost everywhere.</p></div><details class=\"dlq-why\"><summary>Show the answer</summary><p><strong>MAE.</strong> It has one sharp corner at 0, but everywhere else its slope points toward the bottom. The other three are staircases: counting, <code>1 − accuracy</code> (accuracy is a count too) and rounding all make flat regions where the slope is 0.</p></details></div><div class=\"dlq\" data-kind=\"num\" data-id=\"07-4\" data-ans=\"80\" data-tol=\"0.5\"><div class=\"dlq-q\"><span class=\"dlq-n\">4</span><div><p>The spam rule is \"spam if links &gt; t\". The emails have 0, 0, 1, 1, 2, 3 links (real) and 2, 4, 5, 7 links (spam). What is the accuracy at <code>t = 4.5</code>, in %?</p></div></div><div class=\"dlq-row\"><input class=\"dlq-in\" inputmode=\"decimal\" placeholder=\"Your answer\" aria-label=\"Your answer\"><button class=\"dlq-check\" type=\"button\">Check</button></div><div class=\"dlq-fb\" aria-live=\"polite\"></div><div class=\"dlq-hint\" hidden><b>Hint:</b> <p>Only emails with 5 or more links are called spam. Count the right answers out of 10.</p></div><details class=\"dlq-why\"><summary>Show the answer</summary><p>The six real emails are all called \"not spam\": 6 right. Of the spam emails, 5 and 7 are caught, while 2 and 4 are missed: 2 right. That is 8 of 10 = <strong>80%</strong>.</p></details></div><div class=\"dlq\" data-kind=\"choice\" data-id=\"07-5\" ><div class=\"dlq-q\"><span class=\"dlq-n\">5</span><div><p>You tell your manager \"the model is 94% accurate\". In this sentence, accuracy is used as a...</p></div></div><div class=\"dlq-row\"><div class=\"dlq-opts\"><button type=\"button\" class=\"dlq-opt\" data-ok=\"0\">loss</button><button type=\"button\" class=\"dlq-opt\" data-ok=\"1\">metric</button><button type=\"button\" class=\"dlq-opt\" data-ok=\"0\">threshold</button><button type=\"button\" class=\"dlq-opt\" data-ok=\"0\">slope</button></div></div><div class=\"dlq-fb\" aria-live=\"polite\"></div><div class=\"dlq-hint\" hidden><b>Hint:</b> <p>Is anybody running gradient descent on this number, or is it for people to read?</p></div><details class=\"dlq-why\"><summary>Show the answer</summary><p>A <strong>metric</strong>: a number for people. It does not need a slope, because nobody trains on it. The model was trained on a different number (a loss such as cross-entropy). In classification the loss and the metric are always different.</p></details></div></div>\n<div class=\"pyc\" data-nb=\"07_what_a_loss_must_be\" data-tasks=\"2\"><div class=\"pyc-top\"><div><div class=\"pyc-t\">Code it yourself</div><div class=\"pyc-d\"><p>Run both experiments from this tab, change the numbers, then two coding exercises with automatic checks: write <strong>MAE</strong> yourself and watch gradient descent use it, and find the best spam threshold by trying every value.</p></div></div><div class=\"pyc-prog\"><b>0 of 2</b> tasks done<div class=\"pyc-pbar\"><i></i></div></div></div><div class=\"pyc-note\">Python runs right here in your browser: nothing to install. Edit any code box and press <b>Run</b>. Your code and ticks are saved in this browser.</div><div class=\"pyc-md\"><h4>Unit 2: the two experiments from the notes</h4>\n<p><strong>Experiment 1.</strong> Gradient descent on two scores for the five students: MSE (a smooth bowl) and\n\"count the students off by more than 5 marks\" (a staircase). We start both at <code>w = 8</code>.</p></div><div class=\"pyc-cell\" data-k=\"1\"><div class=\"pyc-bar\"><span class=\"pyc-lab\">Code · edit it and run</span><span class=\"pyc-st\"></span></div><div class=\"pyc-edw\"><pre class=\"pyc-hl\" aria-hidden=\"true\"></pre><textarea class=\"pyc-ed\" spellcheck=\"false\" autocapitalize=\"off\" autocomplete=\"off\">import numpy as np\n\nhours = np.array([1, 2, 3, 4, 5])\nmarks = np.array([32, 38, 52, 58, 71])\nb = 20                                    # keep b fixed, move only w\n\ndef mse(w):\n    return np.mean((w * hours + b - marks) ** 2)\n\ndef mistakes(w):                          # students off by more than 5 marks\n    return np.sum(np.abs(w * hours + b - marks) &gt; 5)\n\ndef slope(loss, w):                       # nudge w and see what happens\n    return (loss(w + 0.01) - loss(w)) / 0.01\n\nfor name, loss in [(&quot;MSE&quot;, mse), (&quot;mistakes&quot;, mistakes)]:\n    w = 8.0\n    print(name, &quot;at w=8:&quot;, loss(w), &quot; slope:&quot;, round(slope(loss, w), 1))\n    for step in range(100):               # gradient descent, lr = 0.01\n        w = w - 0.01 * slope(loss, w)\n    print(&quot;   after 100 steps: w =&quot;, round(w, 2), &quot; loss =&quot;, round(loss(w), 2))</textarea></div><script type=\"text/x-python\" class=\"pyc-orig\">import numpy as np\n\nhours = np.array([1, 2, 3, 4, 5])\nmarks = np.array([32, 38, 52, 58, 71])\nb = 20                                    # keep b fixed, move only w\n\ndef mse(w):\n    return np.mean((w * hours + b - marks) ** 2)\n\ndef mistakes(w):                          # students off by more than 5 marks\n    return np.sum(np.abs(w * hours + b - marks) > 5)\n\ndef slope(loss, w):                       # nudge w and see what happens\n    return (loss(w + 0.01) - loss(w)) / 0.01\n\nfor name, loss in [(\"MSE\", mse), (\"mistakes\", mistakes)]:\n    w = 8.0\n    print(name, \"at w=8:\", loss(w), \" slope:\", round(slope(loss, w), 1))\n    for step in range(100):               # gradient descent, lr = 0.01\n        w = w - 0.01 * slope(loss, w)\n    print(\"   after 100 steps: w =\", round(w, 2), \" loss =\", round(loss(w), 2))<\/script><div class=\"pyc-btns\"><button class=\"pyc-run\">▶ Run</button><button class=\"pyc-reset\">Reset</button><span class=\"pyc-keys\">Ctrl + Enter runs</span></div><div class=\"pyc-out\" hidden></div></div><div class=\"pyc-md\"><p>MSE walks to <code>w = 10.01</code>. The count of mistakes sees a slope of 0 and never moves.</p>\n<p><strong>Experiment 2.</strong> Accuracy of the one-knob spam rule <em>\"spam if links &gt; t\"</em> on the ten emails.</p></div><div class=\"pyc-cell\" data-k=\"2\"><div class=\"pyc-bar\"><span class=\"pyc-lab\">Code · edit it and run</span><span class=\"pyc-st\"></span></div><div class=\"pyc-edw\"><pre class=\"pyc-hl\" aria-hidden=\"true\"></pre><textarea class=\"pyc-ed\" spellcheck=\"false\" autocapitalize=\"off\" autocomplete=\"off\">links = np.array([0, 0, 1, 1, 2, 3, 2, 4, 5, 7])   # links in each email\nspam  = np.array([0, 0, 0, 0, 0, 0, 1, 1, 1, 1])   # 1 = spam\n\ndef accuracy(t):                  # the model: &quot;spam if links &gt; t&quot;\n    said_spam = (links &gt; t).astype(int)\n    return np.mean(said_spam == spam)\n\nfor t in [1.5, 2.4, 2.41, 2.999, 3.0, 5.5]:\n    print(&quot;t =&quot;, t, &quot; accuracy =&quot;, accuracy(t))\n\nprint(&quot;slope at t = 2.4:&quot;, (accuracy(2.41) - accuracy(2.4)) / 0.01)</textarea></div><script type=\"text/x-python\" class=\"pyc-orig\">links = np.array([0, 0, 1, 1, 2, 3, 2, 4, 5, 7])   # links in each email\nspam  = np.array([0, 0, 0, 0, 0, 0, 1, 1, 1, 1])   # 1 = spam\n\ndef accuracy(t):                  # the model: \"spam if links > t\"\n    said_spam = (links > t).astype(int)\n    return np.mean(said_spam == spam)\n\nfor t in [1.5, 2.4, 2.41, 2.999, 3.0, 5.5]:\n    print(\"t =\", t, \" accuracy =\", accuracy(t))\n\nprint(\"slope at t = 2.4:\", (accuracy(2.41) - accuracy(2.4)) / 0.01)<\/script><div class=\"pyc-btns\"><button class=\"pyc-run\">▶ Run</button><button class=\"pyc-reset\">Reset</button><span class=\"pyc-keys\">Ctrl + Enter runs</span></div><div class=\"pyc-out\" hidden></div></div><div class=\"pyc-md\"><p><strong>Try changing things:</strong> start the first experiment at <code>w = 12</code> instead of 8, or move the threshold in the\nsecond one. The MSE run always finds its way back to about 10; the staircase and accuracy never move.</p>\n<h4>Unit 3: exercises</h4>\n<h5>Exercise 1: MAE can be learned from</h5>\n<p>The notes say the mean absolute error (MAE) has a sharp corner but is still a fine loss, because its slope\npoints the right way everywhere else. Check it yourself.</p>\n<p>Write <code>mae(w)</code>: the <strong>average of the absolute errors</strong> <code>|w × hours + b − marks|</code> (use <code>np.abs</code> and <code>np.mean</code>).\nThen the cell runs gradient descent on it, starting at <code>w = 8</code>.</p></div><div class=\"pyc-cell pyc-task\" data-k=\"3\"><div class=\"pyc-bar\"><span class=\"pyc-lab\">Task 1 · your code</span><span class=\"pyc-st\"></span></div><div class=\"pyc-edw\"><pre class=\"pyc-hl\" aria-hidden=\"true\"></pre><textarea class=\"pyc-ed\" spellcheck=\"false\" autocapitalize=\"off\" autocomplete=\"off\">def mae(w):\n    return None   # TODO: your code here\n\nif mae(8.0) is not None:\n    w = 8.0\n    print(&quot;MAE at w=8:&quot;, round(mae(w), 2), &quot; slope:&quot;, round(slope(mae, w), 2))\n    for step in range(300):\n        w = w - 0.01 * slope(mae, w)\n    print(&quot;after 300 steps: w =&quot;, round(w, 2), &quot; MAE =&quot;, round(mae(w), 2))</textarea></div><script type=\"text/x-python\" class=\"pyc-orig\">def mae(w):\n    return None   # TODO: your code here\n\nif mae(8.0) is not None:\n    w = 8.0\n    print(\"MAE at w=8:\", round(mae(w), 2), \" slope:\", round(slope(mae, w), 2))\n    for step in range(300):\n        w = w - 0.01 * slope(mae, w)\n    print(\"after 300 steps: w =\", round(w, 2), \" MAE =\", round(mae(w), 2))<\/script><div class=\"pyc-btns\"><button class=\"pyc-run\">▶ Run &amp; check</button><button class=\"pyc-sol-b\">Show solution</button><script type=\"text/x-python\" class=\"pyc-sol\">def mae(w):\n    return np.mean(np.abs(w * hours + b - marks))\n\nif mae(8.0) is not None:\n    w = 8.0\n    print(\"MAE at w=8:\", round(mae(w), 2), \" slope:\", round(slope(mae, w), 2))\n    for step in range(300):\n        w = w - 0.01 * slope(mae, w)\n    print(\"after 300 steps: w =\", round(w, 2), \" MAE =\", round(mae(w), 2))<\/script><script type=\"text/x-python\" class=\"pyc-chk\">assert mae(8.0) is not None, \"mae(w) still returns None: write the formula.\"\nassert abs(mae(8.0) - 6.2) < 1e-6, f\"mae(8) should be 6.2, you got {mae(8.0)}. Did you take np.abs before np.mean?\"\nassert slope(mae, 8.0) < -1, \"At w = 8 the slope should be clearly negative (about -3), so w moves right.\"\nassert 9.5 < w < 10.6, f\"After 300 steps w should be close to 10, you got {w:.2f}.\"\nprint(\"✓ Exercise 1 passed: MAE has a slope that points somewhere, so gradient descent can use it.\")<\/script><button class=\"pyc-reset\">Reset</button><span class=\"pyc-keys\">Ctrl + Enter runs</span></div><div class=\"pyc-out\" hidden></div><details class=\"pyc-what\"><summary>What does the check test?</summary><pre>assert mae(8.0) is not None, &quot;mae(w) still returns None: write the formula.&quot;\nassert abs(mae(8.0) - 6.2) &lt; 1e-6, f&quot;mae(8) should be 6.2, you got {mae(8.0)}. Did you take np.abs before np.mean?&quot;\nassert slope(mae, 8.0) &lt; -1, &quot;At w = 8 the slope should be clearly negative (about -3), so w moves right.&quot;\nassert 9.5 &lt; w &lt; 10.6, f&quot;After 300 steps w should be close to 10, you got {w:.2f}.&quot;\nprint(&quot;✓ Exercise 1 passed: MAE has a slope that points somewhere, so gradient descent can use it.&quot;)</pre></details></div><div class=\"pyc-md\"><p>Notice the slope is a steady <strong>−3</strong> at <code>w = 8</code>, not −44 like MSE. MAE pushes the same amount however big the\nerror is. You will see why that matters in <strong>\"Regression Losses and Outliers\"</strong>.</p>\n<h5>Exercise 2: you can search a metric, but not walk down it</h5>\n<p>Gradient descent cannot use accuracy. But with <strong>one</strong> knob you can simply <em>try every value</em>.\nFind the threshold <code>t</code> with the best accuracy: try <code>t</code> from 0 to 8 in steps of 0.1\n(<code>np.arange(0, 8, 0.1)</code>), keep the best one.</p></div><div class=\"pyc-cell pyc-task\" data-k=\"4\"><div class=\"pyc-bar\"><span class=\"pyc-lab\">Task 2 · your code</span><span class=\"pyc-st\"></span></div><div class=\"pyc-edw\"><pre class=\"pyc-hl\" aria-hidden=\"true\"></pre><textarea class=\"pyc-ed\" spellcheck=\"false\" autocapitalize=\"off\" autocomplete=\"off\">best_t, best_acc = None, 0.0\n# TODO: loop over the t values, call accuracy(t), keep the best\nprint(&quot;best t:&quot;, best_t, &quot; best accuracy:&quot;, best_acc)</textarea></div><script type=\"text/x-python\" class=\"pyc-orig\">best_t, best_acc = None, 0.0\n# TODO: loop over the t values, call accuracy(t), keep the best\nprint(\"best t:\", best_t, \" best accuracy:\", best_acc)<\/script><div class=\"pyc-btns\"><button class=\"pyc-run\">▶ Run &amp; check</button><button class=\"pyc-sol-b\">Show solution</button><script type=\"text/x-python\" class=\"pyc-sol\">best_t, best_acc = None, 0.0\nfor t in np.arange(0, 8, 0.1):\n    a = accuracy(t)\n    if a > best_acc:\n        best_t, best_acc = t, a\nprint(\"best t:\", best_t, \" best accuracy:\", best_acc)<\/script><script type=\"text/x-python\" class=\"pyc-chk\">assert best_t is not None, \"best_t is still None: write the loop.\"\nassert abs(best_acc - 0.9) < 1e-9, f\"The best accuracy should be 0.9, you got {best_acc}.\"\nassert 3 <= best_t < 4, f\"The best t should be between 3 and 4, you got {best_t}.\"\nprint(\"✓ Exercise 2 passed: the best threshold is between 3 and 4, with 90% accuracy.\")<\/script><button class=\"pyc-reset\">Reset</button><span class=\"pyc-keys\">Ctrl + Enter runs</span></div><div class=\"pyc-out\" hidden></div><details class=\"pyc-what\"><summary>What does the check test?</summary><pre>assert best_t is not None, &quot;best_t is still None: write the loop.&quot;\nassert abs(best_acc - 0.9) &lt; 1e-9, f&quot;The best accuracy should be 0.9, you got {best_acc}.&quot;\nassert 3 &lt;= best_t &lt; 4, f&quot;The best t should be between 3 and 4, you got {best_t}.&quot;\nprint(&quot;✓ Exercise 2 passed: the best threshold is between 3 and 4, with 90% accuracy.&quot;)</pre></details></div><div class=\"pyc-md\"><p>Trying every value works for <strong>one</strong> knob with 80 tries. A real network has millions of knobs, and trying every\ncombination is impossible. That is exactly why we need a loss with a slope.</p></div><div class=\"pyc-foot\">Prefer a notebook? <a href=\"https://colab.research.google.com/github/dhruv608/genai-notes/blob/main/dl/notebooks/07_what_a_loss_must_be.ipynb\" target=\"_blank\" rel=\"noopener\">Open it in Google Colab</a> · <a href=\"/dl/notebooks/07_what_a_loss_must_be.ipynb\" download>download .ipynb</a></div></div>\n<hr />\n<h2 class=\"c2\" id=\"2-unit-2-assignment-build-your-own-loss-toolbox\">2. Unit 2 Assignment: Build Your Own Loss Toolbox</h2>\n<p>Time to check what stuck. Build the whole Unit 2 toolbox <strong>from memory</strong>: MSE and MAE, sigmoid, a softmax that does not break on big numbers, binary and categorical cross-entropy, the slope <code>p − y</code>, and finally a small classifier trained with your own losses and an L2 penalty.</p>\n<p>Write your code in each task box and press <strong>Run &amp; check</strong>: it tells you right away if you got it. <strong>Show solution</strong> is there when you are really stuck, but try first: getting stuck and finding your way out is where the learning happens.</p>\n<div class=\"pyc\" data-nb=\"12_unit2_assignment\" data-tasks=\"5\"><div class=\"pyc-top\"><div><div class=\"pyc-t\">Code it yourself</div><div class=\"pyc-d\"><p><strong>5 tasks, about 45 minutes.</strong> Goal of the last task: train a 3-class classifier to at least 90% test accuracy using only the functions you wrote.</p></div></div><div class=\"pyc-prog\"><b>0 of 5</b> tasks done<div class=\"pyc-pbar\"><i></i></div></div></div><div class=\"pyc-note\">Python runs right here in your browser: nothing to install. Edit any code box and press <b>Run</b>. Your code and ticks are saved in this browser.</div><div class=\"pyc-cell\" data-k=\"1\"><div class=\"pyc-bar\"><span class=\"pyc-lab\">Code · edit it and run</span><span class=\"pyc-st\"></span></div><div class=\"pyc-edw\"><pre class=\"pyc-hl\" aria-hidden=\"true\"></pre><textarea class=\"pyc-ed\" spellcheck=\"false\" autocapitalize=\"off\" autocomplete=\"off\">import numpy as np\nnp.set_printoptions(precision=4, suppress=True)</textarea></div><script type=\"text/x-python\" class=\"pyc-orig\">import numpy as np\nnp.set_printoptions(precision=4, suppress=True)<\/script><div class=\"pyc-btns\"><button class=\"pyc-run\">▶ Run</button><button class=\"pyc-reset\">Reset</button><span class=\"pyc-keys\">Ctrl + Enter runs</span></div><div class=\"pyc-out\" hidden></div></div><div class=\"pyc-md\"><h4>Task 1: MSE and MAE</h4>\n<p><code>y_hat</code> and <code>y</code> are arrays of the same shape. Return one number each.</p></div><div class=\"pyc-cell pyc-task\" data-k=\"2\"><div class=\"pyc-bar\"><span class=\"pyc-lab\">Task 1 · your code</span><span class=\"pyc-st\"></span></div><div class=\"pyc-edw\"><pre class=\"pyc-hl\" aria-hidden=\"true\"></pre><textarea class=\"pyc-ed\" spellcheck=\"false\" autocapitalize=\"off\" autocomplete=\"off\">def mse(y_hat, y):\n    return None   # TODO: mean of the squared errors\n\ndef mae(y_hat, y):\n    return None   # TODO: mean of the absolute errors\n\nprint(mse(np.array([30., 40, 50, 60, 70]), np.array([32., 38, 52, 58, 71])))</textarea></div><script type=\"text/x-python\" class=\"pyc-orig\">def mse(y_hat, y):\n    return None   # TODO: mean of the squared errors\n\ndef mae(y_hat, y):\n    return None   # TODO: mean of the absolute errors\n\nprint(mse(np.array([30., 40, 50, 60, 70]), np.array([32., 38, 52, 58, 71])))<\/script><div class=\"pyc-btns\"><button class=\"pyc-run\">▶ Run &amp; check</button><button class=\"pyc-sol-b\">Show solution</button><script type=\"text/x-python\" class=\"pyc-sol\">def mse(y_hat, y):\n    return np.mean((y_hat - y) ** 2)\n\ndef mae(y_hat, y):\n    return np.mean(np.abs(y_hat - y))\n\nprint(mse(np.array([30., 40, 50, 60, 70]), np.array([32., 38, 52, 58, 71])))<\/script><script type=\"text/x-python\" class=\"pyc-chk\">y_hat, y = np.array([30., 40, 50, 60, 70]), np.array([32., 38, 52, 58, 71])\nassert mse(y_hat, y) is not None and mae(y_hat, y) is not None, \"Write both functions first.\"\nassert np.isclose(mse(y_hat, y), 3.4), f\"MSE should be 3.4 (Guess A from the notes), got {mse(y_hat, y)}\"\nassert np.isclose(mae(y_hat, y), 1.8), f\"MAE should be 1.8, got {mae(y_hat, y)}\"\nassert np.isclose(mse(np.array([9., 0, 0, 0, 0]), np.zeros(5)), 16.2), \"MSE of errors 9,0,0,0,0 should be 16.2\"\nprint(\"✓ Task 1 passed\")<\/script><button class=\"pyc-reset\">Reset</button><span class=\"pyc-keys\">Ctrl + Enter runs</span></div><div class=\"pyc-out\" hidden></div><details class=\"pyc-what\"><summary>What does the check test?</summary><pre>y_hat, y = np.array([30., 40, 50, 60, 70]), np.array([32., 38, 52, 58, 71])\nassert mse(y_hat, y) is not None and mae(y_hat, y) is not None, &quot;Write both functions first.&quot;\nassert np.isclose(mse(y_hat, y), 3.4), f&quot;MSE should be 3.4 (Guess A from the notes), got {mse(y_hat, y)}&quot;\nassert np.isclose(mae(y_hat, y), 1.8), f&quot;MAE should be 1.8, got {mae(y_hat, y)}&quot;\nassert np.isclose(mse(np.array([9., 0, 0, 0, 0]), np.zeros(5)), 16.2), &quot;MSE of errors 9,0,0,0,0 should be 16.2&quot;\nprint(&quot;✓ Task 1 passed&quot;)</pre></details></div><div class=\"pyc-md\"><h4>Task 2: sigmoid and a safe softmax</h4>\n<ul>\n<li><code>sigmoid(z)</code> works on a number or an array.</li>\n<li><code>softmax(Z)</code> takes a 2-D array of logits, shape <code>(batch, classes)</code>, and turns <strong>each row</strong> into probabilities.\n  It must not return <code>nan</code> for big logits such as <code>[1000, 1001]</code>. (Hint from the notes: subtracting the largest\n  logit of each row changes nothing in the answer.) Use <code>axis=1, keepdims=True</code>.</li>\n</ul></div><div class=\"pyc-cell pyc-task\" data-k=\"3\"><div class=\"pyc-bar\"><span class=\"pyc-lab\">Task 2 · your code</span><span class=\"pyc-st\"></span></div><div class=\"pyc-edw\"><pre class=\"pyc-hl\" aria-hidden=\"true\"></pre><textarea class=\"pyc-ed\" spellcheck=\"false\" autocapitalize=\"off\" autocomplete=\"off\">def sigmoid(z):\n    return None   # TODO\n\ndef softmax(Z):\n    return None   # TODO: subtract the row max, exp, divide by the row sum\n\nprint(softmax(np.array([[2.0, 1.0, 0.1]])))</textarea></div><script type=\"text/x-python\" class=\"pyc-orig\">def sigmoid(z):\n    return None   # TODO\n\ndef softmax(Z):\n    return None   # TODO: subtract the row max, exp, divide by the row sum\n\nprint(softmax(np.array([[2.0, 1.0, 0.1]])))<\/script><div class=\"pyc-btns\"><button class=\"pyc-run\">▶ Run &amp; check</button><button class=\"pyc-sol-b\">Show solution</button><script type=\"text/x-python\" class=\"pyc-sol\">def sigmoid(z):\n    return 1 / (1 + np.exp(-z))\n\ndef softmax(Z):\n    Z = Z - Z.max(axis=1, keepdims=True)\n    e = np.exp(Z)\n    return e / e.sum(axis=1, keepdims=True)\n\nprint(softmax(np.array([[2.0, 1.0, 0.1]])))<\/script><script type=\"text/x-python\" class=\"pyc-chk\">assert sigmoid(0.0) is not None and softmax(np.zeros((1, 2))) is not None, \"Write both functions first.\"\nassert np.isclose(sigmoid(0.0), 0.5) and np.isclose(sigmoid(2.0), 0.8808, atol=1e-4), \"sigmoid(0) = 0.5, sigmoid(2) ≈ 0.8808\"\np = softmax(np.array([[2.0, 1.0, 0.1], [0.0, 0.0, 0.0]]))\nassert p.shape == (2, 3), f\"softmax must keep the shape (2, 3), got {p.shape}\"\nassert np.allclose(p.sum(axis=1), 1), \"each row must add up to 1\"\nassert np.allclose(p[0], [0.659, 0.2424, 0.0986], atol=1e-3), f\"softmax([2, 1, 0.1]) should be about [0.659, 0.242, 0.099], got {p[0]}\"\nbig = softmax(np.array([[1000.0, 1001.0]]))\nassert not np.isnan(big).any(), \"softmax([1000, 1001]) gave nan: subtract the largest logit of each row first\"\nassert np.allclose(big, [[0.2689, 0.7311]], atol=1e-4)\nprint(\"✓ Task 2 passed\")<\/script><button class=\"pyc-reset\">Reset</button><span class=\"pyc-keys\">Ctrl + Enter runs</span></div><div class=\"pyc-out\" hidden></div><details class=\"pyc-what\"><summary>What does the check test?</summary><pre>assert sigmoid(0.0) is not None and softmax(np.zeros((1, 2))) is not None, &quot;Write both functions first.&quot;\nassert np.isclose(sigmoid(0.0), 0.5) and np.isclose(sigmoid(2.0), 0.8808, atol=1e-4), &quot;sigmoid(0) = 0.5, sigmoid(2) ≈ 0.8808&quot;\np = softmax(np.array([[2.0, 1.0, 0.1], [0.0, 0.0, 0.0]]))\nassert p.shape == (2, 3), f&quot;softmax must keep the shape (2, 3), got {p.shape}&quot;\nassert np.allclose(p.sum(axis=1), 1), &quot;each row must add up to 1&quot;\nassert np.allclose(p[0], [0.659, 0.2424, 0.0986], atol=1e-3), f&quot;softmax([2, 1, 0.1]) should be about [0.659, 0.242, 0.099], got {p[0]}&quot;\nbig = softmax(np.array([[1000.0, 1001.0]]))\nassert not np.isnan(big).any(), &quot;softmax([1000, 1001]) gave nan: subtract the largest logit of each row first&quot;\nassert np.allclose(big, [[0.2689, 0.7311]], atol=1e-4)\nprint(&quot;✓ Task 2 passed&quot;)</pre></details></div><div class=\"pyc-md\"><h4>Task 3: binary cross-entropy</h4>\n<p><code>p</code> holds the predicted probabilities of \"yes\" and <code>y</code> the true labels (0 or 1). Return the <strong>average</strong> loss.\nA probability of exactly 0 or 1 would give <code>log(0)</code>, so first clip <code>p</code> into <code>[1e-7, 1 − 1e-7]</code> with <code>np.clip</code>.</p></div><div class=\"pyc-cell pyc-task\" data-k=\"4\"><div class=\"pyc-bar\"><span class=\"pyc-lab\">Task 3 · your code</span><span class=\"pyc-st\"></span></div><div class=\"pyc-edw\"><pre class=\"pyc-hl\" aria-hidden=\"true\"></pre><textarea class=\"pyc-ed\" spellcheck=\"false\" autocapitalize=\"off\" autocomplete=\"off\">def bce(p, y):\n    return None   # TODO\n\nprint(bce(np.array([0.9, 0.2, 0.7, 0.4]), np.array([1, 0, 1, 1])))</textarea></div><script type=\"text/x-python\" class=\"pyc-orig\">def bce(p, y):\n    return None   # TODO\n\nprint(bce(np.array([0.9, 0.2, 0.7, 0.4]), np.array([1, 0, 1, 1])))<\/script><div class=\"pyc-btns\"><button class=\"pyc-run\">▶ Run &amp; check</button><button class=\"pyc-sol-b\">Show solution</button><script type=\"text/x-python\" class=\"pyc-sol\">def bce(p, y):\n    p = np.clip(p, 1e-7, 1 - 1e-7)\n    return -np.mean(y * np.log(p) + (1 - y) * np.log(1 - p))\n\nprint(bce(np.array([0.9, 0.2, 0.7, 0.4]), np.array([1, 0, 1, 1])))<\/script><script type=\"text/x-python\" class=\"pyc-chk\">assert bce(np.array([0.5]), np.array([1])) is not None, \"Write the function first.\"\nassert np.isclose(bce(np.array([0.5]), np.array([1])), np.log(2)), \"one 50/50 guess should cost ln 2 ≈ 0.693\"\nassert np.isclose(bce(np.array([0.9, 0.2, 0.7, 0.4]), np.array([1, 0, 1, 1])), 0.4004, atol=1e-4), \"check the formula: −mean(y·log p + (1−y)·log(1−p))\"\nassert np.isfinite(bce(np.array([1.0, 0.0]), np.array([0, 1]))), \"a 100% wrong answer must give a big number, not inf: clip p first\"\nprint(\"✓ Task 3 passed\")<\/script><button class=\"pyc-reset\">Reset</button><span class=\"pyc-keys\">Ctrl + Enter runs</span></div><div class=\"pyc-out\" hidden></div><details class=\"pyc-what\"><summary>What does the check test?</summary><pre>assert bce(np.array([0.5]), np.array([1])) is not None, &quot;Write the function first.&quot;\nassert np.isclose(bce(np.array([0.5]), np.array([1])), np.log(2)), &quot;one 50/50 guess should cost ln 2 ≈ 0.693&quot;\nassert np.isclose(bce(np.array([0.9, 0.2, 0.7, 0.4]), np.array([1, 0, 1, 1])), 0.4004, atol=1e-4), &quot;check the formula: −mean(y·log p + (1−y)·log(1−p))&quot;\nassert np.isfinite(bce(np.array([1.0, 0.0]), np.array([0, 1]))), &quot;a 100% wrong answer must give a big number, not inf: clip p first&quot;\nprint(&quot;✓ Task 3 passed&quot;)</pre></details></div><div class=\"pyc-md\"><h4>Task 4: categorical cross-entropy and its slope</h4>\n<ul>\n<li><code>cross_entropy(Z, y)</code>: <code>Z</code> is a batch of logits <code>(batch, classes)</code>, <code>y</code> holds the <strong>index</strong> of the true class\n  for each row (for example <code>[0, 2, 1]</code>). Return the average of <code>−log(probability given to the true class)</code>.\n  Use your <code>softmax</code>, and <code>P[np.arange(len(y)), y]</code> to pick one probability per row.</li>\n<li><code>ce_grad(Z, y)</code>: the slope of that average loss with respect to <code>Z</code>: <code>(P − Y) / batch</code>, where <code>Y</code> is the\n  one-hot version of <code>y</code>.</li>\n</ul></div><div class=\"pyc-cell pyc-task\" data-k=\"5\"><div class=\"pyc-bar\"><span class=\"pyc-lab\">Task 4 · your code</span><span class=\"pyc-st\"></span></div><div class=\"pyc-edw\"><pre class=\"pyc-hl\" aria-hidden=\"true\"></pre><textarea class=\"pyc-ed\" spellcheck=\"false\" autocapitalize=\"off\" autocomplete=\"off\">def cross_entropy(Z, y):\n    return None   # TODO\n\ndef ce_grad(Z, y):\n    return None   # TODO: (P − one_hot) / batch\n\nZ = np.array([[2.0, 1.0, 0.1], [0.5, 2.5, 0.3], [0.2, 0.4, 3.0]])\ny = np.array([0, 1, 2])\nprint(&quot;loss:&quot;, cross_entropy(Z, y))</textarea></div><script type=\"text/x-python\" class=\"pyc-orig\">def cross_entropy(Z, y):\n    return None   # TODO\n\ndef ce_grad(Z, y):\n    return None   # TODO: (P − one_hot) / batch\n\nZ = np.array([[2.0, 1.0, 0.1], [0.5, 2.5, 0.3], [0.2, 0.4, 3.0]])\ny = np.array([0, 1, 2])\nprint(\"loss:\", cross_entropy(Z, y))<\/script><div class=\"pyc-btns\"><button class=\"pyc-run\">▶ Run &amp; check</button><button class=\"pyc-sol-b\">Show solution</button><script type=\"text/x-python\" class=\"pyc-sol\">def cross_entropy(Z, y):\n    P = softmax(Z)\n    return -np.mean(np.log(P[np.arange(len(y)), y] + 1e-12))\n\ndef ce_grad(Z, y):\n    P = softmax(Z)\n    Y = np.zeros_like(P)\n    Y[np.arange(len(y)), y] = 1\n    return (P - Y) / len(y)\n\nZ = np.array([[2.0, 1.0, 0.1], [0.5, 2.5, 0.3], [0.2, 0.4, 3.0]])\ny = np.array([0, 1, 2])\nprint(\"loss:\", cross_entropy(Z, y))<\/script><script type=\"text/x-python\" class=\"pyc-chk\">assert cross_entropy(Z, y) is not None and ce_grad(Z, y) is not None, \"Write both functions first.\"\nassert np.isclose(cross_entropy(Z, y), 0.2546, atol=1e-4), f\"loss should be about 0.2546, got {cross_entropy(Z, y)}\"\nG = ce_grad(Z, y)\nassert G.shape == Z.shape, f\"the slope has the same shape as Z, {Z.shape}; got {G.shape}\"\nnum = np.zeros_like(Z)  # check your slope by nudging every logit (the way the notes check slopes)\nfor i in range(3):\n    for j in range(3):\n        d = np.zeros_like(Z); d[i, j] = 1e-5\n        num[i, j] = (cross_entropy(Z + d, y) - cross_entropy(Z - d, y)) / 2e-5\nassert np.allclose(G, num, atol=1e-6), \"your slope does not match the nudge test: did you divide by the batch size?\"\nprint(\"✓ Task 4 passed: your slope matches the nudge test\")<\/script><button class=\"pyc-reset\">Reset</button><span class=\"pyc-keys\">Ctrl + Enter runs</span></div><div class=\"pyc-out\" hidden></div><details class=\"pyc-what\"><summary>What does the check test?</summary><pre>assert cross_entropy(Z, y) is not None and ce_grad(Z, y) is not None, &quot;Write both functions first.&quot;\nassert np.isclose(cross_entropy(Z, y), 0.2546, atol=1e-4), f&quot;loss should be about 0.2546, got {cross_entropy(Z, y)}&quot;\nG = ce_grad(Z, y)\nassert G.shape == Z.shape, f&quot;the slope has the same shape as Z, {Z.shape}; got {G.shape}&quot;\nnum = np.zeros_like(Z)  # check your slope by nudging every logit (the way the notes check slopes)\nfor i in range(3):\n    for j in range(3):\n        d = np.zeros_like(Z); d[i, j] = 1e-5\n        num[i, j] = (cross_entropy(Z + d, y) - cross_entropy(Z - d, y)) / 2e-5\nassert np.allclose(G, num, atol=1e-6), &quot;your slope does not match the nudge test: did you divide by the batch size?&quot;\nprint(&quot;✓ Task 4 passed: your slope matches the nudge test&quot;)</pre></details></div><div class=\"pyc-md\"><h4>Task 5: train a classifier with your own losses</h4>\n<p>Below is a dataset of 300 points in 2-D, in 3 classes. The model is one layer: <code>Z = X @ W + b</code>, with <code>W</code> of\nshape <code>(2, 3)</code>. Fill in <strong>one training step</strong>:\n1. the loss: your <code>cross_entropy(Z, y)</code> <strong>plus</strong> an L2 penalty <code>lam × sum(W²)</code>;\n2. the slopes: <code>dZ = ce_grad(Z, y)</code>, then <code>dW = X.T @ dZ + 2 × lam × W</code> and <code>db = dZ.sum(axis=0)</code>;\n3. the update: <code>W -= lr × dW</code>, <code>b -= lr × db</code>.</p>\n<p>Goal: <strong>at least 90% accuracy</strong> on the test points.</p></div><div class=\"pyc-cell\" data-k=\"6\"><div class=\"pyc-bar\"><span class=\"pyc-lab\">Code · edit it and run</span><span class=\"pyc-st\"></span></div><div class=\"pyc-edw\"><pre class=\"pyc-hl\" aria-hidden=\"true\"></pre><textarea class=\"pyc-ed\" spellcheck=\"false\" autocapitalize=\"off\" autocomplete=\"off\">rng = np.random.default_rng(0)\ncenters = np.array([[0, 2.5], [-2.2, -1.2], [2.2, -1.2]])\nX_all = np.concatenate([c + rng.normal(0, 1.0, size=(100, 2)) for c in centers])\ny_all = np.repeat([0, 1, 2], 100)\norder = rng.permutation(300)\nX_all, y_all = X_all[order], y_all[order]\nX, y, X_test, y_test = X_all[:240], y_all[:240], X_all[240:], y_all[240:]\nprint(&quot;train:&quot;, X.shape, &quot; test:&quot;, X_test.shape)</textarea></div><script type=\"text/x-python\" class=\"pyc-orig\">rng = np.random.default_rng(0)\ncenters = np.array([[0, 2.5], [-2.2, -1.2], [2.2, -1.2]])\nX_all = np.concatenate([c + rng.normal(0, 1.0, size=(100, 2)) for c in centers])\ny_all = np.repeat([0, 1, 2], 100)\norder = rng.permutation(300)\nX_all, y_all = X_all[order], y_all[order]\nX, y, X_test, y_test = X_all[:240], y_all[:240], X_all[240:], y_all[240:]\nprint(\"train:\", X.shape, \" test:\", X_test.shape)<\/script><div class=\"pyc-btns\"><button class=\"pyc-run\">▶ Run</button><button class=\"pyc-reset\">Reset</button><span class=\"pyc-keys\">Ctrl + Enter runs</span></div><div class=\"pyc-out\" hidden></div></div><div class=\"pyc-cell pyc-task\" data-k=\"7\"><div class=\"pyc-bar\"><span class=\"pyc-lab\">Task 5 · your code</span><span class=\"pyc-st\"></span></div><div class=\"pyc-edw\"><pre class=\"pyc-hl\" aria-hidden=\"true\"></pre><textarea class=\"pyc-ed\" spellcheck=\"false\" autocapitalize=\"off\" autocomplete=\"off\">W, b = np.zeros((2, 3)), np.zeros(3)\nlr, lam = 0.5, 0.001\nhistory = []\nfor step in range(200):\n    Z = X @ W + b\n    loss = None   # TODO: steps 1, 2 and 3 from the text above\n    history.append(loss)\n\nif history[-1] is not None:\n    test_acc = np.mean((X_test @ W + b).argmax(axis=1) == y_test)\n    print(&quot;first loss:&quot;, round(history[0], 4), &quot; last loss:&quot;, round(history[-1], 4))\n    print(&quot;test accuracy:&quot;, test_acc)</textarea></div><script type=\"text/x-python\" class=\"pyc-orig\">W, b = np.zeros((2, 3)), np.zeros(3)\nlr, lam = 0.5, 0.001\nhistory = []\nfor step in range(200):\n    Z = X @ W + b\n    loss = None   # TODO: steps 1, 2 and 3 from the text above\n    history.append(loss)\n\nif history[-1] is not None:\n    test_acc = np.mean((X_test @ W + b).argmax(axis=1) == y_test)\n    print(\"first loss:\", round(history[0], 4), \" last loss:\", round(history[-1], 4))\n    print(\"test accuracy:\", test_acc)<\/script><div class=\"pyc-btns\"><button class=\"pyc-run\">▶ Run &amp; check</button><button class=\"pyc-sol-b\">Show solution</button><script type=\"text/x-python\" class=\"pyc-sol\">W, b = np.zeros((2, 3)), np.zeros(3)\nlr, lam = 0.5, 0.001\nhistory = []\nfor step in range(200):\n    Z = X @ W + b\n    loss = cross_entropy(Z, y) + lam * np.sum(W ** 2)\n    dZ = ce_grad(Z, y)\n    dW = X.T @ dZ + 2 * lam * W\n    db = dZ.sum(axis=0)\n    W -= lr * dW\n    b -= lr * db\n    history.append(loss)\n\nif history[-1] is not None:\n    test_acc = np.mean((X_test @ W + b).argmax(axis=1) == y_test)\n    print(\"first loss:\", round(history[0], 4), \" last loss:\", round(history[-1], 4))\n    print(\"test accuracy:\", test_acc)<\/script><script type=\"text/x-python\" class=\"pyc-chk\">assert history[-1] is not None, \"Fill in the training step first.\"\nassert np.isclose(history[0], np.log(3), atol=1e-6), \"with all weights 0 the first loss must be ln 3 ≈ 1.0986 (three classes, all equally likely)\"\nassert history[-1] < 0.35, f\"the loss should fall below 0.35, it ended at {history[-1]:.3f}: check the update signs\"\ntest_acc = np.mean((X_test @ W + b).argmax(axis=1) == y_test)\nassert test_acc >= 0.9, f\"test accuracy is {test_acc:.2f}, the goal is 0.9\"\nprint(f\"✓ Task 5 passed: your own losses trained a classifier to {test_acc:.0%} test accuracy\")<\/script><button class=\"pyc-reset\">Reset</button><span class=\"pyc-keys\">Ctrl + Enter runs</span></div><div class=\"pyc-out\" hidden></div><details class=\"pyc-what\"><summary>What does the check test?</summary><pre>assert history[-1] is not None, &quot;Fill in the training step first.&quot;\nassert np.isclose(history[0], np.log(3), atol=1e-6), &quot;with all weights 0 the first loss must be ln 3 ≈ 1.0986 (three classes, all equally likely)&quot;\nassert history[-1] &lt; 0.35, f&quot;the loss should fall below 0.35, it ended at {history[-1]:.3f}: check the update signs&quot;\ntest_acc = np.mean((X_test @ W + b).argmax(axis=1) == y_test)\nassert test_acc &gt;= 0.9, f&quot;test accuracy is {test_acc:.2f}, the goal is 0.9&quot;\nprint(f&quot;✓ Task 5 passed: your own losses trained a classifier to {test_acc:.0%} test accuracy&quot;)</pre></details></div><div class=\"pyc-md\"><h4>Done?</h4>\n<p>If all five checks show ✓, you have built the whole Unit 2 toolbox yourself. Two questions to think about\n(answers are in the notes):\n- Why was the very first loss exactly ln 3?\n- In Task 5, what happens to the size of <code>W</code> if you set <code>lam = 0.1</code>? Try it, and look at <code>np.abs(W).max()</code>.</p></div><div class=\"pyc-foot\">Prefer a notebook? <a href=\"https://colab.research.google.com/github/dhruv608/genai-notes/blob/main/dl/notebooks/12_unit2_assignment.ipynb\" target=\"_blank\" rel=\"noopener\">Open it in Google Colab</a> · <a href=\"/dl/notebooks/12_unit2_assignment.ipynb\" download>download .ipynb</a></div></div>", "toc": [{"id": "1-what-a-loss-must-be", "name": "1. What a Loss Must Be"}, {"id": "2-unit-2-assignment-build-your-own-loss-toolbox", "name": "2. Unit 2 Assignment: Build Your Own Loss Toolbox"}], "search": "", "slides": null, "slideCount": 0, "code": []}};</script>
 <script src="/assets/app.js?v=00c36aa3"></script>
 </body>
 </html>
