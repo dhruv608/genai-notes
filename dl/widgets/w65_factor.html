@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The same factor again and again</title>
+<style>
+  :root { --dark: #0e3b3a; --teal: #1a5c5b; --coral: #c9583a; --soft: #6b7f7e; --line: #e0ddd5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px 16px 16px; font-family: "Segoe UI", Arial, sans-serif; color: var(--dark); background: #fff; }
+  .hint { color: var(--soft); font-size: 13.5px; margin: 0 0 6px; }
+  svg { width: 100%; height: auto; display: block; }
+  .sl label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .sl label b { color: var(--coral); font-size: 18px; }
+  .sl small { display: block; color: var(--soft); font-size: 12.5px; margin-top: 1px; }
+  input[type=range] { width: 100%; accent-color: var(--teal); }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .st { flex: 1 1 110px; border-radius: 12px; padding: 8px 12px; background: #eef7f7; border: 1.5px solid #cfe3e1; }
+  .st small { display: block; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--teal); }
+  .st strong { font-size: 22px; line-height: 1.15; }
+  .st.bad { background: #fdf1ec; border-color: var(--coral); } .st.bad small { color: var(--coral); }
+  .msg { margin-top: 10px; font-size: 14.5px; font-weight: 600; min-height: 22px; }
+</style></head>
+<body>
+  <p class="hint">Each bar is the gradient size after going back k steps: factor<sup>k</sup>. The scale is logarithmic: each grid line is 100 times the one below.</p>
+  <svg viewBox="0 0 640 300" role="img" aria-label="Gradient size against steps back">
+    <g id="grid"></g><g id="bars"></g>
+    <text x="345" y="294" text-anchor="middle" font-size="14" font-weight="600" fill="#4a4538">steps back in time (k)</text>
+  </svg>
+  <div class="sl"><label>Factor per step <b id="fv">0.70</b></label><input id="f" type="range" min="0.3" max="1.6" step="0.05" value="0.7"><small>Try 0.5 (vanishes), 1.0 (steady) and 1.4 (explodes).</small></div>
+  <div class="stats">
+    <div class="st" id="b10"><small>After 10 steps</small><strong id="s10">0</strong></div>
+    <div class="st" id="b30"><small>After 30 steps</small><strong id="s30">0</strong></div>
+  </div>
+  <div class="msg" id="msg"></div>
+<script>
+const $ = id => document.getElementById(id);
+const K = 30, LO = -10, HI = 6;          // log10 range shown: 1e-10 .. 1e6
+const X = k => 70 + k * 18.5, Y = v => 262 - (Math.max(LO, Math.min(HI, v)) - LO) / (HI - LO) * 240;
+function fmt(v) {
+  if (v >= 0.01 && v < 1000) return v.toPrecision(3).replace(/\.?0+$/, "");
+  const e = Math.floor(Math.log10(v)); return (v / 10 ** e).toFixed(1) + "e" + e;
+}
+function draw() {
+  const f = parseFloat($("f").value);
+  $("fv").textContent = f.toFixed(2);
+  let g = "";
+  for (let p = LO; p <= HI; p += 2) {
+    g += `<line x1="62" y1="${Y(p)}" x2="630" y2="${Y(p)}" stroke="${p === 0 ? "#9aa3a2" : "#ece8df"}"/>`;
+    g += `<text x="56" y="${Y(p) + 4}" text-anchor="end" font-size="12.5" fill="#6b7f7e">${p === 0 ? "1" : "1e" + p}</text>`;
+  }
+  for (let k = 0; k <= K; k += 5) g += `<text x="${X(k) + 7}" y="278" text-anchor="middle" font-size="12.5" fill="#6b7f7e">${k}</text>`;
+  $("grid").innerHTML = g;
+  let b = "";
+  for (let k = 0; k <= K; k++) {
+    const lv = k * Math.log10(f), y = Y(lv), y0 = Y(0);
+    const col = lv > 0.001 ? "#c9583a" : (lv < -0.001 ? "#1a5c5b" : "#d9bf6a");
+    b += `<rect x="${X(k)}" y="${Math.min(y, y0) - (Math.abs(y - y0) < 2 ? 1 : 0)}" width="14" height="${Math.max(2, Math.abs(y - y0))}" rx="2" fill="${col}"/>`;
+  }
+  $("bars").innerHTML = b;
+  const v10 = f ** 10, v30 = f ** 30;
+  $("s10").textContent = fmt(v10); $("s30").textContent = fmt(v30);
+  $("b10").className = "st" + (v10 > 10 || v10 < 0.01 ? " bad" : "");
+  $("b30").className = "st" + (v30 > 10 || v30 < 0.01 ? " bad" : "");
+  const m = $("msg");
+  if (Math.abs(f - 1) < 0.001) m.textContent = "Exactly 1: the gradient arrives unchanged. This is what the LSTM's cell state aims for.";
+  else if (f < 1) m.textContent = "Below 1: the gradient vanishes. Inputs far back get almost no learning signal.";
+  else m.textContent = "Above 1: the gradient explodes. One huge step can wreck the weights (fix: clipping).";
+  parent.postMessage({ dlHeight: document.body.offsetHeight }, "*");
+}
+$("f").oninput = draw;
+draw(); window.addEventListener("resize", draw);
+</script></body></html>
