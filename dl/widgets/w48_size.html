@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Output size: stride and padding</title>
+<style>
+  :root { --dark: #0e3b3a; --teal: #1a5c5b; --coral: #c9583a; --soft: #6b7f7e; --line: #e0ddd5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px 16px 16px; font-family: "Segoe UI", Arial, sans-serif; color: var(--dark); background: #fff; }
+  .hint { color: var(--soft); font-size: 13.5px; margin: 0 0 6px; }
+  svg { width: 100%; height: auto; display: block; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 6px; }
+  .sl { flex: 1 1 130px; }
+  .sl label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .sl label b { color: var(--coral); font-size: 18px; }
+  input[type=range] { width: 100%; accent-color: var(--teal); }
+  .btns button { font: inherit; font-size: 14px; font-weight: 600; padding: 7px 15px; border-radius: 999px; border: 1.5px solid var(--teal); background: #fff; color: var(--teal); cursor: pointer; margin-right: 6px; }
+  .btns button:hover { background: #eef7f7; } .btns button.main { background: var(--teal); color: #fff; }
+  .calc { margin-top: 10px; border-radius: 12px; padding: 10px 14px; background: #eef7f7; border: 1.5px solid #cfe3e1; font-size: 15.5px; }
+  .calc small { display: block; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--teal); }
+  .calc b { color: var(--coral); font-size: 19px; }
+  .calc.bad { background: #fdf1ec; border-color: var(--coral); }
+</style></head>
+<body>
+  <p class="hint">Teal cells are the image, dashed cells are the zero padding. The coral frame is the window for the selected output cell. Amber cells are never covered by any window. Move the sliders, press Next, or click an output cell.</p>
+  <svg viewBox="0 0 640 330" role="img" aria-label="Padded input, window and output grid">
+    <text x="165" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#0e3b3a">Input (with padding)</text>
+    <text x="500" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#0e3b3a" id="otitle">Output</text>
+    <g id="inp"></g><g id="out"></g>
+    <rect id="win" fill="none" stroke="#c9583a" stroke-width="4" rx="3"/>
+  </svg>
+  <div class="row">
+    <div class="sl"><label>Image size n <b id="nv">6</b></label><input id="n" type="range" min="3" max="9" value="6"></div>
+    <div class="sl"><label>Filter size k <b id="kv">3</b></label><input id="k" type="range" min="1" max="5" value="3"></div>
+    <div class="sl"><label>Padding p <b id="pv">0</b></label><input id="p" type="range" min="0" max="2" value="0"></div>
+    <div class="sl"><label>Stride s <b id="sv">1</b></label><input id="s" type="range" min="1" max="3" value="1"></div>
+  </div>
+  <div class="row btns"><button class="main" id="next">Next window &rarr;</button><button id="reset">First window</button></div>
+  <div class="calc" id="calc"></div>
+<script>
+const $ = id => document.getElementById(id);
+let cur = 0;
+function vals() { return ["n", "k", "p", "s"].map(id => +$(id).value); }
+function draw() {
+  const [n, k, p, s] = vals();
+  ["n", "k", "p", "s"].forEach(id => $(id + "v").textContent = $(id).value);
+  const N = n + 2 * p, m = N >= k ? Math.floor((N - k) / s) + 1 : 0;
+  if (cur >= m * m) cur = 0;
+  const C = Math.min(34, 290 / N), X0 = 165 - N * C / 2, Y0 = 32;
+  const covered = new Set();
+  for (let i = 0; i < m; i++) for (let j = 0; j < m; j++)
+    for (let r = 0; r < k; r++) for (let c = 0; c < k; c++) covered.add((i * s + r) * N + (j * s + c));
+  let g = "";
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const pad = r < p || c < p || r >= N - p || c >= N - p;
+    const unused = !covered.has(r * N + c);
+    const fill = unused ? "#faeeda" : (pad ? "#ffffff" : "#d4ecea");
+    const stroke = pad ? "#9aa3a2" : "#c9c4b8";
+    g += `<rect x="${X0 + c * C}" y="${Y0 + r * C}" width="${C}" height="${C}" fill="${fill}" stroke="${stroke}" ${pad ? 'stroke-dasharray="3 2"' : ""}/>`;
+    if (pad && C >= 20) g += `<text x="${X0 + c * C + C / 2}" y="${Y0 + r * C + C / 2 + 5}" text-anchor="middle" font-size="13" fill="#9aa3a2">0</text>`;
+  }
+  $("inp").innerHTML = g;
+  const OC = m ? Math.min(40, 260 / m) : 0, OX = 500 - m * OC / 2, OY = 32;
+  g = "";
+  for (let q = 0; q < m * m; q++) {
+    const i = Math.floor(q / m), j = q % m;
+    g += `<rect data-q="${q}" x="${OX + j * OC}" y="${OY + i * OC}" width="${OC}" height="${OC}" fill="${q === cur ? "#fbe3d8" : "#ffffff"}" stroke="#c9c4b8" style="cursor:pointer"/>`;
+  }
+  if (m) g += `<rect x="${OX + (cur % m) * OC + 1.5}" y="${OY + Math.floor(cur / m) * OC + 1.5}" width="${OC - 3}" height="${OC - 3}" fill="none" stroke="#c9583a" stroke-width="3.5"/>`;
+  $("out").innerHTML = g;
+  $("otitle").textContent = m ? `Output (${m} × ${m})` : "Output: none";
+  for (const el of $("out").querySelectorAll("rect[data-q]")) el.onclick = () => { cur = +el.dataset.q; draw(); };
+  const w = $("win");
+  if (m) {
+    const i = Math.floor(cur / m), j = cur % m;
+    w.setAttribute("x", X0 + j * s * C); w.setAttribute("y", Y0 + i * s * C); w.setAttribute("width", k * C); w.setAttribute("height", k * C); w.style.display = "";
+  } else w.style.display = "none";
+  const top = n + 2 * p - k, cb = $("calc");
+  if (!m) {
+    cb.className = "calc bad";
+    cb.innerHTML = `<small>Output size</small>The filter (${k}) is bigger than the padded image (${N}). There is no place to put it.`;
+  } else {
+    cb.className = "calc";
+    const exact = top % s === 0 ? `${top / s}` : `${(top / s).toFixed(2).replace(/0$/, "")}, rounded down to ${Math.floor(top / s)}`;
+    const left = top % s ? `<br>The last ${top % s} row(s) and column(s) are skipped: the next jump would leave the image.` : "";
+    cb.innerHTML = `<small>Output size = (n + 2p &minus; k) / s + 1</small>(${n} + 2&times;${p} &minus; ${k}) / ${s} + 1 = ${top} / ${s} + 1 = ${exact} + 1 = <b>${m}</b>${left}`;
+  }
+  parent.postMessage({ dlHeight: document.body.offsetHeight }, "*");
+}
+["n", "k", "p", "s"].forEach(id => $(id).oninput = () => { cur = 0; draw(); });
+$("next").onclick = () => { const [n, k, p, s] = vals(); const N = n + 2 * p, m = N >= k ? Math.floor((N - k) / s) + 1 : 0; cur = m ? (cur + 1) % (m * m) : 0; draw(); };
+$("reset").onclick = () => { cur = 0; draw(); };
+draw(); window.addEventListener("resize", draw);
+</script></body></html>
