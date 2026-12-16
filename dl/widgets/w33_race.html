@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimizer race in a ravine</title>
+<style>
+  :root { --dark: #0e3b3a; --teal: #1a5c5b; --coral: #c9583a; --soft: #6b7f7e; --line: #e0ddd5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px 16px 16px; font-family: "Segoe UI", Arial, sans-serif; color: var(--dark); background: #fff; }
+  .hint { color: var(--soft); font-size: 13.5px; margin: 0 0 6px; }
+  svg { width: 100%; height: auto; display: block; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-top: 8px; }
+  .opts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .opts button, .btns button { font: inherit; font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--c, var(--teal)); background: #fff; color: var(--c, var(--teal)); cursor: pointer; }
+  .opts button.on { background: var(--c); color: #fff; }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; } .btns button.main { background: var(--teal); color: #fff; }
+  .sl { flex: 2 1 240px; }
+  .sl label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .sl label b { color: var(--coral); font-size: 18px; }
+  .sl small { display: block; color: var(--soft); font-size: 12.5px; margin-top: 1px; }
+  input[type=range] { width: 100%; accent-color: var(--teal); }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .st { flex: 1 1 100px; border-radius: 12px; padding: 8px 12px; background: #eef7f7; border: 1.5px solid #cfe3e1; }
+  .st small { display: block; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--teal); }
+  .st strong { font-size: 21px; line-height: 1.15; }
+  .msg { margin-top: 10px; font-size: 14.5px; font-weight: 600; min-height: 22px; }
+  .msg.bad { color: var(--coral); }
+</style></head>
+<body>
+  <p class="hint">The map of a long, narrow valley: loss = 0.01x&sup2; + 2y&sup2;. The lowest point is the star. Pick an optimizer, press Run, and watch its path for 100 steps. Paths of other optimizers stay on the map so you can compare.</p>
+  <svg viewBox="0 0 640 306" role="img" aria-label="Contour map of a ravine with optimizer paths">
+    <defs><clipPath id="clip"><rect x="50" y="28" width="570" height="240"/></clipPath></defs>
+    <g id="grid"></g>
+    <g clip-path="url(#clip)"><g id="contours"></g><g id="old"></g><polyline id="path" fill="none" stroke-width="2.4"/><g id="dots"></g></g>
+    <text x="335" y="302" text-anchor="middle" font-size="14" font-weight="600" fill="#4a4538">knob x  (gentle direction)</text>
+    <text x="14" y="14" font-size="14" font-weight="600" fill="#4a4538">knob y  (steep direction)</text>
+  </svg>
+  <div class="row">
+    <div class="opts" id="opts"></div>
+    <div class="btns"><button class="main" id="run">Run</button><button id="step">1 step</button><button id="clear">Clear map</button></div>
+  </div>
+  <div class="row">
+    <div class="sl"><label>Learning rate <b id="lrv">0.45</b></label><input id="lr" type="range" min="-2" max="0" step="0.01"><small>Each optimizer starts at a good rate for this valley. Try SGD at 0.51 (too big for the steep direction).</small></div>
+  </div>
+  <div class="stats">
+    <div class="st"><small>Step</small><strong id="sn">0</strong></div>
+    <div class="st"><small>x</small><strong id="sx">-9</strong></div>
+    <div class="st"><small>y</small><strong id="sy">1.5</strong></div>
+    <div class="st"><small>Loss</small><strong id="sl">5.31</strong></div>
+  </div>
+  <div class="msg" id="msg"></div>
+<script>
+const OPT = { SGD: { lr: 0.45, c: "#c9583a" }, Momentum: { lr: 0.15, c: "#534ab7" }, RMSProp: { lr: 0.2, c: "#185fa5" }, Adam: { lr: 0.3, c: "#1a5c5b" } };
+const $ = id => document.getElementById(id);
+const loss = (x, y) => 0.01 * x * x + 2 * y * y;
+const X = x => 50 + (x + 10) / 13 * 570, Y = y => 148 - y / 2 * 120;
+let cur = "SGD", st, timer = null;
+const old = {};
+let curLr = 0.45;
+function lr() { return curLr; }
+function init() { st = { x: -9, y: 1.5, mx: 0, my: 0, vx: 0, vy: 0, t: 0, pts: [[-9, 1.5]] }; }
+function step() {
+  const r = lr(), gx = 0.02 * st.x, gy = 4 * st.y; st.t++;
+  if (cur === "SGD") { st.x -= r * gx; st.y -= r * gy; }
+  else if (cur === "Momentum") { st.mx = 0.9 * st.mx + gx; st.my = 0.9 * st.my + gy; st.x -= r * st.mx; st.y -= r * st.my; }
+  else if (cur === "RMSProp") { st.vx = 0.9 * st.vx + 0.1 * gx * gx; st.vy = 0.9 * st.vy + 0.1 * gy * gy; st.x -= r * gx / (Math.sqrt(st.vx) + 1e-8); st.y -= r * gy / (Math.sqrt(st.vy) + 1e-8); }
+  else { st.mx = 0.9 * st.mx + 0.1 * gx; st.my = 0.9 * st.my + 0.1 * gy; st.vx = 0.999 * st.vx + 0.001 * gx * gx; st.vy = 0.999 * st.vy + 0.001 * gy * gy;
+    const c1 = 1 - Math.pow(0.9, st.t), c2 = 1 - Math.pow(0.999, st.t);
+    st.x -= r * (st.mx / c1) / (Math.sqrt(st.vx / c2) + 1e-8); st.y -= r * (st.my / c1) / (Math.sqrt(st.vy / c2) + 1e-8); }
+  st.pts.push([st.x, st.y]);
+}
+const cl = v => Math.max(-1e4, Math.min(1e4, v));
+function drawStatic() {
+  let g = "";
+  for (let v = -10; v <= 3; v += 2) g += `<line x1="${X(v)}" y1="28" x2="${X(v)}" y2="268" stroke="#ece8df"/><text x="${X(v)}" y="284" text-anchor="middle" font-size="13" fill="#6b7f7e">${v}</text>`;
+  for (const v of [-2, -1, 0, 1, 2]) g += `<line x1="50" y1="${Y(v)}" x2="620" y2="${Y(v)}" stroke="#ece8df"/><text x="44" y="${Y(v) + 4}" text-anchor="end" font-size="13" fill="#6b7f7e">${v}</text>`;
+  $("grid").innerHTML = g;
+  let c = "";
+  for (const L of [0.02, 0.1, 0.3, 0.8, 1.6, 3, 5.3, 8]) { const a = Math.sqrt(L / 0.01), b = Math.sqrt(L / 2); let d = "";
+    for (let i = 0; i <= 120; i++) { const th = i / 120 * 2 * Math.PI; d += (i ? "L" : "M") + X(a * Math.cos(th)).toFixed(1) + " " + Y(b * Math.sin(th)).toFixed(1); }
+    c += `<path d="${d}" fill="none" stroke="#9fc5c3" stroke-width="1.3"/>`; }
+  c += `<text x="${X(0)}" y="${Y(0) + 7}" text-anchor="middle" font-size="20" fill="#0e3b3a">&#9733;</text>`;
+  $("contours").innerHTML = c;
+}
+function show() {
+  const col = OPT[cur].c, pts = st.pts.map(p => cl(X(p[0])).toFixed(1) + "," + cl(Y(p[1])).toFixed(1)).join(" ");
+  $("path").setAttribute("points", pts); $("path").setAttribute("stroke", col);
+  $("dots").innerHTML = `<circle cx="${cl(X(st.x))}" cy="${cl(Y(st.y))}" r="6" fill="${col}" stroke="#fff" stroke-width="2"/>`;
+  $("old").innerHTML = Object.entries(old).filter(([k]) => k !== cur).map(([k, p]) => `<polyline points="${p}" fill="none" stroke="${OPT[k].c}" stroke-width="1.6" opacity=".45"/>`).join("");
+  const L = loss(st.x, st.y), huge = !isFinite(L) || L > 1e4;
+  $("sn").textContent = st.t; $("sx").textContent = huge ? "huge" : st.x.toFixed(2); $("sy").textContent = huge ? "huge" : st.y.toFixed(2);
+  $("sl").textContent = huge ? "huge" : (L < 0.001 ? L.toExponential(1) : L.toFixed(3));
+  const m = $("msg");
+  if (L > 6) { m.className = "msg bad"; m.textContent = "The loss is growing: the learning rate is too big for the steep y direction."; }
+  else if (st.t >= 100) { m.className = "msg"; m.textContent = `${cur} after 100 steps: loss ${L < 0.001 ? L.toExponential(1) : L.toFixed(4)}.`; }
+  else { m.className = "msg"; m.textContent = ""; }
+  parent.postMessage({ dlHeight: document.body.offsetHeight }, "*");
+}
+function stop() { clearInterval(timer); timer = null; $("run").textContent = "Run"; }
+function restart() { stop(); init(); show(); }
+function pick(k) {
+  if (st && st.t > 0) old[cur] = st.pts.map(p => cl(X(p[0])).toFixed(1) + "," + cl(Y(p[1])).toFixed(1)).join(" ");
+  cur = k; curLr = OPT[k].lr; $("lr").value = Math.log10(OPT[k].lr).toFixed(2); $("lrv").textContent = OPT[k].lr;
+  document.querySelectorAll("#opts button").forEach(b => b.className = b.dataset.k === k ? "on" : "");
+  restart();
+}
+$("opts").innerHTML = Object.keys(OPT).map(k => `<button data-k="${k}" style="--c:${OPT[k].c}">${k}</button>`).join("");
+document.querySelectorAll("#opts button").forEach(b => b.onclick = () => pick(b.dataset.k));
+$("lr").oninput = () => { curLr = Math.pow(10, parseFloat($("lr").value)); $("lrv").textContent = lr() < 0.1 ? lr().toFixed(3) : lr().toFixed(2); restart(); };
+$("step").onclick = () => { stop(); if (st.t >= 100) init(); step(); show(); };
+$("clear").onclick = () => { for (const k in old) delete old[k]; restart(); };
+$("run").onclick = () => {
+  if (timer) return stop();
+  if (st.t >= 100 || loss(st.x, st.y) > 6) init();
+  $("run").textContent = "Pause";
+  timer = setInterval(() => { step(); show(); if (st.t >= 100 || loss(st.x, st.y) > 1e4) stop(); }, 60);
+};
+drawStatic(); pick("SGD");
+window.addEventListener("resize", show);
+</script></body></html>
