@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://genai-notes.vercel.app/</loc><lastmod>2026-12-16</lastmod></url>
-<url><loc>https://genai-notes.vercel.app/syllabus/</loc><lastmod>2026-12-16</lastmod></url>
+<url><loc>https://genai-notes.vercel.app/</loc><lastmod>2026-12-17</lastmod></url>
+<url><loc>https://genai-notes.vercel.app/syllabus/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://genai-notes.vercel.app/what-is-genai/</loc><lastmod>2026-11-14</lastmod></url>
 <url><loc>https://genai-notes.vercel.app/genai-in-action/</loc><lastmod>2026-11-14</lastmod></url>
 <url><loc>https://genai-notes.vercel.app/what-is-an-llm/</loc><lastmod>2026-11-14</lastmod></url>
@@ -52,7 +52,7 @@
 <url><loc>https://genai-notes.vercel.app/what-is-a-harness/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://genai-notes.vercel.app/context-management/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://genai-notes.vercel.app/hallucination/</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://genai-notes.vercel.app/bm25-and-hybrid-search/</loc><lastmod>2026-12-16</lastmod></url>
+<url><loc>https://genai-notes.vercel.app/bm25-and-hybrid-search/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://genai-notes.vercel.app/evals/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://genai-notes.vercel.app/mcp/</loc><lastmod>2026-12-11</lastmod></url>
 </urlset>
