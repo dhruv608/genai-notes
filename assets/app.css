@@ -495,6 +495,8 @@
   .dw-ans.tp { background: #eef7f7 !important; border-color: #9fcfce !important; } .dw-ans.tp .dw-al { color: #1a5c5b; } .dw-ans.tp .dw-at { font-family: Consolas, monospace; font-size: .82em; font-weight: 500; word-break: break-word; }
   .dw-c.t [class^="vt"] { display: none; }
   .dw-c.t [class^="vld"] { display: none; }
+  .dw-c.t > [class^="vbm"] { display: none; flex-basis: 100%; min-width: 0; } .dw-c.t > [class^="vbm"] > .dw-inst { margin: 6px 0; } .dw-c.t > [class^="vbm"] > .hl { margin: 0 !important; }
+  #bm1:checked ~ .vbm1, #bm2:checked ~ .vbm2, #bm3:checked ~ .vbm3 { display: block; }
   #ld1:checked ~ .dw-inst .vld1, #ld2:checked ~ .dw-inst .vld2, #ld3:checked ~ .dw-inst .vld3, #ld4:checked ~ .dw-inst .vld4, #ld5:checked ~ .dw-inst .vld5 { display: inline; }
   #ld1:checked ~ .hl .vld1, #ld1:checked ~ .dw-ans .vld1, #ld1:checked ~ .dw-cap .vld1, #ld2:checked ~ .hl .vld2, #ld2:checked ~ .dw-ans .vld2, #ld2:checked ~ .dw-cap .vld2, #ld3:checked ~ .hl .vld3, #ld3:checked ~ .dw-ans .vld3, #ld3:checked ~ .dw-cap .vld3, #ld4:checked ~ .hl .vld4, #ld4:checked ~ .dw-ans .vld4, #ld4:checked ~ .dw-cap .vld4, #ld5:checked ~ .hl .vld5, #ld5:checked ~ .dw-ans .vld5, #ld5:checked ~ .dw-cap .vld5 { display: inline; }
   #t1:checked ~ .hl .vt1, #t1:checked ~ .dw-ans .vt1, #t1:checked ~ .dw-cap .vt1, #t2:checked ~ .hl .vt2, #t2:checked ~ .dw-ans .vt2, #t2:checked ~ .dw-cap .vt2, #t3:checked ~ .hl .vt3, #t3:checked ~ .dw-ans .vt3, #t3:checked ~ .dw-cap .vt3 { display: inline; }
